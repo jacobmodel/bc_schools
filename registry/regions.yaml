@@ -1,0 +1,317 @@
+# Basemap regions: non-overlapping boxes [west, south, east, north]; each gets its own basemap bundle and detail tiles.
+- id: metro
+  name: Metro Vancouver
+  bbox: [-123.33, 49.0, -122.40, 49.43]
+  sea_seeds: [[-123.17, 49.29], [-123.25, 49.32], [-123.25, 49.15], [-122.95, 49.04], [-122.85, 49.01]]
+- id: fraser
+  name: Fraser Valley
+  bbox: [-122.40, 49.0, -121.70, 49.30]
+  sea_seeds: []
+- id: victoria
+  name: Greater Victoria
+  bbox: [-123.95, 48.28, -123.20, 48.72]
+  sea_seeds: [[-123.70, 48.30], [-123.22, 48.42], [-123.50, 48.62], [-123.25, 48.68], [-123.45, 48.35]]
+- id: okanagan
+  name: Central and North Okanagan
+  bbox: [-119.80, 49.70, -119.10, 50.40]
+  sea_seeds: []
+- id: kamloops
+  name: Kamloops
+  bbox: [-120.65, 50.55, -120.10, 50.85]
+  sea_seeds: []
+- id: midisland
+  name: Nanaimo and Oceanside
+  bbox: [-124.60, 48.95, -123.70, 49.40]
+  sea_seeds: [[-123.85, 49.30], [-124.20, 49.38], [-123.75, 49.05], [-124.45, 49.39]]
+- id: comox
+  name: Comox Valley
+  bbox: [-125.15, 49.50, -124.75, 49.85]
+  sea_seeds: [[-124.77, 49.80]]
+- id: sd57
+  name: SD57 town 1
+  bbox: [-122.925, 53.744, -122.591, 54.065]
+  auto_sea: true
+- id: sd57-2
+  name: SD57 town 2
+  bbox: [-119.344, 52.778, -119.184, 52.879]
+  auto_sea: true
+- id: sd57-3
+  name: SD57 town 3
+  bbox: [-120.245, 53.247, -120.085, 53.351]
+  auto_sea: true
+- id: sd57-4
+  name: SD57 town 4
+  bbox: [-123.177, 55.291, -123.017, 55.391]
+  auto_sea: true
+- id: sd48
+  name: SD48 town 1
+  bbox: [-123.213, 49.645, -123.053, 49.823]
+  auto_sea: true
+- id: sd48-2
+  name: SD48 town 2
+  bbox: [-123.072, 50.036, -122.91, 50.201]
+  auto_sea: true
+- id: sd48-3
+  name: SD48 town 3
+  bbox: [-122.882, 50.269, -122.722, 50.374]
+  auto_sea: true
+- id: sd46
+  name: SD46 town 1
+  bbox: [-123.935, 49.4, -123.429, 49.541]
+  auto_sea: true
+- id: sd46-2
+  name: SD46 town 2
+  bbox: [-124.076, 49.571, -123.916, 49.691]
+  auto_sea: true
+- id: sd67
+  name: SD67 town 1
+  bbox: [-119.729, 49.338, -119.508, 49.653]
+  auto_sea: true
+- id: sd72
+  name: SD72 town 1
+  bbox: [-125.324, 49.891, -125.144, 50.096]
+  auto_sea: true
+- id: sd83
+  name: SD83 town 1
+  bbox: [-119.414, 50.504, -119.073, 50.871]
+  auto_sea: true
+- id: sd83-2
+  name: SD83 town 2
+  bbox: [-119.287, 50.4, -119.127, 50.5]
+  auto_sea: true
+- id: sd83-3
+  name: SD83 town 3
+  bbox: [-119.527, 50.871, -119.302, 50.993]
+  auto_sea: true
+- id: sd83-4
+  name: SD83 town 4
+  bbox: [-119.058, 50.785, -118.898, 50.888]
+  auto_sea: true
+- id: sd5
+  name: SD5 town 1
+  bbox: [-115.838, 49.446, -115.678, 49.568]
+  auto_sea: true
+- id: sd5-2
+  name: SD5 town 2
+  bbox: [-115.012, 49.957, -114.852, 50.058]
+  auto_sea: true
+- id: sd5-3
+  name: SD5 town 3
+  bbox: [-114.972, 49.686, -114.812, 49.786]
+  auto_sea: true
+- id: sd5-4
+  name: SD5 town 4
+  bbox: [-115.134, 49.46, -114.974, 49.564]
+  auto_sea: true
+- id: sd8
+  name: SD8 town 1
+  bbox: [-117.419, 49.431, -117.222, 49.551]
+  auto_sea: true
+- id: sd8-2
+  name: SD8 town 2
+  bbox: [-116.565, 49.032, -116.401, 49.151]
+  auto_sea: true
+- id: sd8-3
+  name: SD8 town 3
+  bbox: [-117.621, 49.393, -117.461, 49.496]
+  auto_sea: true
+- id: sd8-4
+  name: SD8 town 4
+  bbox: [-117.358, 49.139, -117.198, 49.24]
+  auto_sea: true
+- id: sd20
+  name: SD20 town 1
+  bbox: [-117.849, 49.031, -117.495, 49.162]
+  auto_sea: true
+- id: sd20-2
+  name: SD20 town 2
+  bbox: [-117.756, 49.238, -117.596, 49.385]
+  auto_sea: true
+- id: sd27
+  name: SD27 town 1
+  bbox: [-122.228, 52.05, -122.068, 52.201]
+  auto_sea: true
+- id: sd27-2
+  name: SD27 town 2
+  bbox: [-121.393, 51.587, -121.233, 51.778]
+  auto_sea: true
+- id: sd28
+  name: SD28 town 1
+  bbox: [-122.748, 52.904, -122.383, 53.135]
+  auto_sea: true
+- id: sd59
+  name: SD59 town 1
+  bbox: [-120.308, 55.668, -120.082, 55.822]
+  auto_sea: true
+- id: sd59-2
+  name: SD59 town 2
+  bbox: [-121.687, 55.646, -121.527, 55.746]
+  auto_sea: true
+- id: sd59-3
+  name: SD59 town 3
+  bbox: [-121.082, 55.074, -120.922, 55.18]
+  auto_sea: true
+- id: sd60
+  name: SD60 town 1
+  bbox: [-121.002, 56.117, -120.641, 56.335]
+  auto_sea: true
+- id: sd82
+  name: SD82 town 1
+  bbox: [-128.672, 54.458, -128.488, 54.584]
+  auto_sea: true
+- id: sd82-2
+  name: SD82 town 2
+  bbox: [-128.724, 54.0, -128.564, 54.112]
+  auto_sea: true
+- id: sd82-3
+  name: SD82 town 3
+  bbox: [-127.72, 55.195, -127.536, 55.316]
+  auto_sea: true
+- id: sd91
+  name: SD91 town 1
+  bbox: [-124.1, 53.959, -123.94, 54.078]
+  auto_sea: true
+- id: sd91-2
+  name: SD91 town 2
+  bbox: [-125.876, 54.185, -125.702, 54.335]
+  auto_sea: true
+- id: sd91-3
+  name: SD91 town 3
+  bbox: [-124.922, 54.009, -124.762, 54.11]
+  auto_sea: true
+- id: sd91-4
+  name: SD91 town 4
+  bbox: [-124.334, 54.394, -124.174, 54.498]
+  auto_sea: true
+- id: sd6
+  name: SD6 town 1
+  bbox: [-117.022, 51.194, -116.859, 51.347]
+  auto_sea: true
+- id: sd6-2
+  name: SD6 town 2
+  bbox: [-116.094, 50.416, -115.934, 50.555]
+  auto_sea: true
+- id: sd6-3
+  name: SD6 town 3
+  bbox: [-116.047, 49.585, -115.887, 49.743]
+  auto_sea: true
+- id: sd70
+  name: SD70 town 1
+  bbox: [-124.882, 49.178, -124.722, 49.322]
+  auto_sea: true
+- id: sd70-2
+  name: SD70 town 2
+  bbox: [-125.625, 48.889, -125.465, 48.99]
+  auto_sea: true
+- id: sd79
+  name: SD79 town 1
+  bbox: [-123.803, 48.72, -123.514, 48.95]
+  auto_sea: true
+- id: sd79-2
+  name: SD79 town 2
+  bbox: [-124.134, 48.772, -123.974, 48.88]
+  auto_sea: true
+- id: sd51
+  name: SD51 town 1
+  bbox: [-118.54, 48.976, -118.38, 49.082]
+  auto_sea: true
+- id: sd58
+  name: SD58 town 1
+  bbox: [-120.869, 50.051, -120.709, 50.171]
+  auto_sea: true
+- id: sd58-2
+  name: SD58 town 2
+  bbox: [-120.597, 49.403, -120.437, 49.519]
+  auto_sea: true
+- id: sd52
+  name: SD52 town 1
+  bbox: [-130.393, 54.171, -130.233, 54.371]
+  auto_sea: true
+- id: sd53
+  name: SD53 town 1
+  bbox: [-119.634, 49.131, -119.474, 49.232]
+  auto_sea: true
+- id: sd53-2
+  name: SD53 town 2
+  bbox: [-119.87, 49.13, -119.71, 49.26]
+  auto_sea: true
+- id: sd53-3
+  name: SD53 town 3
+  bbox: [-119.555, 48.971, -119.395, 49.079]
+  auto_sea: true
+- id: sd64
+  name: SD64 town 1
+  bbox: [-123.385, 48.936, -123.33, 49.541]
+  auto_sea: true
+- id: sd64-2
+  name: SD64 town 2
+  bbox: [-123.2, 48.804, -121.7, 48.958]
+  auto_sea: true
+- id: sd74
+  name: SD74 town 1
+  bbox: [-122.01, 50.635, -121.85, 50.765]
+  auto_sea: true
+- id: sd74-2
+  name: SD74 town 2
+  bbox: [-121.378, 50.684, -121.218, 50.86]
+  auto_sea: true
+- id: sd78
+  name: SD78 town 1
+  bbox: [-121.851, 49.348, -121.691, 49.541]
+  auto_sea: true
+- id: sd78-2
+  name: SD78 town 2
+  bbox: [-121.531, 49.312, -121.371, 49.437]
+  auto_sea: true
+- id: sd85
+  name: SD85 town 1
+  bbox: [-127.13, 50.531, -126.869, 50.676]
+  auto_sea: true
+- id: sd85-2
+  name: SD85 town 2
+  bbox: [-127.557, 50.647, -127.374, 50.777]
+  auto_sea: true
+- id: sd47
+  name: SD47 town 1
+  bbox: [-124.613, 49.71, -124.328, 49.939]
+  auto_sea: true
+- id: sd54
+  name: SD54 town 1
+  bbox: [-126.728, 54.339, -126.568, 54.448]
+  auto_sea: true
+- id: sd54-2
+  name: SD54 town 2
+  bbox: [-127.254, 54.728, -127.094, 54.839]
+  auto_sea: true
+- id: sd10
+  name: SD10 town 1
+  bbox: [-117.885, 50.194, -117.725, 50.296]
+  auto_sea: true
+- id: sd81
+  name: SD81 town 1
+  bbox: [-122.781, 58.759, -122.621, 58.863]
+  auto_sea: true
+- id: sd84
+  name: SD84 town 1
+  bbox: [-126.132, 49.725, -125.972, 49.831]
+  auto_sea: true
+- id: sd19
+  name: SD19 town 1
+  bbox: [-118.278, 50.927, -118.118, 51.065]
+  auto_sea: true
+- id: sd49
+  name: SD49 town 1
+  bbox: [-126.619, 52.337, -126.459, 52.437]
+  auto_sea: true
+- id: sd50
+  name: SD50 town 1
+  bbox: [-132.149, 53.205, -131.942, 53.316]
+  auto_sea: true
+- id: sd87
+  name: SD87 town 1
+  bbox: [-130.083, 58.388, -129.923, 58.488]
+  auto_sea: true
+- id: sd92
+  name: SD92 town 1
+  bbox: [-129.272, 55.144, -129.022, 55.254]
+  auto_sea: true

@@ -1,0 +1,440 @@
+SCHOOL_NUMBER,SCHOOL_NAME,PUBLIC_OR_INDEPENDENT,writers,z,proficient,extending,assess_pct,bcgw_id,bcgw_name
+03995051,Transition Program for Gifted Students,Public School,184,3.7139149832925047,100.0,78.3,99.9,,
+03996019,Little Flower Academy,Independent School,1151,2.950741799465651,97.9,64.9,99.7,2687,Little Flower Academy
+09344004,Andre-Piolat,Public School,97,2.8025047855948957,,,99.4,3797,Andre-Piolat
+03696610,Southridge School,Independent School,870,2.7691905543219963,96.3,57.2,99.2,2449,Southridge School
+03996435,St. John's School,Independent School,568,2.6227871012274018,96.1,55.3,99.0,2714,St. John's School
+03996004,Crofton House,Independent School,1280,2.5829159600659435,96.5,50.4,98.7,2683,Crofton House
+03996645,West Point Grey Academy,Independent School,950,2.579549689135896,97.0,57.0,98.5,2719,West Point Grey Academy
+06196008,St Michaels University School,Independent School,811,2.434250363083076,97.6,44.7,98.3,3301,St. Michaels University School
+04096766,John Knox Christian - Secondary Campus,Independent School,477,2.4327169384839173,96.3,48.4,98.1,2760,John Knox Christian - Secondary Campus
+03996011,York House School,Independent School,803,2.4291410217558025,95.9,47.7,97.8,2685,York House School
+03796694,Southpointe Academy,Independent School,503,2.4082491478686614,94.4,47.1,97.6,2506,Southpointe Academy
+06896730,Aspengrove School,Independent School,140,2.36613016656148,,75.8,97.4,3446,Aspengrove School
+03636242,SAIL Secondary,Public School,166,2.362260211117046,95.7,47.1,97.2,2424,SAIL Secondary
+00596715,The Fernie Academy,Independent School,116,2.349370814989858,,,96.9,1932,The Fernie Academy
+03996002,St. George's School,Independent School,1737,2.2991527225290227,96.0,41.5,96.7,2682,St. George's School
+03996980,VISST,Independent School,36,2.291854150628818,,,96.5,,
+03696026,Crescent Heights Academy,Independent School,76,2.2683006587577124,90.0,44.7,96.2,,
+04296400,Meadowridge School,Independent School,564,2.2662560595474845,94.1,47.9,96.0,2873,Meadowridge School
+09323027,de l'Anse-au-sable,Public School,31,2.2069337870007644,,,95.8,3786,de l'Anse-au-sable
+09393005,Secondaire Jules-Verne,Public School,1473,2.1917752525004257,77.5,21.8,95.6,3820,Secondaire Jules-Verne
+04596367,Collingwood School,Independent School,1463,2.1800534562668816,94.4,42.1,95.3,3030,Collingwood School
+04096946,Urban Academy Senior,Independent School,148,2.1716981107795577,,58.8,95.1,2762,Urban Academy Senior
+09343092,des Pionniers-de-Maillardville,Public School,781,2.1568211142843565,81.9,30.9,94.9,3796,des Pionniers-de-Maillardville
+09393006,École Au coeur de l'île,Public School,97,2.13481614580541,,,94.6,3821,École Au coeur de l'île
+04596701,Mulgrave School,Independent School,1115,2.1337315608988074,95.3,42.0,94.4,3032,Mulgrave School
+03696309,White Rock Christian Academy,Independent School,428,2.0473818003509305,93.6,43.8,94.2,2441,White Rock Christian Academy
+09307013,Secondaire de Nelson,Public School,108,2.0344422065936034,,,94.0,3782,Secondaire de Nelson
+03896178,Richmond Christian School,Independent School,1024,2.0271102381846444,95.4,39.9,93.7,2558,Richmond Christian School
+06196427,Maria Montessori Academy,Independent School,173,1.940698102416624,,,93.5,3311,Maria Montessori Academy
+02396825,Aberdeen Hall Senior,Independent School,578,1.9316413920397513,94.2,45.7,93.3,,
+03996071,Vancouver Christian,Independent School,754,1.9213924986259012,91.1,38.3,93.1,2695,Vancouver Christian
+04496606,Lions Gate Christian Academy,Independent School,178,1.8880964448014896,,59.5,92.8,3003,Lions Gate Christian Academy
+03996692,Stratford Hall,Independent School,506,1.7493897320123928,95.8,36.3,92.6,2722,Stratford Hall
+03996007,Vancouver College,Independent School,1971,1.7406855027511332,91.2,33.4,92.4,2684,Vancouver College
+04545010,Sentinel Secondary,Public School,2739,1.6616907938974275,92.3,35.5,92.1,3012,Sentinel Secondary
+07996005,Brentwood College,Independent School,902,1.6428462238325976,96.6,36.9,91.9,3655,Brentwood College
+09368001,Secondaire de Nanaimo,Public School,49,1.6426113715508466,,,91.7,3809,Secondaire de Nanaimo
+06196010,St. Margaret's,Independent School,277,1.6391663751188918,84.7,45.6,91.5,3302,St. Margaret's
+09372010,Secondaire Carihi,Public School,93,1.5963419264544978,,,91.2,3812,Secondaire Carihi
+04343030,Inquiry Hub,Public School,258,1.5765691531680406,,,91.0,2898,Inquiry Hub
+03939024,University Hill Secondary,Public School,1954,1.5738654431658596,87.8,35.6,90.8,2594,University Hill Secondary
+03939019,Prince Of Wales Secondary,Public School,2383,1.546939615778563,87.5,30.3,90.5,2591,Prince Of Wales Secondary
+04896700,Whistler Waldorf School,Independent School,65,1.538636139480566,,,90.3,3075,Whistler Waldorf School
+04496739,Brockton Preparatory School,Independent School,216,1.517180551655635,,,90.1,3007,Brockton Preparatory School
+03696941,St John Paul II Academy,Independent School,170,1.5092588116684138,,,89.9,2460,St John Paul II Academy
+06196021,Glenlyon Norfolk School,Independent School,840,1.503246410538257,95.1,32.5,89.6,3303,Glenlyon Norfolk School
+03696048,Diamond School,Independent School,180,1.4565595188968603,,,89.4,,
+07996006,Shawnigan Lake,Independent School,846,1.4429574318014824,93.6,30.8,89.2,3656,Shawnigan Lake
+04196031,St. Thomas More Collegiate,Independent School,1511,1.4185493542871428,96.9,34.5,89.0,2822,St. Thomas More Collegiate
+03696394,Pacific Academy,Independent School,1277,1.413446484774549,94.5,33.8,88.7,2443,Pacific Academy
+09393002,Gabrielle-Roy,Public School,577,1.41337301241,,,88.5,3817,Gabrielle-Roy
+03838065,Richmond Secondary,Public School,2812,1.3972033118218004,84.1,32.8,88.3,2556,Richmond Secondary
+03939012,Point Grey st¿yw¿te:n¿ Secondary,Public School,1506,1.390558367487585,91.7,32.6,88.0,2585,Point Grey Secondary
+09361060,Victor-Brodeur,Public School,657,1.3799502157640529,,,87.8,3808,Victor-Brodeur
+07996965,St John's Preparatory Academy Shawnigan,Independent School,160,1.3625970500447306,,,87.6,3663,St John's Preparatory Academy Shawnigan
+03939015,Sir Winston Churchill Secondary,Public School,4929,1.359998519893566,89.6,29.2,87.4,2587,Sir Winston Churchill Secondary
+03838045,Steveston-London Secondary,Public School,2617,1.3423310634444754,80.1,29.6,87.1,2539,Steveston-London Secondary
+04196169,Deer Lake SDA School,Independent School,271,1.3377379413017294,,,86.9,2828,Deer Lake SDA School
+03636049,Semiahmoo Secondary,Public School,3453,1.3346566059606613,89.2,31.6,86.7,2326,Semiahmoo Secondary
+04396588,Traditional Learning Academy,Independent School,68,1.2942864759940316,,,86.4,2953,Traditional Learning Academy
+03838042,J.N. Burnett Secondary,Public School,2152,1.2774550404486171,86.2,30.0,86.2,2536,J.N. Burnett Secondary
+03939008,Lord Byng Secondary,Public School,3363,1.2750984476085259,90.9,28.3,86.0,2582,Lord Byng Secondary
+02396281,Kelowna Christian School,Independent School,798,1.222167912526157,95.5,28.9,85.8,2088,Kelowna Christian School
+03838033,Hugh McRoberts Secondary,Public School,2262,1.2021871728839437,91.1,29.9,85.5,2531,Hugh McRoberts Secondary
+03939022,Eric Hamber Secondary,Public School,3290,1.192597479168104,90.5,28.3,85.3,2593,Eric Hamber Secondary
+09347021,Secondaire Brooks,Public School,34,1.1739207715399307,,,85.1,3801,Secondaire Brooks
+03838062,Robert A. McMath Secondary,Public School,1347,1.1347340388518474,90.5,22.9,84.9,2553,Robert A. McMath Secondary
+06296945,Brookes Westshore,Independent School,223,1.1220986511572335,,,84.6,3353,Brookes Westshore
+04343080,École Dr. Charles Best Secondary,Public School,4647,1.1105758348900414,84.4,23.8,84.4,2930,École Dr. Charles Best Secondary
+04396629,Archbishop Carney Regional Secondary,Independent School,1362,1.105986072335033,90.0,24.9,84.2,2954,Archbishop Carney Regional Secondary
+04545015,West Vancouver Secondary,Public School,2877,1.098495823583886,83.9,26.7,83.9,3013,West Vancouver Secondary
+04141002,Burnaby North Secondary,Public School,3915,1.0817051727531688,81.3,25.0,83.7,2771,Burnaby North Secondary
+04343088,Port Moody Secondary,Public School,3367,1.0551248773393218,84.3,37.1,83.5,2935,Port Moody Secondary
+06196341,St Andrew's Regional High,Independent School,805,1.0537920742835027,93.6,26.3,83.3,3308,St Andrew's Regional High
+02296261,Vernon Christian School,Independent School,459,1.0352584922778845,92.8,28.7,83.0,2032,Vernon Christian School
+07396194,St. Ann's Academy,Independent School,344,1.0222558037359117,96.7,37.5,82.8,3579,St. Ann's Academy
+04496062,St. Thomas Aquinas,Independent School,1116,1.0180108209077086,92.3,28.2,82.6,2997,St. Thomas Aquinas
+04896871,Coast Mountain Academy,Independent School,164,1.0020277940321207,,,82.3,3078,Coast Mountain Academy
+03535050,Walnut Grove Secondary,Public School,4572,0.944120314334293,78.5,23.5,82.1,2270,Walnut Grove Secondary
+03939003,Magee Secondary,Public School,2222,0.9140922356070634,88.3,21.3,81.9,2578,Magee Secondary
+03996451,King David High School,Independent School,589,0.8969104177405796,93.0,38.0,81.7,2715,King David High School
+07996017,Queen Margaret's,Independent School,428,0.8939853083974382,100.0,38.1,81.4,3657,Queen Margaret's
+03696166,Holy Cross Regional High School,Independent School,1926,0.8924575667944936,88.6,20.0,81.2,2439,Holy Cross Regional High School
+03996022,Notre Dame Regional Secondary,Independent School,1638,0.8870207182616207,88.0,22.3,81.0,2688,Notre Dame Regional Secondary
+05496064,Ebenezer Canadian Reformed School,Independent School,229,0.870473449578032,,,80.8,3135,Ebenezer Canadian Reformed School
+03838024,R.C. Palmer Secondary,Public School,1080,0.8644891045317171,76.4,24.7,80.5,2524,R C Palmer Secondary
+04296099,Maple Ridge Christian School,Independent School,291,0.8574731268029498,,,80.3,2870,Maple Ridge Christian School
+03696476,Regent Christian Academy,Independent School,558,0.8571381770641479,94.2,22.8,80.1,2445,Regent Christian Academy
+03636141,Fraser Heights Secondary,Public School,3521,0.8532435074494342,87.2,24.5,79.8,2378,Fraser Heights Secondary
+03636177,Grandview Heights Secondary,Public School,3508,0.8389920259684219,82.5,23.0,79.6,2408,Grandview Heights Secondary
+03596289,Credo Christian Schools,Independent School,616,0.836287206437453,87.4,23.5,79.4,2288,Credo Christian Schools
+04444022,Argyle Secondary,Public School,3210,0.8340616118678795,76.9,20.6,79.2,2979,Argyle Secondary
+06196084,Pacific Christian School,Independent School,778,0.8231568605897657,92.0,23.2,78.9,3304,Pacific Christian School
+04444025,Handsworth Secondary,Public School,3459,0.7991495542822941,92.1,27.1,78.7,2982,Handsworth Secondary
+04141011,Moscrop Secondary,Public School,3431,0.7978808625202372,86.3,21.1,78.5,2775,Moscrop Secondary
+03496425,Dasmesh Punjabi School,Independent School,560,0.7926737799878107,95.7,22.5,78.2,2235,Dasmesh Punjabi School
+07296335,Campbell River Christian School,Independent School,217,0.7791763136372245,,,78.0,3529,Campbell River Christian School
+06161049,Mount Douglas Secondary,Public School,2075,0.7784892057083029,81.4,25.6,77.8,3285,Mount Douglas Secondary
+09196232,Northside Christian School,Independent School,43,0.7573749361042955,,,77.6,3770,Northside Christian School
+03996944,St Regis Secondary School,Independent School,145,0.7559044710992328,65.6,31.2,77.3,2736,St Regis Secondary School
+03998004,Vancouver Learning Network,Public School,176,0.7469388692424396,91.5,33.9,77.1,2741,Vancouver Learning Network
+03696266,Surrey Christian School,Independent School,854,0.7448575928613823,89.4,20.1,76.9,2440,Surrey Christian School
+07171054,Ecole Secondaire Mark R Isfeld Secondary,Public School,2068,0.7415300483797442,87.3,19.8,76.7,3491,Ecole Secondaire Mark R Isfeld Secondary
+08396240,King's Christian School,Independent School,302,0.6914961421462504,,,76.4,3725,King's Christian School
+04199145,Burnaby Online Program,Public School,121,0.6878512247160016,,,76.2,2835,Burnaby Online Program
+03596376,The King's School,Independent School,114,0.6851194389376001,,,76.0,2290,The King's School
+06363020,Stelly's Secondary,Public School,2127,0.669568992263777,89.2,23.7,75.7,3365,Stelly's Secondary
+03535056,Langley Fundamental Middle/Secondary Sch,Public School,1009,0.6642747552706766,92.0,32.5,75.5,2276,Langley Fundamental Middle/Secondary Sch
+03636156,Elgin Park Secondary,Public School,2948,0.6599796138581067,84.3,23.6,75.3,2392,Elgin Park Secondary
+02396013,Immaculata Regional High School,Independent School,482,0.6480161300717371,96.8,35.5,75.1,2085,Immaculata Regional High School
+03434064,Abbotsford School Of Integrated Arts,Public School,506,0.6325406282930345,94.1,34.1,74.8,2229,Abbotsford School Of Integrated Arts
+03939006,Kitsilano Secondary,Public School,3373,0.6208840790334237,75.5,23.1,74.6,2580,Kitsilano Secondary
+07396838,Ascend Online Distributed Learning Prg.,Independent School,132,0.6168987096890615,,,74.4,3581,Ascend Online Distributed Learning Prg.
+03396354,Mount Cheam Christian School,Independent School,339,0.6165019911578111,,,74.1,2181,Mount Cheam Christian School
+04444047,Seycove Secondary Community,Public School,1287,0.6149874141583304,83.8,22.2,73.9,2994,Seycove Secondary Community
+03496069,Abbotsford Christian School,Independent School,1094,0.6103315668351168,90.0,19.5,73.7,2232,Abbotsford Christian School
+03496020,Mennonite Educational Institute,Independent School,1914,0.6028217778486666,82.1,18.3,73.5,2231,Mennonite Educational Institute
+06196868,Pacific School of Innovation and Inquiry,Independent School,286,0.6012131149038374,,,73.2,3316,Pacific School of Innovation and Inquiry
+04545081,Rockridge Secondary,Public School,181,0.5925892822761623,91.2,24.3,73.0,3028,Rockridge Secondary
+06398007,South Island Distance Education School,Public School,307,0.5898039567780563,,,72.8,3373,South Island Distance Education School
+03939011,Vancouver Technical Secondary,Public School,3568,0.584306875378018,76.2,19.0,72.6,2584,Vancouver Technical Secondary
+05796230,Cedars Christian School,Independent School,346,0.5761264056617503,,,72.3,3185,Cedars Christian School
+04141063,Burnaby Mountain Secondary,Public School,3185,0.5721156192503017,77.6,23.0,72.1,2815,Burnaby Mountain Secondary
+05496124,Bulkley Valley Christian School,Independent School,232,0.5660634920333034,,,71.9,3137,Bulkley Valley Christian School
+06363021,Claremont Secondary,Public School,2968,0.5517993062213514,83.4,19.6,71.6,3366,Claremont Secondary
+03838031,Hugh Boyd Secondary,Public School,1440,0.5375173269477987,85.3,24.5,71.4,2530,Hugh Boyd Secondary
+03737040,Seaquam Secondary,Public School,3259,0.5324001478943765,74.3,22.4,71.2,2498,Seaquam Secondary
+03696830,iLearn Secondary School Society,Independent School,33,0.5260845123911383,,,71.0,2455,iLearn Secondary School Society
+06396767,Regent Christian Online Academy,Independent School,644,0.5240755721047577,,,70.7,3372,Regent Christian Online Academy
+03838064,A.R. MacNeill Secondary,Public School,1816,0.5159051112572856,73.0,19.3,70.5,2555,A.R. MacNeill Secondary
+02323059,Okanagan Mission Secondary,Public School,3598,0.5013721959498139,83.5,20.9,70.3,2065,Okanagan Mission Secondary
+03596311,Langley Christian School,Independent School,848,0.49620647786290617,88.9,17.1,70.0,2289,Langley Christian School
+08296183,Centennial Christian School,Independent School,154,0.47099324370735585,,,69.8,3693,Centennial Christian School
+07396280,Kamloops Christian School,Independent School,247,0.461245326355629,,,69.6,3580,Kamloops Christian School
+03636105,Earl Marriott Secondary,Public School,3131,0.4609697894005106,77.3,17.8,69.4,2356,Earl Marriott Secondary
+04141005,Alpha Secondary,Public School,2713,0.46046512781235927,74.2,18.4,69.1,2772,Alpha Secondary
+02222022,Kalamalka Secondary,Public School,1330,0.4472253956556976,78.5,20.9,68.9,2025,Kalamalka Secondary
+03696720,Traditional Learning Academy Online,Independent School,942,0.43885684825576393,88.2,19.7,68.7,2452,Traditional Learning Academy Online
+03396209,Timothy Christian School,Independent School,332,0.43504820733288074,,,68.5,2179,Timothy Christian School
+04343125,Gleneagle Secondary,Public School,2847,0.432072351908007,71.0,23.2,68.2,2944,Gleneagle Secondary
+01919003,Revelstoke Secondary,Public School,820,0.42895595744435877,90.5,26.5,68.0,1995,Revelstoke Secondary
+04848022,Whistler Secondary,Public School,1218,0.420012520741136,80.2,16.3,67.8,3069,Whistler Secondary
+03396251,Highroad Academy,Independent School,211,0.417069107769054,,,67.5,2180,Highroad Academy
+04396579,British Columbia Christian Academy,Independent School,242,0.4154905691753856,,,67.3,2952,British Columbia Christian Academy
+03939018,David Thompson Secondary,Public School,3064,0.4110420563524267,76.7,19.9,67.1,2590,David Thompson Secondary
+03996030,St. Patrick Regional Secondary,Independent School,918,0.40981449695773386,89.7,25.6,66.9,2691,St. Patrick Regional Secondary
+05796491,Westside Academy,Independent School,36,0.4051006510359547,,,66.6,3187,Westside Academy
+02396738,Heritage Christian Online School,Independent School,2436,0.3735926911981728,72.3,15.3,66.4,2096,Heritage Christian Online School
+00886018,J V Humphries Elem-Secondary,Public School,213,0.34582677726313754,,,66.2,1975,J V Humphries Elem-Secondary
+06161024,Oak Bay Secondary,Public School,3573,0.34141052805070726,76.0,16.1,65.9,3269,Oak Bay Secondary
+03939010,Templeton Secondary,Public School,2079,0.3411985848867994,75.4,21.5,65.7,2583,Templeton Secondary
+09199085,EBUS Academy,Public School,770,0.3366902883784049,88.3,20.0,65.5,3773,EBUS Academy
+04343127,Heritage Woods Secondary,Public School,3987,0.33224480166525694,86.0,17.3,65.3,2945,Heritage Woods Secondary
+04141062,Burnaby South Secondary,Public School,3482,0.32601430402344755,82.1,22.4,65.0,2814,Burnaby South Secondary
+06777002,Summerland Secondary,Public School,1236,0.32545298365816316,76.0,14.5,64.8,3399,Summerland Secondary
+07196327,Phil & Jennie Gaglardi Academy,Independent School,88,0.31753812727119596,,,64.6,3506,Phil & Jennie Gaglardi Academy
+00596640,Kootenay Christian Academy,Independent School,126,0.29701697648234127,,,64.4,1931,Kootenay Christian Academy
+04343130,Pinetree Secondary,Public School,4006,0.2877013525341788,82.5,26.1,64.1,2946,Pinetree Secondary
+03636167,Fleetwood Park Secondary,Public School,3963,0.2776830914364971,84.4,18.3,63.9,2401,Fleetwood Park Secondary
+07324012,South Kamloops Secondary,Public School,2378,0.27325377178161214,67.4,13.2,63.7,3536,South Kamloops Secondary
+00603008,Selkirk Secondary School,Public School,1156,0.26734434213659153,72.9,15.7,63.4,1937,Selkirk Secondary School
+03535029,Langley Fine Arts School,Public School,986,0.266417371562748,89.9,22.8,63.2,2253,Langley Fine Arts School
+03939017,Sir Charles Tupper Secondary,Public School,2476,0.2640832006000482,76.9,22.0,63.0,2589,Sir Charles Tupper Secondary
+02011012,J Lloyd Crowe Secondary,Public School,2085,0.2630322426898568,75.8,17.1,62.8,2004,J Lloyd Crowe Secondary
+04496214,Vancouver Waldorf School,Independent School,57,0.26282293384627825,,,62.5,3001,Vancouver Waldorf School
+06464010,Gulf Islands Secondary,Public School,1029,0.25931668801412006,70.6,14.8,62.3,3382,Gulf Islands Secondary
+04040008,New Westminster Secondary,Public School,6272,0.25734202844344584,68.8,16.0,62.1,2749,New Westminster Secondary
+04444026,Windsor Secondary,Public School,2069,0.2399376871836197,67.0,14.7,61.8,2983,Windsor Secondary
+03535041,R E Mountain Secondary,Public School,5984,0.21342160438069968,70.6,14.9,61.6,2262,R E Mountain Secondary
+06868010,Dover Bay Secondary,Public School,3156,0.19248915765073402,72.3,14.9,61.4,3412,Dover Bay Secondary
+02299151,VLearn.ca,Public School,94,0.19161827079282986,,,61.2,2035,VLearn.ca
+06896256,Nanaimo Christian School,Independent School,588,0.1794148659512045,86.1,24.5,60.9,3445,Nanaimo Christian School
+08396714,Christian Homelearners eStreams,Independent School,562,0.16742649879600163,76.7,36.7,60.7,3728,Christian Homelearners eStreams
+07198008,North Island Distance Education,Public School,917,0.16600754604588197,,,60.5,3508,North Island Distance Education
+03496595,St. John Brebeuf Regional Secondary,Independent School,370,0.16225488578466263,87.1,16.1,60.3,2237,St. John Brebeuf Regional Secondary
+07171041,Highland Secondary,Public School,1492,0.15722773493907632,68.2,16.3,60.0,3486,Highland Secondary
+03636164,Sullivan Heights Secondary,Public School,4193,0.14558919032331466,70.4,14.4,59.8,2399,Sullivan Heights Secondary
+04141001,Burnaby Central Secondary,Public School,3126,0.13693024388836125,86.8,24.2,59.6,2770,Burnaby Central Secondary
+03636028,North Surrey Secondary,Public School,3319,0.13409798284495658,70.3,13.8,59.3,2310,North Surrey Secondary
+05113010,Boundary Central Secondary,Public School,53,0.11661229957423412,,,59.1,3101,Boundary Central Secondary
+03333018,Sardis Secondary,Public School,4445,0.08864413312186548,62.5,11.9,58.9,2159,Sardis Secondary
+03434061,Abbotsford Traditional School,Public School,1138,0.0831534031991832,91.5,21.2,58.7,2228,Abbotsford Traditional School
+03596061,Fraser Valley Adventist Academy,Independent School,210,0.06961815246473092,,,58.4,2287,Fraser Valley Adventist Academy
+03838058,Cambie Secondary,Public School,1184,0.055551772046438,38.5,,58.2,2550,Cambie Secondary
+08383043,J.L. Jackson Secondary,Public School,2236,0.050970853094540906,48.6,7.8,58.0,3711,J.L. Jackson Secondary
+03996601,West Coast Christian School,Independent School,44,0.04818899465422744,,,57.7,,
+03636232,Ecole Panorama Ridge Secondary,Public School,3858,0.04764817343191711,80.1,15.9,57.5,2423,Ecole Panorama Ridge Secondary
+07324057,Sa-Hali Secondary,Public School,2256,0.04515085857912974,68.0,13.1,57.3,3557,Sa-Hali Secondary
+03939016,Killarney Secondary,Public School,3577,0.04310596767922293,74.3,14.0,57.1,2588,Killarney Secondary
+00501007,Jaffray Elem-Jr Secondary,Public School,74,0.03968862584388165,,,56.8,1914,Jaffray Elem-Jr Secondary
+02222017,Vernon Secondary,Public School,2410,0.03685684061111924,55.9,11.8,56.6,2022,Vernon Secondary
+03838044,Matthew McNair Secondary,Public School,1629,0.031793008983730164,58.3,15.9,56.4,2538,Matthew McNair Secondary
+04141007,Cariboo Hill Secondary,Public School,1524,0.028704739620840688,75.4,18.1,56.2,2773,Cariboo Hill Secondary
+03396181,Unity Christian School,Independent School,507,0.02275130647288473,,,55.9,2177,Unity Christian School
+03939020,Windermere Community Secondary,Public School,2403,0.004619088611742406,76.0,13.5,55.7,2592,Windermere Community Secondary
+03434054,Robert Bateman Secondary,Public School,2684,-0.01259542099575299,78.7,17.4,55.5,2221,Robert Bateman Secondary
+03737037,South Delta Secondary,Public School,3019,-0.024566860424485117,65.0,12.6,55.2,2495,South Delta Secondary
+06161057,Reynolds Secondary,Public School,2659,-0.032326879122264646,58.8,10.8,55.0,3290,Reynolds Secondary
+03636215,Ecole Salish Secondary,Public School,3223,-0.04089107117711628,77.4,17.6,54.8,2421,Ecole Salish Secondary
+03636045,Johnston Heights Secondary,Public School,3640,-0.048543215692470144,77.4,18.1,54.6,2324,Johnston Heights Secondary
+05496091,Houston Christian School,Independent School,138,-0.05846080492835717,,,54.3,3136,Houston Christian School
+05796841,Pathways Academy,Independent School,308,-0.0696880130783005,,,54.1,3189,Pathways Academy
+02399159,eSchool23,Public School,148,-0.07007551012841173,,,53.9,2099,eSchool23
+04343132,Ecole Riverside Secondary,Public School,3782,-0.07225698973404988,67.4,10.4,53.6,2947,Ecole Riverside Secondary
+06363022,Parkland Secondary,Public School,1213,-0.0825107469222256,53.0,12.1,53.4,3367,Parkland Secondary
+00618005,Golden Secondary,Public School,695,-0.08408897317270193,,,53.2,1947,Golden Secondary
+04444012,Sutherland Secondary,Public School,2231,-0.08824174044919907,75.5,23.9,53.0,2972,Sutherland Secondary
+03737034,Burnsview Secondary,Public School,1884,-0.09089943901134202,71.2,11.6,52.7,2493,Burnsview Secondary
+03535064,Langley Equestrian Academy,Public School,58,-0.09366452504425025,,,52.5,,
+09357012,Secondaire Duchess-Park,Public School,106,-0.10215455434185777,,,52.3,3805,Secondaire Duchess-Park
+05112002,Grand Forks Secondary,Public School,982,-0.10239351692244861,83.0,17.4,52.1,3096,Grand Forks Secondary
+03434038,Yale Secondary,Public School,3130,-0.11539515205235559,75.2,15.9,51.8,2207,Yale Secondary
+06715002,Penticton Secondary,Public School,3068,-0.12395601756469238,62.5,8.9,51.6,3385,Penticton Secondary
+05996252,Mountain Christian School,Independent School,157,-0.12446249447164101,,,51.4,3226,Mountain Christian School
+08396713,Anchor Academy (DL),Independent School,426,-0.12497137719324969,,,51.1,3727,Anchor Academy (DL)
+01010006,Nakusp Secondary,Public School,248,-0.12930502742659733,,,50.9,1992,Nakusp Secondary
+03636041,Lord Tweedsmuir Secondary,Public School,4128,-0.13001177216283394,61.7,7.9,50.7,2321,Lord Tweedsmuir Secondary
+02222007,W.L. Seaton Secondary,Public School,2171,-0.13130727665166192,67.2,15.7,50.5,2015,W.L. Seaton Secondary
+06262038,Royal Bay Secondary,Public School,4486,-0.13137954485084682,58.7,10.5,50.2,3346,Royal Bay Secondary
+03699142,Surrey Academy of Innovative Learning,Public School,387,-0.1386697529157609,,,50.0,2466,Surrey Academy of Innovative Learning
+03996870,Alexander Academy,Independent School,43,-0.16096524217179095,,,49.8,2728,Alexander Academy
+03939001,King George Secondary,Public School,1485,-0.164400906705274,69.7,10.8,49.5,2577,King George Secondary
+06060064,Energetic Learning Campus,Public School,1382,-0.16629510686812846,,,49.3,3247,Energetic Learning Campus
+00807013,L V Rogers Secondary,Public School,2317,-0.16695672760265928,70.7,13.2,49.1,1960,L V Rogers Secondary
+03696585,Khalsa Secondary School (Surrey),Independent School,1360,-0.1701148119987149,40.0,12.9,48.9,2446,Khalsa Secondary School (Surrey)
+00505034,Fernie Secondary,Public School,1005,-0.17170115508941022,,,48.6,1928,Fernie Secondary
+05898002,South Central Interior Distance ED,Public School,169,-0.18115083027550424,,,48.4,3204,South Central Interior Distance ED
+04242001,Maple Ridge Secondary,Public School,2544,-0.1957018187743191,58.0,6.5,48.2,2840,Maple Ridge Secondary
+03996721,SelfDesign Learning Community (DL),Independent School,1431,-0.19653612852262914,59.8,13.8,47.9,2724,SelfDesign Learning Community (DL)
+00886016,Elev8 Homelinks,Public School,163,-0.2335234373127134,,,47.7,1974,Elev8 Homelinks
+03499101,Abbotsford Virtual School,Public School,372,-0.26021028574089516,,,47.5,2240,Abbotsford Virtual School
+03939014,Gladstone Secondary,Public School,2307,-0.27599172698952645,63.8,9.6,47.3,2586,Gladstone Secondary
+03636248,Kwantlen Park Secondary,Public School,3359,-0.3062433679922504,72.9,13.9,47.0,2426,Kwantlen Park Secondary
+07324014,Kamloops School of the Arts,Public School,417,-0.3075074579087557,,,46.8,3537,Kamloops School of the Arts
+00896749,CHEK-ABC,Independent School,94,-0.3193112202191439,,,46.6,1982,CHEK-ABC
+04242003,Pitt Meadows Secondary,Public School,1986,-0.31993257264615743,55.5,13.6,46.4,2842,Pitt Meadows Secondary
+02396023,Okanagan Christian School,Independent School,51,-0.3220810600775211,,,46.1,2086,Okanagan Christian School
+03737003,Delta Secondary,Public School,2534,-0.32351912300714225,36.8,8.6,45.9,2471,Delta Secondary
+04242045,Samuel Robertson Technical Secondary,Public School,1823,-0.32882261659053386,50.6,7.3,45.7,2865,Samuel Robertson Technical Secondary
+07272010,Carihi Secondary,Public School,2319,-0.3342716125898241,75.6,13.2,45.4,3510,Carihi Secondary
+04242038,Thomas Haney Secondary,Public School,2200,-0.337197124651933,78.1,14.7,45.2,2859,Thomas Haney Secondary
+07399103,@KOOL,Public School,317,-0.3372401387607228,,,45.0,3585,@KOOL
+03535036,Brookswood Secondary,Public School,2010,-0.34584626116286526,87.5,13.4,44.8,2257,Brookswood Secondary
+02396479,Flex Academy,Independent School,236,-0.3492629906588076,,,44.5,2090,Flex Academy
+08282039,Mount Elizabeth Middle/Secondary,Public School,836,-0.3572932925434123,42.6,,44.3,3676,Mount Elizabeth Middle/Secondary
+03737021,Delview Secondary,Public School,1005,-0.36457364235019085,,,44.1,2482,Delview Secondary
+02323076,Kelowna Secondary,Public School,7015,-0.372737613228322,60.0,8.1,43.8,2078,Kelowna Secondary
+02323051,Mount Boucherie Secondary,Public School,5283,-0.37522718689200574,46.5,4.8,43.6,2060,Mount Boucherie Secondary
+00604015,David Thompson Secondary,Public School,1058,-0.3787695495863241,,,43.4,1943,David Thompson Secondary
+06161064,Lambrick Park Secondary,Public School,1209,-0.3794043135574009,,12.0,43.2,3294,Lambrick Park Secondary
+03996332,Fraser Academy,Independent School,417,-0.40505571785660244,,,42.9,2712,Fraser Academy
+06161048,Esquimalt High School,Public School,1376,-0.40934055644384215,50.9,13.4,42.7,3284,Esquimalt High School
+04646008,Elphinstone Secondary,Public School,1259,-0.4093874035538554,52.8,18.1,42.5,3037,Elphinstone Secondary
+04799161,Partners in Education Program (PIE),Public School,72,-0.4106402312728162,27.0,,42.3,3060,Partners in Education Program (PIE)
+04444036,Carson Graham Secondary,Public School,3360,-0.4216418971627847,74.4,16.4,42.0,2989,Carson Graham Secondary
+07324045,Valleyview Secondary,Public School,2111,-0.4226073674486638,,,41.8,3551,Valleyview Secondary
+06969014,Kwalikum Secondary,Public School,1670,-0.42409849257787013,32.5,6.4,41.6,3454,Kwalikum Secondary
+05314008,Osoyoos Secondary,Public School,492,-0.4380231031144023,,,41.3,3120,Osoyoos Secondary
+04242002,Garibaldi Secondary,Public School,2362,-0.4508547726623495,57.1,7.0,41.1,2841,Garibaldi Secondary
+06098006,The Key Learning Centre DL,Public School,35,-0.4518469508735651,,,40.9,3252,The Key Learning Centre DL
+05757101,College Heights Secondary,Public School,2264,-0.46623455356491567,47.4,7.8,40.7,3172,College Heights Secondary
+06969012,Ecole Secondaire Ballenas Secondary,Public School,2027,-0.4828673861512305,34.2,7.1,40.4,3453,Ecole Secondaire Ballenas Secondary
+03636175,Clayton Heights Secondary,Public School,2940,-0.48989034666923126,62.3,6.3,40.2,2406,Clayton Heights Secondary
+06262033,Edward Milne Community School,Public School,1811,-0.49962553427806766,,,40.0,3341,Edward Milne Community School
+08383035,Salmon Arm Secondary,Public School,1335,-0.5048229118949671,69.5,12.3,39.7,3703,Salmon Arm Secondary
+06899308,Island Connected K-12,Public School,175,-0.5169075624142729,,,39.5,3450,Island Connected K-12
+05757074,Valemount Secondary,Public School,135,-0.5185088785616186,,,39.3,3160,Valemount Secondary
+02222025,Clarence Fulton Secondary,Public School,1559,-0.5231140691377938,54.2,9.2,39.1,2027,Clarence Fulton Secondary
+02323028,George Elliot Secondary,Public School,2220,-0.5305758077737711,71.0,9.3,38.8,2044,George Elliot Secondary
+03434052,Rick Hansen Secondary,Public School,2667,-0.5396434094240983,71.6,10.7,38.6,2219,Rick Hansen Secondary
+02009010,Stanley Humphries Secondary,Public School,1414,-0.5416696048514806,,8.1,38.4,2000,Stanley Humphries Secondary
+03636047,Guildford Park Secondary,Public School,3060,-0.547944034757254,51.2,6.9,38.2,2325,Guildford Park Secondary
+07996086,Duncan Christian School,Independent School,448,-0.5486584252080312,,28.2,37.9,3658,Duncan Christian School
+03434041,W J Mouat Secondary,Public School,4161,-0.5516865043387391,51.0,7.7,37.7,2208,W J Mouat Secondary
+04343136,Terry Fox Secondary,Public School,4086,-0.5625308210188719,56.6,5.4,37.5,2948,Terry Fox Secondary
+05314001,Southern Okanagan Secondary,Public School,1122,-0.5802290937198971,,,37.2,3115,Southern Okanagan Secondary
+00807025,Mount Sentinel Secondary,Public School,533,-0.5926702425301799,,,37.0,1964,Mount Sentinel Secondary
+04646017,Chatelech Secondary,Public School,1321,-0.5932353105714501,,,36.8,3044,Chatelech Secondary
+03535010,U-Connect,Public School,195,-0.6071366618521699,,,36.6,2243,U-Connect
+09191024,Nechako Valley Secondary,Public School,1029,-0.6147934566027052,,,36.3,3769,Nechako Valley Secondary
+07575014,Mission Senior Secondary,Public School,4391,-0.6220109917996712,52.2,6.3,36.1,3600,Mission Senior Secondary
+04343076,Centennial Secondary,Public School,3702,-0.6277859340780576,55.3,8.3,35.9,2928,Centennial Secondary
+06868015,Wellington Secondary,Public School,1977,-0.6280711377975604,,,35.6,3414,Wellington Secondary
+07171040,Georges P. Vanier Secondary,Public School,3102,-0.6464157346942132,44.9,4.8,35.4,3485,Georges P. Vanier Secondary
+03636150,Tamanawis Secondary,Public School,3572,-0.6539659973692025,60.7,7.2,35.2,2387,Tamanawis Secondary
+03333044,GW Graham Secondary,Public School,4445,-0.6583964486954821,49.3,5.9,35.0,2173,GW Graham Secondary
+07070001,Alberni District Secondary,Public School,2555,-0.6622531826081414,53.8,5.8,34.7,3467,Alberni District Secondary
+04848004,Howe Sound Secondary,Public School,2769,-0.6622677461038793,44.1,4.2,34.5,3061,Howe Sound Secondary
+07373081,Brocklehurst Secondary School,Public School,289,-0.6667621020156618,,,34.3,3574,Brocklehurst Secondary School
+03939007,John Oliver Secondary,Public School,2302,-0.6689503047199965,54.2,7.6,34.1,2581,John Oliver Secondary
+07324044,Norkam Secondary School,Public School,2644,-0.6729617075795622,46.5,9.8,33.8,3550,Norkam Secondary School
+03996659,Century High School,Independent School,222,-0.6816611584709517,,,33.6,,
+06299164,SD62 Online School,Public School,145,-0.6928146352028276,,,33.4,3355,SD62 Online School
+05050012,Gidgalang Kuuyas Naay,Public School,143,-0.6989753461283906,,,33.1,3091,Gidgalang Kuuyas Naay
+07272012,Timberline Secondary School,Public School,1537,-0.7080432324799918,,,32.9,3511,Timberline Secondary School
+06399075,SD 63 Individual Learning Centre,Public School,202,-0.7217096011321125,26.7,,32.7,3374,SD 63 Individual Learning Centre
+06161018,Victoria High,Public School,2259,-0.7258377386462977,44.8,7.4,32.5,3265,Victoria High
+06868001,Nanaimo District Secondary,Public School,3602,-0.7280889063408077,51.7,8.6,32.2,3408,Nanaimo District Secondary
+04747021,Brooks Secondary,Public School,1812,-0.7357187350643296,38.7,7.7,32.0,3056,Brooks Secondary
+03636114,Enver Creek Secondary,Public School,3345,-0.7362176104939567,53.9,8.6,31.8,2362,Enver Creek Secondary
+07324055,Westsyde Secondary,Public School,1580,-0.7658697268580906,,,31.5,3555,Westsyde Secondary
+06363000,Continuing Ed SD 63,Public School,39,-0.7662908715421021,,,31.3,3356,Continuing Ed SD 63
+04848021,Pemberton Secondary,Public School,621,-0.7663104025316068,,,31.1,3068,Pemberton Secondary
+08280007,Kitimat City High,Public School,183,-0.7710527319622938,,,30.9,3674,Kitimat City High
+03737038,Sands Secondary,Public School,1283,-0.7764437560175287,28.6,,30.6,2496,Sands Secondary
+04141068,Byrne Creek Community Secondary,Public School,2168,-0.7799726625600659,47.6,8.3,30.4,2818,Byrne Creek Community Secondary
+04242004,Westview Secondary,Public School,1655,-0.7961546986512574,17.6,,30.2,2843,Westview Secondary
+06262013,Belmont Secondary,Public School,4321,-0.8034365415582039,58.6,4.8,30.0,3329,Belmont Secondary
+08288024,Caledonia Secondary,Public School,2126,-0.8054805047750545,34.7,21.1,29.7,3687,Caledonia Secondary
+08321004,Pleasant Valley Secondary,Public School,1342,-0.8185033393455835,29.5,,29.5,3701,Pleasant Valley Secondary
+03636246,Princess Margaret Secondary,Public School,3111,-0.8339340660439789,39.1,8.4,29.3,2425,Princess Margaret Secondary
+06999123,Pass/Woodwinds Alternate,Public School,36,-0.8531814836495877,,,29.0,3465,Pass/Woodwinds Alternate
+03896927,Maple Hill School,Independent School,44,-0.8540122708843989,,,28.8,2570,Maple Hill School
+04496204,Kenneth Gordon,Independent School,179,-0.8851308175966665,,,28.6,3000,Kenneth Gordon
+03939004,Britannia Community Secondary,Public School,1147,-0.890470512400147,28.5,,28.4,2579,Britannia Community Secondary
+06060015,North Peace Secondary,Public School,3238,-0.893113309151296,57.4,5.8,28.1,3230,North Peace Secondary
+03636022,Queen Elizabeth Secondary,Public School,3543,-0.8967303370442726,55.2,8.5,27.9,2309,Queen Elizabeth Secondary
+06868002,Ladysmith Secondary,Public School,1429,-0.9002172294090469,,,27.7,3409,Ladysmith Secondary
+02396719,Kleos Open Learning,Independent School,204,-0.9056794823319848,,,27.4,2095,Kleos Open Learning
+03333012,Chilliwack Secondary,Public School,3799,-0.9294409345665222,41.4,6.0,27.2,2154,Chilliwack Secondary
+03737012,North Delta Secondary,Public School,3082,-0.9355714951542191,23.9,,27.0,2475,North Delta Secondary
+00502001,Mount Baker Secondary,Public School,2996,-0.9474110782185379,45.8,4.1,26.8,1918,Mount Baker Secondary
+02323044,Rutland Senior Secondary,Public School,4361,-0.9597498615269251,50.6,5.2,26.5,2054,Rutland Senior Secondary
+06999094,Collaborative Education Alternative Prg.,Public School,147,-0.9607617707306725,,,26.3,3464,Collaborative Education Alternative Prg.
+02222027,Charles Bloom Secondary,Public School,505,-0.9626728357797153,25.5,,26.1,2029,Charles Bloom Secondary
+05798005,Central Interior Distance Education,Public School,48,-0.9690252705483017,,,25.9,3190,Central Interior Distance Education
+06161063,Spectrum Community,Public School,3005,-0.9732762027884692,,,25.6,3293,Spectrum Community
+08383044,Eagle River Secondary,Public School,255,-1.0027099031318814,,,25.4,3712,Eagle River Secondary
+03939000,Vancouver School Board Adult Education,Public School,129,-1.0111583353993614,,,25.2,2576,Vancouver School Board Adult Education
+03636079,L.A. Matheson Secondary,Public School,2263,-1.0129930022616953,41.1,4.1,24.9,2348,L.A. Matheson Secondary
+07965039,Frances Kelsey Secondary,Public School,2059,-1.0205839804761345,20.4,,24.7,3640,Frances Kelsey Secondary
+07326005,Clearwater Secondary,Public School,424,-1.0207097564341723,26.7,,24.5,3568,Clearwater Secondary
+08389002,A.L. Fortune Secondary,Public School,644,-1.026333435878076,,,24.3,3714,A.L. Fortune Secondary
+06715008,Princess Margaret Secondary,Public School,1536,-1.028184529648818,26.0,,24.0,3390,Princess Margaret Secondary
+07979049,Chemainus Secondary,Public School,605,-1.049894240643735,30.9,,23.8,3652,Chemainus Secondary
+06060039,Prespatou Elem-Secondary,Public School,153,-1.0564966794575144,,,23.6,3236,Prespatou Elem-Secondary
+05252018,Charles Hays Secondary,Public School,1131,-1.0606404832218874,38.4,8.7,23.3,3110,Charles Hays Secondary
+03535019,Langley Secondary,Public School,2327,-1.0618432782540332,20.5,,23.1,2247,Langley Secondary
+07965009,Cowichan Secondary,Public School,2064,-1.0627130295686,42.4,5.6,22.9,,
+02796177,Cariboo Adventist Academy,Independent School,31,-1.0683456864881267,,,22.7,2121,Cariboo Adventist Academy
+00505033,Elkford Elementary Secondary,Public School,396,-1.068637579641364,,,22.4,1927,Elkford Elementary Secondary
+03434022,Abbotsford Senior Secondary School,Public School,3364,-1.0913213798734578,37.8,6.9,22.2,2195,Abbotsford Senior Secondary School
+04646012,Pender Harbour Elem-Secondary,Public School,102,-1.0983507298471387,,,22.0,3040,Pender Harbour Elem-Secondary
+05959008,Dawson Creek Secondary,Public School,2131,-1.1001728878285006,62.9,6.6,21.8,3209,Dawson Creek Secondary
+00886007,Kootenay River Secondary,Public School,1336,-1.1044679332027771,28.0,,21.5,1972,Kootenay River Secondary
+03535034,D.W. Poppy Secondary,Public School,1219,-1.1334470944618558,23.6,,21.3,2256,D.W. Poppy Secondary
+05454013,Smithers Secondary,Public School,1324,-1.142008404016758,32.5,,21.1,3134,Smithers Secondary
+03333045,Imagine High Integrated Arts/Technology,Public School,823,-1.1424767771696593,16.3,,20.8,2174,Imagine High Integrated Arts/Technology
+03636106,Frank Hurt Secondary,Public School,3439,-1.1550015998273626,41.9,5.2,20.6,2357,Frank Hurt Secondary
+02828034,Correlieu Secondary School,Public School,2261,-1.1724806327819146,35.5,3.6,20.4,2135,Correlieu Secondary School
+07979044,Lake Cowichan Secondary,Public School,355,-1.208612043311398,13.2,,20.2,3647,Lake Cowichan Secondary
+03535020,Aldergrove Community Secondary,Public School,1778,-1.214419892227208,26.7,,19.9,2248,Aldergrove Community Secondary
+03599202,Focus Alternate,Public School,30,-1.2145727715515366,,,19.7,,
+05050013,Daaxiigan Sk'adáa Née,Public School,53,-1.2254754969679027,,,19.5,,
+07876003,Agassiz Elem-Secondary,Public School,508,-1.2259558206613193,21.1,,19.2,3622,Agassiz Elem-Secondary
+07599133,Mission Online School,Public School,135,-1.2303576873019657,,,19.0,3616,Mission Online School
+05316004,Similkameen Elem-Secondary,Public School,438,-1.235754738218714,13.3,,18.8,3122,Similkameen Elem-Secondary
+07979051,Quw'utsun Secondary School,Public School,761,-1.2359026869132639,58.9,6.0,18.6,,
+04399220,Encompass 10-12,Public School,187,-1.2464605297697473,,,18.3,2963,Encompass 10-12
+09156007,Fort St. James Secondary,Public School,317,-1.2497644000278962,24.6,,18.1,3762,Fort St. James Secondary
+05757047,Shas Ti Kelly Road Secondary,Public School,1823,-1.2732940938610795,25.4,,17.9,3152,Shas Ti Kelly Road Secondary
+07373080,Logan Lake Elementary Secondary,Public School,191,-1.3133827373497737,,,17.7,3573,Logan Lake Elementary Secondary
+05996188,Peace Christian School,Independent School,54,-1.3179535808685625,,,17.4,3225,Peace Christian School
+04499191,Mountainside Secondary,Public School,213,-1.3454621719424817,,,17.2,3011,Mountainside Secondary
+07070005,Ucluelet Secondary,Public School,457,-1.3499477282684382,30.9,,17.0,3468,Ucluelet Secondary
+02727056,Peter Skene Ogden Secondary,Public School,916,-1.352054593556105,18.4,,16.7,2112,Peter Skene Ogden Secondary
+00599078,Kootenay Educational Services,Public School,92,-1.3521573834971632,,,16.5,1933,Kootenay Educational Services
+05959011,Chetwynd Secondary,Public School,632,-1.3544381078715435,22.9,,16.3,3212,Chetwynd Secondary
+08585018,North Island Secondary,Public School,524,-1.3647079643794697,13.3,,16.1,3740,North Island Secondary
+05757012,Duchess Park Secondary,Public School,1874,-1.3686815174105864,27.3,7.1,15.8,3144,Duchess Park Secondary
+06199033,SJ Burnside Education Centre,Public School,36,-1.3856944455830786,,,15.6,3319,SJ Burnside Education Centre
+05817008,Princeton Secondary,Public School,398,-1.3919896944905419,,,15.4,3194,Princeton Secondary
+05757036,Prince George Secondary,Public School,3096,-1.403911218493837,36.0,8.2,15.1,3148,Prince George Secondary
+04099124,Sigma,Public School,96,-1.408579435791294,,,14.9,2765,Sigma
+07474019,Desert Sands Community School,Public School,285,-1.416994526212148,22.6,,14.7,3592,Desert Sands Community School
+07832003,Hope Secondary,Public School,564,-1.4294756357979084,20.9,,14.5,3618,Spirit of Hope Secondary
+09191023,Lakes District Secondary,Public School,721,-1.4349516514395735,19.3,,14.2,3768,Lakes District Secondary
+07373083,Chase Elementary-Secondary,Public School,428,-1.4492046958468114,22.4,,14.0,3575,Chase Elementary-Secondary
+03696912,Gobind Sarvar School,Independent School,60,-1.4549341576814636,,,13.8,2458,Gobind Sarvar School
+00505035,Sparwood Secondary,Public School,575,-1.4568792205111833,22.3,,13.6,1929,Sparwood Secondary
+05757100,D. P. Todd Secondary,Public School,1673,-1.4729687790081858,27.9,6.0,13.3,3171,D. P. Todd Secondary
+09156002,Fraser Lake Elem-Secondary,Public School,405,-1.4997714891092446,23.0,,13.1,3760,Fraser Lake Elem-Secondary
+02727072,Lake City Secondary,Public School,3150,-1.511871642563764,32.9,4.2,12.9,2120,Lake City Secondary
+05831005,Merritt Secondary,Public School,1346,-1.5183915108170774,20.0,,12.6,3196,Merritt Secondary
+07429015,Lillooet Secondary,Public School,479,-1.5330232117071585,18.3,,12.4,3589,Lillooet Secondary
+03596631,Whytecliff Agile Learning Centre-Langley,Independent School,70,-1.5965441316971305,,,12.2,2295,Whytecliff Agile Learning Centre-Langley
+03899061,Station Stretch,Public School,114,-1.6185781262762815,,,12.0,2573,Station Stretch
+08181013,Fort Nelson Secondary,Public School,411,-1.622629433707596,20.1,0.0,11.7,3668,Fort Nelson Secondary
+06868011,John Barsby Secondary,Public School,1432,-1.6381298200554635,14.2,,11.5,3413,John Barsby Secondary
+07373084,Barriere Elementary-Secondary,Public School,442,-1.6842550360238344,18.1,,11.3,3576,Barriere Elementary-Secondary
+05757118,Mackenzie Secondary,Public School,430,-1.6894283089520008,16.2,,11.0,3181,Mackenzie Secondary
+04242026,District 42 Alternative Secondary,Public School,329,-1.7319664570139406,,,10.8,2852,District 42 Alternative Secondary
+06868007,Cedar Secondary,Public School,638,-1.7370703527439197,19.4,,10.6,3410,Cedar Secondary
+05454011,Houston Secondary,Public School,326,-1.750060440782666,14.3,,10.4,3132,Houston Secondary
+03636592,South Surrey/White Rock Learning Centre,Public School,393,-1.7530600451570362,13.0,,10.1,,
+08585026,Port Hardy Secondary,Public School,341,-1.8081635969215886,27.8,,9.9,3743,Port Hardy Secondary
+00807012,Salmo Secondary,Public School,298,-1.8089581710404534,15.8,,9.7,1959,Salmo Secondary
+08288025,Parkside Secondary,Public School,168,-1.8303019000663305,,,9.5,3688,Parkside Secondary
+05050001,Gudangaay Tlaats'gaa Naay,Public School,63,-1.8438684693919158,,,9.2,,
+05959027,Tumbler Ridge Secondary,Public School,117,-1.9324316073037562,18.2,,9.0,3219,Tumbler Ridge Secondary
+04949002,Sir Alexander Mackenzie Secondary,Public School,152,-1.9606808341659872,,,8.8,3082,Sir Alexander Mackenzie Secondary
+04699076,Sunshine Coast Alternative School,Public School,93,-2.0022965162663904,,,8.5,3047,Sunshine Coast Alternative School
+08197137,Chalo School,Independent School,34,-2.045738610305434,,,8.3,3671,Chalo School
+07399042,Twin Rivers Education Centre,Public School,155,-2.0721529948253608,,,8.1,3584,Twin Rivers Education Centre
+02323005,Central School Programs,Public School,197,-2.0758511505656108,,,7.9,2038,Central School Programs
+07599287,Fraserview Learning Centre,Public School,33,-2.1702988513659442,,,7.6,3617,Fraserview Learning Centre
+03636593,Cloverdale Learning Centre,Public School,391,-2.192925497198506,11.1,,7.4,2430,Cloverdale Learning Centre
+04096707,Purpose Independent Secondary School,Independent School,150,-2.248529839419147,,,7.2,2757,Purpose Independent Secondary School
+08484012,Gold River Secondary,Public School,104,-2.2726308327903655,,,6.9,3733,Gold River Secondary
+04343060,Cabe Secondary,Public School,184,-2.319247158298696,,,6.7,2921,Cabe Secondary
+03996890,Sino Bright School BC,Independent School,199,-2.3264041019336568,16.7,,6.5,,
+07999081,Cowichan Valley Open Learning Co-Op,Public School,492,-2.3364144607003787,11.1,,6.3,3664,Cowichan Valley Open Learning Co-Op
+04299153,Outreach Alternate Secondary,Public School,229,-2.3382463937734004,,,6.0,2875,Outreach Alternate Secondary
+03999224,Vancouver Alternate School,Public School,527,-2.434649498291032,12.5,0.0,5.8,2743,Vancouver Alternate School
+06899022,Learning Alternatives,Public School,404,-2.43675200815308,16.6,,5.6,3448,Learning Alternatives
+03636594,Guildford Learning Centre,Public School,320,-2.4440662327110063,13.8,,5.4,,
+05799140,Alternate Community Programs,Public School,276,-2.459053725087896,14.3,,5.1,3191,Alternate Community Programs
+07575000,Continuing Ed SD 75,Public School,34,-2.513232771354625,,,4.9,3596,Continuing Ed SD 75
+06299043,Westshore Secondary School,Public School,257,-2.523863496203633,16.0,,4.7,3354,Westshore Secondary School
+03499055,Bakerview Centre for Learning,Public School,206,-2.5309816586762146,,,4.4,2239,Bakerview Centre for Learning
+07099041,Eighth Avenue Learning Centre,Public School,175,-2.5418049502601128,8.1,,4.2,3482,Eighth Avenue Learning Centre
+08288006,Hazelton Secondary,Public School,694,-2.5465703493888046,15.5,,4.0,3678,Hazelton Secondary
+05299087,Pacific Coast School,Public School,31,-2.6308685000678897,,,3.8,3114,Pacific Coast School
+06899114,Career Technical Centre,Public School,164,-2.643467285890778,,,3.5,3449,Career Technical Centre
+04997012,Bella Bella Community School,Independent School,204,-2.7604266606197054,1.8,,3.3,3086,Bella Bella Community School
+03599092,Vanguard,Public School,175,-2.792287023276663,,,3.1,2298,Vanguard
+04997170,Acwsalcta Band School,Independent School,83,-2.803770238042146,,,2.8,3087,Acwsalcta Band School
+03636574,City Central Learning Centre,Public School,455,-2.8187935024353545,9.7,,2.6,,
+03399056,Kw'íyeqel Secondary,Public School,234,-2.857662854007694,,,2.4,2185,Kw'íyeqel Secondary
+03636591,North Surrey Learning Centre,Public School,522,-3.000383929293067,10.9,,2.2,2429,North Surrey Learning Centre
+02020023,Kootenay Columbia Secondary,Public School,223,-3.0163001241806273,,,1.9,2008,Kootenay Columbia Secondary
+07299073,Elm Alternate,Public School,142,-3.0734920718267733,,,1.7,3530,Elm Alternate
+09292007,Nisga'a Elementary Secondary,Public School,288,-3.096017807969581,11.5,,1.5,3777,Nisga'a Secondary School
+02299152,Alternative Learning Program,Public School,59,-3.1288328938425405,,,1.3,2036,Alternative Learning Program
+00699127,Open Doors Alternate Education,Public School,52,-3.1875366020838145,,,1.0,1954,Open Doors Alternate Education
+05831011,Kengard Alternate School,Public School,30,-3.249087862206794,,,0.8,3201,Kengard Alternate School
+06897002,Stz'uminus Senior Secondary,Independent School,55,-3.363672664156925,,,0.6,3447,Stz'uminus Senior Secondary
+07897494,Seabird Island Community,Independent School,56,-3.4214952549303708,,,0.3,,
+07097045,Maaqtusiis Secondary,Independent School,152,-3.613295551073001,8.2,,0.1,3479,Maaqtusiis Secondary

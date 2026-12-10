@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catchments × Zealty live</title>
+<meta name="claude:search" content="A full-screen map of Metro Vancouver elementary school catchments, shaded by where each school's typical student sits among all BC students. Search a school or street, tap your home, and pull live Zealty home listings inside that catchment through your own Zealty connector. A minimalist real-estate and schools map.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet tool; the map speaks, words only when asked (ⓘ, hover).
+   IDEA: a paper street map with school boundaries inked over it, and one card for the place you tapped.
+   PICTURE: the full-bleed map; catchments in five blues; listings as magenta dots.
+   COLOUR and TYPE: paper / night slate, catchment blues, magenta listings, orange "near the line"; Libre Franklin.
+   LAYOUT: map fills the screen; search bar top-left, legend top-right, one card (right on desktop, bottom sheet on phones). */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#11161b);--card:light-dark(#ffffffee,#182027ee);--ink:light-dark(#15202b,#e9eef2);--mute:light-dark(#5b6670,#9aa6b0);--line:light-dark(#e3e0d8,#2a343d);--chip:light-dark(#f1efe9,#212b33);--acc:light-dark(#c2185b,#ff6fa8);--edge:light-dark(#d45f00,#ffa24d);--ok:light-dark(#1f7a4d,#5fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Libre Franklin",system-ui,sans-serif;overflow:hidden}
+a{color:inherit}
+#map{position:fixed;inset:0;background:light-dark(#b9d7e3,#0d1a24)}
+.leaflet-container{font-family:inherit}
+.float{position:fixed;z-index:1000;background:var(--card);backdrop-filter:blur(8px);border-radius:14px;box-shadow:0 2px 14px #0002}
+#bar{top:12px;left:12px;display:flex;align-items:center;gap:6px;padding:6px;width:min(440px,calc(100vw - 24px))}
+#q{flex:1;border:0;background:transparent;font:inherit;font-size:16px;color:var(--ink);padding:8px 10px;min-height:40px;outline:none}
+.ib{flex:none;width:40px;height:40px;border-radius:10px;border:0;background:transparent;color:var(--ink);font:600 17px/1 inherit;cursor:pointer;display:grid;place-items:center}
+.ib:hover{background:var(--chip)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--mute);display:inline-block}
+.dot.on{background:var(--ok)}.dot.off{background:var(--edge)}
+#sug{position:absolute;top:100%;left:0;right:0;margin-top:6px;background:var(--card);border-radius:12px;box-shadow:0 2px 14px #0002;list-style:none;padding:4px;margin-inline:0;display:none;max-height:50vh;overflow:auto}
+#sug li{padding:9px 10px;border-radius:8px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
+#sug li[aria-selected=true],#sug li:hover{background:var(--chip)}
+#sug small{color:var(--mute);white-space:nowrap}
+#legend{top:12px;right:12px;padding:8px 10px;font-size:12px}
+#legend .ramp{display:flex;gap:2px;margin-top:6px}#legend .ramp i{width:22px;height:12px;border-radius:2px}
+#legend .fbtn{all:unset;cursor:pointer;display:block;margin-top:6px;font-weight:600;font-size:12px;padding:4px 0}#legend .fbtn:focus-visible{outline:2px solid var(--acc)}
+#fpanel{width:260px;margin-top:4px}#fpanel .rng{padding:2px 0}.fcount{display:flex;justify-content:space-between;align-items:center;color:var(--mute);margin-top:4px}
+.fcount button{all:unset;cursor:pointer;color:var(--ink);font-weight:600;padding:4px 6px}.fcount button:focus-visible{outline:2px solid var(--acc)}
+#legend .seg.lv{margin-bottom:6px}#card .seg.mode{margin-top:16px;width:max-content}#card .seg.mode button{font-size:13px;padding:6px 16px;font-weight:600}#legend .seg.lv button{font-weight:600}
+#legend .ticks{position:relative;height:14px;font-size:10px;color:var(--mute)}#legend .ticks span{position:absolute;transform:translateX(-50%)}
+.seg{display:flex;gap:2px;background:var(--chip);border-radius:8px;padding:2px}
+.seg button{border:0;background:transparent;color:var(--ink);font:inherit;font-size:12px;padding:5px 8px;border-radius:6px;cursor:pointer;min-height:28px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#card{right:12px;top:104px;bottom:12px;width:380px;overflow:auto;padding:18px;display:none}
+#card.show{display:block}
+@media(max-width:760px){#legend{top:auto;bottom:12px;right:12px}#card{left:0;right:0;top:auto;bottom:0;width:auto;max-height:56vh;border-radius:16px 16px 0 0}#card.show~#legend{display:none}}
+h2{font-size:22px;line-height:1.15;margin:0 28px 2px 0}
+.x{position:absolute;top:10px;right:10px}
+.meta{color:var(--mute);font-size:13px}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--chip);margin-top:6px;cursor:help}
+.chip.warn{background:light-dark(#fff0e0,#3a2a17);color:light-dark(#8a4300,#ffc78a)}
+.big{display:flex;align-items:baseline;gap:8px;margin:16px 0 2px}
+.big b{font-size:44px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+.strip{position:relative;height:10px;border-radius:5px;background:var(--chip);margin:8px 0 14px}
+.strip .bd{position:absolute;top:0;bottom:0;border-radius:5px;background:linear-gradient(90deg,#3b528b,#21918c,#5ec962)}
+.strip .md{position:absolute;top:-4px;width:3px;height:18px;margin-left:-1.5px;border-radius:2px;background:var(--ink)}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px}
+.three div{background:var(--chip);border-radius:10px;padding:8px;cursor:help;border:2px solid transparent}.three div.on{border-color:var(--ink)}
+.sls{margin-top:8px;cursor:help;font-size:12px}
+.three div.flag b{opacity:.55}.three div.gt{cursor:pointer}.three sup{font-size:10px;margin-left:2px}
+dialog ol{padding-left:20px;margin:4px 0}dialog .row{display:flex;gap:12px;align-items:center;margin-top:12px}dialog .row .go{width:auto;padding:0 18px}
+dialog code{font-size:12px;background:var(--chip);padding:2px 6px;border-radius:6px;word-break:break-all}.lnk{background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer}
+.cn{margin-top:6px}
+.bub{border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 12px/1 "Libre Franklin",system-ui,sans-serif;
+  box-shadow:0 0 0 4px rgba(255,255,255,.55),0 1px 4px #0006;cursor:pointer;transform:translate(0,0);transition:transform .12s}
+.bub:hover{transform:scale(1.08)}
+:root[data-theme=dark] .bub,.dk .bub{box-shadow:0 0 0 4px rgba(20,25,29,.6),0 1px 4px #000a}
+.three b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.three span{font-size:12px;color:var(--mute)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+.rng{grid-column:1/-1;display:grid;gap:2px;font-size:13px;color:var(--mute);padding:4px 2px}.rng b{color:var(--ink);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--acc);min-height:32px;margin:0}
+.dual{position:relative;height:34px}.dual .trk{position:absolute;left:11px;right:11px;top:15px;height:4px;border-radius:2px;background:var(--line)}
+.dual .trk i{position:absolute;top:0;bottom:0;background:var(--acc);border-radius:2px}
+.dual input{position:absolute;inset:0;width:100%;height:34px;min-height:0;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none}
+.dual input::-webkit-slider-runnable-track{background:none;height:34px}.dual input::-moz-range-track{background:none}
+.dual input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:22px;height:22px;margin-top:6px;border-radius:50%;background:var(--acc);border:2px solid #fff;box-shadow:0 1px 3px #0006;cursor:grab}
+.dual input::-moz-range-thumb{pointer-events:auto;width:18px;height:18px;border-radius:50%;background:var(--acc);border:2px solid #fff;box-shadow:0 1px 3px #0006;cursor:grab}
+.dual input:focus-visible::-webkit-slider-thumb{outline:3px solid var(--ink)}
+select,button.go{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 8px}
+button.go{grid-column:1/-1;background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600;cursor:pointer}
+button.go:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.sum{margin:14px 0 4px;font-weight:600;font-size:13px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.outsw{margin-left:auto;display:flex;gap:6px;align-items:center;font-weight:400;color:var(--mute);cursor:pointer}.outsw input{width:16px;height:16px;margin:0}
+table.ls{font-size:13px;margin-top:4px}table.ls th{padding:0;border-bottom:1px solid var(--line);white-space:nowrap}
+table.ls th button{all:unset;cursor:pointer;display:block;padding:8px 6px;font-weight:600;color:var(--mute);width:100%;box-sizing:border-box}table.ls th.n button{text-align:right}
+table.ls th button:focus-visible{outline:2px solid var(--acc)}table.ls th[aria-sort=ascending] button,table.ls th[aria-sort=descending] button{color:var(--ink)}
+table.ls td{padding:8px 6px;vertical-align:top;cursor:pointer}table.ls td small{display:block;color:var(--mute);font-size:11px}
+table.ls tr.hi td{background:light-dark(#fdf0f5,#2b1c24)}table.ls .p{font-weight:700}table.ls .e{color:var(--edge);font-size:11px;white-space:nowrap}
+.msg{border-radius:10px;padding:9px 11px;font-size:13px;margin-top:10px;background:light-dark(#fff4e8,#33261a)}
+.mls{font-size:11px;color:var(--mute);margin-top:12px;line-height:1.4}
+#tip{position:fixed;z-index:3000;max-width:260px;background:var(--ink);color:var(--bg);font:12px/1.4 "Libre Franklin",system-ui,sans-serif;padding:7px 9px;border-radius:8px;box-shadow:0 4px 14px #0004;pointer-events:none;opacity:0;transition:opacity .12s;white-space:normal}
+#tip.on{opacity:1}
+[data-tip]{cursor:help}button[data-tip]{cursor:pointer}
+.leaflet-tooltip{background:var(--ink);color:var(--bg);border:0;border-radius:8px;box-shadow:0 4px 14px #0004;font:12px/1.35 "Libre Franklin",system-ui,sans-serif;padding:5px 9px}
+.leaflet-tooltip::before{display:none}
+.next{margin-top:14px;border-top:1px solid var(--line);padding-top:8px}.next .nh{font-weight:700;font-size:13px;margin-bottom:2px}
+.nx{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0}.nx b{font-size:15px}.nx .chip{margin-top:0}
+.vw{flex:none;font:inherit;font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:0 12px;min-height:34px;cursor:pointer}
+.vw:hover{border-color:var(--ink)}
+dialog{border:0;border-radius:16px;padding:22px;max-width:min(560px,calc(100vw - 24px));max-height:85vh;background:var(--bg);color:var(--ink);box-shadow:0 10px 40px #0005}
+dialog::backdrop{background:#0006}
+dialog h3{margin:0 0 8px;font-size:20px;padding-right:40px}dialog h4{margin:16px 0 4px;font-size:15px}
+dialog p,dialog li{font-size:14px;color:var(--ink)}dialog ul{padding-left:18px;margin:4px 0}
+.log{font:12px/1.4 ui-monospace,Menlo,monospace;background:var(--chip);border-radius:8px;padding:8px;max-height:180px;overflow:auto}
+.log div{padding:2px 0;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:6px;border-bottom:1px solid var(--line);text-align:left}td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lbl{width:max-content;font-size:11px;font-weight:600;color:light-dark(#4a4f55,#aab4bd);white-space:nowrap;text-shadow:0 0 3px var(--bg),0 0 3px var(--bg);pointer-events:none;display:none;transform:translate(-50%,-50%)}
+.lbl.w{font-style:italic;color:light-dark(#3b6f87,#7fb6cf)}
+.z11 .lbl.r1,.z12 .lbl.r1,.z12 .lbl.r2,.z13 .lbl.r1,.z13 .lbl.r2,.z13 .lbl.r3,.z14 .lbl.r1,.z14 .lbl.r2,.z14 .lbl.r3,.z14 .lbl.r4,.z15 .lbl{display:block}
+.lbl.r5{display:none!important;font-weight:500;color:light-dark(#3d434a,#c3ccd4);font-size:10.5px}
+.z13 .lbl.t1,.z14 .lbl.t1,.z14 .lbl.t2,.z15 .lbl.t1,.z15 .lbl.t2,.z15 .lbl.t3{display:block!important}
+.nostreets .lbl.r5{display:none!important}.nostreets .slbl{display:none!important}
+.slbl{width:max-content;font-size:11px;font-weight:700;color:var(--ink);background:var(--card);border-radius:4px;padding:1px 5px;white-space:nowrap;box-shadow:0 0 0 1px light-dark(#0002,#fff2);pointer-events:none;display:none}
+.slbl{display:block}.slbl.near{font-weight:600;color:var(--mute);box-shadow:none;background:light-dark(#ffffffcc,#182027cc)}
+#legend .sw{display:flex;align-items:center;gap:6px;margin-top:6px;font-weight:600;cursor:pointer}#legend .sw input{width:16px;height:16px;margin:0;accent-color:var(--ink)}
+.pin{width:18px;height:18px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--ink);border:3px solid var(--bg);box-shadow:0 1px 4px #0006;margin:-18px 0 0 -9px}
+@media(prefers-reduced-motion:no-preference){#card{transition:opacity .2s}}
+</style>
+</head>
+<body>
+<div id="map" role="application" aria-label="Map of school catchments"></div>
+<div id="bar" class="float">
+  <input id="q" type="search" placeholder="School or street" autocomplete="off" aria-label="Search a school or street" role="combobox" aria-expanded="false" aria-controls="sug">
+  <button class="ib" id="st" type="button" aria-label="Zealty connection"><span class="dot"></span></button>
+  <button class="ib" id="info" type="button" aria-label="About this map" data-tip="About">ⓘ</button>
+  <ul id="sug" role="listbox"></ul>
+</div>
+<div id="card" class="float" aria-live="polite"></div>
+<div id="legend" class="float"></div>
+
+<dialog id="about">
+  <button class="ib x" type="button" data-close aria-label="Close">✕</button>
+  <h3>School catchments × Zealty live</h3>
+  <p>Search a school or street, then tap your home. The card shows the catchment school and where its students sit among all BC students. <b>Find homes</b> pulls live Zealty listings inside that boundary.</p>
+  <h4>How the Zealty part works</h4>
+  <ul><li>Runs through <i>your</i> Zealty connector in Claude; no keys or servers in this page.</li>
+  <li>Searches the Zealty neighbourhoods (and, where they fit tightly, postal areas) around the catchment, then keeps only homes inside the line.</li>
+  <li>Up to 200 listings a search, held in memory only, gone when you close the page. For personal, non-commercial use.</li></ul>
+  <h4>Rentals</h4>
+  <ul><li>Switch the card to <b>Rent</b> to search Zillow’s rental listings inside the catchment boundary itself, through your own Zillow connector.</li>
+  <li>Buildings with several units show as one row with a rent range.</li></ul>
+  <h4>Boundaries</h4>
+  <ul><li><b>Solid</b>: official district or city data (Vancouver, Surrey, North Vancouver).</li>
+  <li><b>Dashed</b>: traced from a district map (West Vancouver; Richmond 2026-27, typically within 10–40 m).</li>
+  <li><b>Dotted</b>: approximate, nearest school (Burnaby, Coquitlam, Delta, Langley, Maple Ridge, New Westminster).</li>
+  <li>A catchment gives priority for a seat, not a guaranteed seat. Confirm with the district’s locator.</li></ul>
+  <h4>Middle and secondary</h4>
+  <ul><li>Switch level at the top of the legend.</li><li><b>Secondary</b>: official boundaries for Vancouver, Surrey and North Vancouver; Richmond traced from the district map; nearest-school areas elsewhere. Shaded by Grade 10–12 graduation-assessment results (BC open data), as a percentile among BC secondary schools.</li>
+  <li><b>Middle</b>: only Coquitlam and New Westminster run middle schools for everyone (nearest-school areas). Shaded by Grade 7 FSA results.</li></ul>
+  <h4>Your searches</h4><div id="cmp" class="meta">None yet.</div>
+  <h4>Connector calls</h4><div class="log" id="log"><div class="meta">None yet.</div></div>
+  <h4>Sources</h4><p class="meta" id="src"></p>
+</dialog>
+<dialog id="numbers">
+  <button class="ib x" type="button" data-close aria-label="Close">✕</button>
+  <h3>About the school numbers</h3>
+  <p><b>Typical student</b>: the school’s median test-taker on the provincial Foundation Skills Assessment (grades 4 and 7, reading and numeracy, 2021/22–2025/26), placed among all BC students. 50th = average.</p>
+  <p><b>The bar</b> spans the school’s 20th to 80th student; the tick is the median.</p>
+  <p><b>Exceeding</b>: estimated share of students exceeding expectations, BC’s top level, which the Ministry calls “Extending” (BC ≈ 10%). <b>Meeting+</b>: meeting or exceeding, officially “On Track” or “Extending” (BC ≈ 69%). Secondary schools use the graduation-assessment levels (“Proficient” = meeting).</p>
+  <p><b>Map shading</b>: everything below the midpoint (50th percentile, or the median BC school for the % measures) shares one colour; six finer steps split the upper half.</p>
+  <p><b>Fraser</b>: the school’s percentile in the Fraser Institute’s 2026 ranking of 1,032 BC elementary schools.</p>
+  <p class="meta">Estimates come from published school-level means and spreads. Ranges shown on hover are 90% intervals. Results describe tested students, not school quality alone.</p>
+</dialog>
+
+<dialog id="connect"><button class="ib x" type="button" data-close aria-label="Close">✕</button><div class="body"></div></dialog>
+<dialog id="growthm">
+  <button class="ib x" type="button" data-close aria-label="Close">✕</button>
+  <h3>How “Growth” is built</h3>
+  <p><b>Growth</b> asks: between the Grade 4 and Grade 7 provincial tests (FSA), did this school’s classes grow more or less than classes that started at the same score? 50th = typical.</p>
+  <h4>Growth percentile (the map shading)</h4>
+  <ol>
+    <li><b>Same class, three years apart.</b> Each school’s Grade 4 class is matched with its Grade 7 class three years later.</li>
+    <li><b>Compare with similar starters.</b> For each year and subject, 100 quantile regressions (cubic splines) of Grade 7 school means on the same classes’ Grade 4 means give the range of outcomes for every starting point.</li>
+    <li>A class’s <b>growth percentile</b> is where its Grade 7 score lands in that range (1–99). The school’s figure is the <b>median</b> over its 2022–26 classes and both subjects, the same idea US states report as “student growth percentiles”, at class level because BC publishes only school averages.</li>
+  </ol>
+  <h4>Value-added (in the hover)</h4>
+  <ul>
+    <li>Also adjusts for who the school serves (share of Indigenous students and English learners, participation, neighbourhood income and education from the 2021 Census), fitted with cross-fitted gradient boosting.</li>
+    <li>Weights each class by its noise and age (school effects drift), shrinks noisy schools toward the middle, and shows a 90% range. “Confidently top/bottom 20%” lists keep expected false entries under 10%; only 114 of 769 BC schools qualify.</li>
+  </ul>
+  <h4>How the two compare</h4>
+  <ul>
+    <li>They agree broadly: rank correlation 0.75.</li>
+    <li>Growth percentiles track raw scores more (0.64 vs 0.40), and fall where many students are Indigenous (−0.37 vs −0.05), because they compare a school only with schools that started at the same score.</li>
+    <li>Both are noisy: a school’s 2022–24 and 2025–26 figures correlate only about 0.39. Small schools move most; read single numbers loosely.</li>
+  </ul>
+  <h4>Not shaded on the map (⚠)</h4>
+  <ul>
+    <li><b>Choice programs</b> (Traditional, Fundamental, Montessori, Fine Arts…): students apply in, so the Grade 7 class isn’t the Grade 4 class.</li>
+    <li><b>Class size changes by more than 25%</b> between Grade 4 and 7, e.g. a gifted Challenge Centre joining in Grade 5.</li>
+  </ul>
+  <p class="meta">No Grade 4 test means no figure: K–5 schools in Coquitlam, middle and secondary schools. Since about 2017/18 the FSA is written in the fall, so the window covers roughly Grades 4–6. Source: BC Ministry of Education FSA open data (OGL-BC); method from the “BC School Value-Added” analysis.</p>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+const SERVER = "Zealty MCP", CAP = 200, PAGE = 50, PSTEP = 50000, PMAX = 6000000;  // the slider's top stop means "any price"
+const PFLOOR = 0;  // left end of the min slider means "no minimum"
+const ZSERVER = "Zillow", RSTEP = 100, RMAX = 8000;  // rent slider: $0 to $8,000/mo; the top stop means "any rent"
+const $mo = v => "$" + Math.round(v).toLocaleString("en-CA");
+const rentLabel = (lo, hi) => lo <= 0 && hi >= RMAX ? "Any" : lo <= 0 ? "up to " + $mo(hi) : hi >= RMAX ? $mo(lo) + " and up" : $mo(lo) + " – " + $mo(hi);
+const resKey = p => slug(p) + (S.mode === "rent" ? ":rent" : "");
+const $k = v => v >= 1e6 ? "$" + (v / 1e6).toFixed(2).replace(/0$/, "").replace(/\.0$/, "") + "M" : "$" + Math.round(v / 1e3) + "K";
+const priceLabel = (lo, hi) => lo <= PFLOOR && hi >= PMAX ? "Any" : lo <= PFLOOR ? "up to " + $k(hi) : hi >= PMAX ? $k(lo) + " and up" : $k(lo) + " – " + $k(hi);
+const MLS_FALLBACK = "NOTE: This representation is based in whole or in part on data generated by Greater Vancouver REALTORS®, Fraser Valley Real Estate Board, Chilliwack and District Real Estate Board, or The Canadian Real Estate Association which assume no responsibility for its accuracy. This information is deemed reliable but is not guaranteed accurate by these organizations or by the agent or brokerage hosting this website. Data presented here is under the license agreement of Holywell Properties, a British Columbia Brokerage.";
+const S = {feats: [], byKey: {}, sel: null, pin: null, colour: "median", filt: {median: 0, exceeding: 0, meeting: 0, fraser: 0}, fOpen: false, streetNames: true, mcp: null, mcpState: "waiting", mode: "buy", has: {zealty: false, zillow: false}, res: {}, stats: {}, busy: false, log: [], regions: {}, streets: null};
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const money = n => n == null ? "–" : "$" + Math.round(n).toLocaleString("en-CA");
+const moneyS = n => n == null ? "–" : n >= 1e6 ? "$" + (n / 1e6).toFixed(n >= 1e7 ? 1 : 2) + "M" : "$" + Math.round(n / 1e3) + "K";
+const ord = n => { n = Math.floor(n); const s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
+const median = a => { if (!a.length) return null; const b = [...a].sort((x, y) => x - y), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
+const slug = p => "sd" + p.sd + "-" + String(p.school || p.key).toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const dark = () => { const t = document.documentElement.dataset.theme; return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
+const store = {get: k => { try { return localStorage.getItem("zdemo:" + k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem("zdemo:" + k, v); } catch (e) {} }};
+
+/* colour */
+// viridis; everything below the midpoint shares the darkest step, the upper half gets six finer steps
+const RAMP = ["#440154", "#443983", "#31688e", "#21918c", "#35b779", "#90d743", "#fde725"];
+const METRICS = {
+  median: {label: "Median", get: p => p.students?.p50, fmt: v => ord(v), tip: "Where the school’s median student sits among all BC students (FSA reading & numeracy)"},
+  exceeding: {label: "Exceeding", get: p => p.students?.exceeding, fmt: v => Math.round(v) + "%", tip: "Estimated % of students exceeding expectations (‘extending’). Shades split at the BC school median and above"},
+  meeting: {label: "Meeting", get: p => p.students?.meeting_or_exceeding, fmt: v => Math.round(v) + "%", tip: "Estimated % meeting or exceeding expectations. Shades split at the BC school median and above"},
+  growth: {label: "Growth", get: p => p.students?.growth_flag ? null : p.students?.growth, fmt: v => ord(v), tip: "Median growth percentile: how much the school’s classes grew from Grade 4 to Grade 7 compared with classes that started at the same score. 50th = typical"},
+  fraser: {label: "Fraser", get: p => p.fraser?.pct, fmt: v => ord(v), tip: "Fraser Institute 2026 percentile among 1,032 BC elementary schools"}};
+const LEVEL_TEXT = {
+  middle: {median: ["Median", "Where the middle school’s median Grade 7 student sits among all BC students (FSA)"], growth: ["Growth", "Middle schools don’t write the Grade 4 test, so growth isn’t measured for them"]},
+  secondary: {median: ["Assessments", "School’s average Grade 10–12 graduation-assessment score, as a percentile among BC secondary schools"],
+              exceeding: ["Exceeding", "% of graduation-assessment writers exceeding expectations (BC’s top level, officially ‘Extending’), where the counts are published"],
+              meeting: ["Meeting", "% meeting or exceeding expectations on the graduation assessments (officially ‘Proficient’ or ‘Extending’), where published"],
+              growth: ["Growth", "Growth (value added) is only measured from Grade 4 to Grade 7, so it isn’t available for secondary schools"],
+              fraser: ["Fraser", "Fraser’s secondary-school ranking isn’t loaded in this demo"]}};
+const mlabel = k => (LEVEL_TEXT[S.level] || {})[k]?.[0] || METRICS[k].label;
+const mtip = k => (LEVEL_TEXT[S.level] || {})[k]?.[1] || METRICS[k].tip;
+let CUTS = {median: [50, 55, 60, 65, 70, 80], exceeding: [7, 8, 10, 13, 20, 29], meeting: [69, 73, 77, 81, 89, 94], fraser: [50, 60, 70, 80, 90, 95], growth: [50, 60, 70, 80, 90, 95]};
+let SLS = null;
+const metric = p => METRICS[S.colour].get(p);
+const FILT_MAX = {median: 95, exceeding: 60, meeting: 100, fraser: 95, growth: 95}, FILT_STEP = {median: 5, exceeding: 1, meeting: 5, fraser: 5, growth: 5};
+// a school without a measure (e.g. no Growth score for a K-5 school) is not filtered out by it; it shows as "no data"
+const passes = p => Object.entries(S.filt).every(([k, v]) => { const x = METRICS[k].get(p); return !v || x == null || x >= v; });
+const NODATA_TIP = {growth: "No data: Growth needs Grade 4 and Grade 7 at the same school, so K–5 and K–6 schools (districts with middle schools) and new schools have none",
+  fraser: "No data: not ranked by the Fraser Institute", median: "No data: no provincial test results yet (new or primary-only school)",
+  exceeding: "No data: no provincial test results yet", meeting: "No data: no provincial test results yet"};
+const NODATA = () => dark() ? {fill: "#7d8790", line: "#aab3bb"} : {fill: "#d6d2c8", line: "#7a7468"};
+const colourOf = v => { if (v == null) return null; const b = CUTS[S.colour]; let i = 0; while (i < b.length && v >= b[i]) i++; return RAMP[i]; };
+const BASE = () => dark()
+  ? {land: "#1c2227", park: "#1f2b22", water: "#0d1a24", loc: "#2c333a", col: "#353d45", art: "#46505a", hwy: "#5d6772"}
+  : {land: "#f4f1ea", park: "#dbe9cf", water: "#b9d7e3", loc: "#e0dad0", col: "#d2cabd", art: "#c0b5a3", hwy: "#a99c87"};
+const OUTSIDE = () => dark() ? "#14191d" : "#e4e1da";  // beyond BC and beyond the mapped regions: neutral, not sea
+
+/* map */
+const map = L.map("map", {zoomSnap: 0.5, preferCanvas: true, zoomControl: false, minZoom: 5, maxBounds: [[47.6, -141], [60.6, -112]], maxBoundsViscosity: 0.8}).setView([49.22, -122.95], 11);
+const CAT_MINZ = 9;  // catchments draw from this zoom; below it the province overview shows which districts are mapped
+L.control.zoom({position: "bottomleft"}).addTo(map);
+const HomeCtl = L.Control.extend({options: {position: "bottomleft"}, onAdd() {
+  const b = L.DomUtil.create("div", "leaflet-bar"); b.innerHTML = `<a href="#" role="button" title="Whole province" aria-label="Whole province" style="font-size:16px">⌂</a>`;
+  L.DomEvent.on(b, "click", e => { L.DomEvent.preventDefault(e); L.DomEvent.stopPropagation(e); closeCard(); map.fitBounds([[48.0, -128.5], [54.5, -114.5]]); });
+  return b; }});
+new HomeCtl().addTo(map);
+["ov", "base", "labels"].forEach((n, i) => { map.createPane(n); map.getPane(n).style.zIndex = [240, 250, 450][i]; });
+map.getPane("labels").style.pointerEvents = "none";
+const baseR = L.canvas({pane: "base"});
+const flip = c => typeof c[0] === "number" ? [c[1], c[0]] : c.map(flip);
+let IDX = null, catLayer = null, ovLayer = null, pinMarker = null;
+const REGS = {};  // region id -> {meta, b, L: {sea, land, park, water, loc, col, art, hwy}, tiles: {}}
+const LV = {elementary: "e", middle: "m", secondary: "s", french: "f"}, LVN = {e: "elementary", m: "middle", s: "secondary", f: "french"};
+const bbHit = (b, d) => !(d[2] < b.getWest() || d[0] > b.getEast() || d[3] < b.getSouth() || d[1] > b.getNorth());
+const listLayer = L.layerGroup().addTo(map), edgeLayer = L.layerGroup().addTo(map);
+function drawEdges() { if (typeof labelLayer !== "undefined") labelLayer.schedule(); }  // boundary streets are drawn on the label canvas
+function applyStreetNames() { map.getContainer().classList.toggle("nostreets", !S.streetNames); drawEdges(); labelLayer.schedule(); }
+
+function addRegion(meta, b) {
+  const c = BASE(), opt = k => ({renderer: baseR, pane: "base", interactive: false, ...k}), R = REGS[meta.id] = {meta, b, L: {}, tiles: {}, have: new Set(meta.tiles || [])};
+  const [w, s, e, n] = b.bbox;
+  R.L.sea = L.rectangle([[s, w], [n, e]], opt({stroke: false, fillColor: c.water, fillOpacity: 1})).addTo(map);  // hides the coarse overview under this region
+  R.L.land = L.polygon(b.land.map(flip), opt({stroke: false, fillColor: c.land, fillOpacity: 1})).addTo(map);
+  R.L.park = L.polygon(b.parks.map(p => flip(p[0])), opt({stroke: false, fillColor: c.park, fillOpacity: 1})).addTo(map);
+  R.L.water = L.polygon(b.water.map(flip), opt({stroke: false, fillColor: c.water, fillOpacity: 1})).addTo(map);
+  R.L.loc = L.layerGroup().addTo(map);
+  for (const k of ["col", "art", "hwy"]) R.L[k] = L.polyline((b.roads[k] || []).map(flip), opt({color: c[k], lineCap: "round", lineJoin: "round"})).addTo(map);
+  for (const [x, y, t, r] of b.labels) addLabel({x, y, t: t.replace(/^(.+), Mount$/, "Mount $1").replace(/^(.+), The$/, "The $1"), ang: 0,
+    min: {1: 11, 2: 12, 3: 13, 4: 14}[r] || 14, kind: /Bay|Inlet|Harbour|River|Lake|Narrows|Arm|Creek/.test(t) ? "water" : "place", pri: r});
+  for (const r of b.road_labels || []) addStreet(r);
+  if (catLayer) catLayer.bringToFront();
+  restyleBase(); labelLayer.schedule();
+}
+function syncRegions() {
+  if (!IDX || map.getZoom() < 8) return;
+  const bd = map.getBounds().pad(0.3);
+  for (const r of IDX.regions) if (!REGS[r.id] && !r._loading && bbHit(bd, r.bbox)) {
+    r._loading = r.pack  // small town regions: basemap and detail tiles in one file
+      ? fetch(`r/${r.id}.json`).then(x => x.json()).then(p => { addRegion(r, p.base); REGS[r.id].pack = p.t || {}; loadTiles(); }).catch(() => { r._loading = null; })
+      : fetch(`r/${r.id}/base.json`).then(x => x.json()).then(b => addRegion(r, b)).catch(() => { r._loading = null; });
+  }
+}
+/* Map labels (place names and ~22k street names) are drawn on ONE canvas, redrawn when the map settles:
+   only labels on screen and allowed at this zoom are drawn, in priority order, skipping any that would overlap.
+   (As DOM markers they cost ~5k elements that the browser re-laid-out on every pan and zoom frame.) */
+const LBL = {items: [], sorted: true};
+const addLabel = it => { LBL.items.push(it); LBL.sorted = false; };
+// street names: [lon, lat, name, screen angle, tier]; tier 1 main roads (zoom 13+), 2 collectors (14+), 3 local streets (15+)
+const addStreet = ([x, y, t, ang, tier]) => addLabel({x, y, t, ang: +ang || 0, min: 12 + tier, kind: "street", pri: 4 + tier});
+const FONTS = {place: '600 11px "Libre Franklin", system-ui, sans-serif', water: 'italic 600 11px "Libre Franklin", system-ui, sans-serif', street: '500 10.5px "Libre Franklin", system-ui, sans-serif'};
+const LabelLayer = L.Layer.extend({
+  onAdd(m) {
+    this._c = L.DomUtil.create("canvas", "", m.getPane("labels"));
+    this._c.style.pointerEvents = "none";
+    m.on("moveend zoomend resize viewreset", this.schedule, this); m.on("zoomstart", () => { this._c.style.visibility = "hidden"; });
+    this.schedule();
+  },
+  schedule() { if (!this._q) this._q = requestAnimationFrame(() => { this._q = 0; this.draw(); }); },
+  draw() {
+    if (!this._map) return;
+    const m = this._map, c = this._c, sz = m.getSize(), dpr = Math.min(2, devicePixelRatio || 1);
+    if (c.width !== sz.x * dpr || c.height !== sz.y * dpr) { c.width = sz.x * dpr; c.height = sz.y * dpr; c.style.width = sz.x + "px"; c.style.height = sz.y + "px"; }
+    L.DomUtil.setPosition(c, m.containerPointToLayerPoint([0, 0]));
+    c.style.visibility = "visible";
+    const ctx = c.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, sz.x, sz.y);
+    if (!LBL.sorted) { LBL.items.sort((a, b) => a.pri - b.pri); LBL.sorted = true; }
+    const z = Math.floor(m.getZoom() + 1e-6), bd = m.getBounds().pad(0.05), W = bd.getWest(), E = bd.getEast(), So = bd.getSouth(), N = bd.getNorth();
+    const dk = dark(), ink = {place: dk ? "#aab4bd" : "#4a4f55", water: dk ? "#7fb6cf" : "#3b6f87", street: dk ? "#c3ccd4" : "#3d434a"}, halo = dk ? "#11161b" : "#fbfaf7";
+    const grid = new Map(), CELL = 64, boxes = [];
+    const hit = (x0, y0, x1, y1) => {
+      for (let gx = Math.floor(x0 / CELL); gx <= Math.floor(x1 / CELL); gx++) for (let gy = Math.floor(y0 / CELL); gy <= Math.floor(y1 / CELL); gy++)
+        for (const b of grid.get(gx + "," + gy) || []) if (x0 < b[2] && x1 > b[0] && y0 < b[3] && y1 > b[1]) return true;
+      return false;
+    };
+    const put = bx => { for (let gx = Math.floor(bx[0] / CELL); gx <= Math.floor(bx[2] / CELL); gx++) for (let gy = Math.floor(bx[1] / CELL); gy <= Math.floor(bx[3] / CELL); gy++) { const k = gx + "," + gy; (grid.get(k) || grid.set(k, []).get(k)).push(bx); } };
+    ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
+    // 1) the selected catchment's boundary streets, as pills, first (lighter pills = nearest street to a stretch with none)
+    if (S.sel && S.streetNames) {
+      const card = dk ? "#182027" : "#ffffff", line = dk ? "#ffffff33" : "#00000033";
+      for (const [t, x, y, ang, near] of S.sel.properties.edges || []) {
+        if (near && z < 13) continue;
+        const p = m.latLngToContainerPoint([y, x]);
+        ctx.font = near ? '600 11px "Libre Franklin", system-ui, sans-serif' : '700 11px "Libre Franklin", system-ui, sans-serif';
+        const w = ctx.measureText(t).width + 10, a = (+ang || 0) * Math.PI / 180, cs = Math.abs(Math.cos(a)), sn = Math.abs(Math.sin(a));
+        const hw = (w * cs + 16 * sn) / 2 + 2, hh = (w * sn + 16 * cs) / 2 + 2, bx = [p.x - hw, p.y - hh, p.x + hw, p.y + hh];
+        if (bx[2] < 0 || bx[0] > sz.x || bx[3] < 0 || bx[1] > sz.y || hit(...bx)) continue;
+        put(bx);
+        ctx.save(); ctx.translate(p.x, p.y); if (a) ctx.rotate(a);
+        ctx.beginPath(); ctx.roundRect ? ctx.roundRect(-w / 2, -8, w, 16, 4) : ctx.rect(-w / 2, -8, w, 16);
+        ctx.globalAlpha = near ? 0.8 : 1; ctx.fillStyle = card; ctx.fill(); ctx.globalAlpha = 1;
+        if (!near) { ctx.strokeStyle = line; ctx.lineWidth = 1; ctx.stroke(); }
+        ctx.fillStyle = near ? (dk ? "#9aa6b0" : "#5b6670") : (dk ? "#e9eef2" : "#15202b"); ctx.fillText(t, 0, 0.5);
+        ctx.restore();
+      }
+    }
+    // 2) place names and street names
+    let font = "";
+    for (const it of LBL.items) {
+      if (it.min > z || (it.kind === "street" && !S.streetNames) || it.x < W || it.x > E || it.y < So || it.y > N) continue;
+      const p = m.latLngToContainerPoint([it.y, it.x]);
+      if (font !== FONTS[it.kind]) { font = FONTS[it.kind]; ctx.font = font; }
+      if (it.w === undefined) it.w = ctx.measureText(it.t).width;
+      const a = it.ang * Math.PI / 180, cs = Math.abs(Math.cos(a)), sn = Math.abs(Math.sin(a)), hw = (it.w * cs + 12 * sn) / 2 + 3, hh = (it.w * sn + 12 * cs) / 2 + 2;
+      const bx = [p.x - hw, p.y - hh, p.x + hw, p.y + hh];
+      if (bx[2] < 0 || bx[0] > sz.x || bx[3] < 0 || bx[1] > sz.y || hit(...bx)) continue;
+      put(bx);
+      ctx.save(); ctx.translate(p.x, p.y); if (it.ang) ctx.rotate(a);
+      ctx.lineWidth = 3; ctx.strokeStyle = halo; ctx.strokeText(it.t, 0, 0); ctx.fillStyle = ink[it.kind]; ctx.fillText(it.t, 0, 0);
+      ctx.restore();
+    }
+  }
+});
+const labelLayer = new LabelLayer();
+if (document.fonts) document.fonts.ready.then(() => { for (const it of LBL.items) it.w = undefined; labelLayer.schedule(); });
+function loadTiles() {
+  if (map.getZoom() < 13) return;
+  const bd = map.getBounds();
+  for (const R of Object.values(REGS)) {
+    const t = R.meta.tile; if (!t) continue;
+    const [w, s] = R.b.bbox;
+    for (let i = Math.floor((bd.getWest() - w) / t) - 1; i <= Math.floor((bd.getEast() - w) / t); i++)
+      for (let j = Math.floor((bd.getSouth() - s) / t) - 1; j <= Math.floor((bd.getNorth() - s) / t); j++) {
+        const k = i + "_" + j; if (R.tiles[k] || !R.have.has(k)) continue;
+        R.tiles[k] = 1;
+        (R.pack ? Promise.resolve(R.pack[k]) : fetch(`r/${R.meta.id}/t/${k}.json`).then(r => r.json())).then(d => {
+          const ls = Array.isArray(d) ? d : d.l || [], ts = Array.isArray(d) ? [] : d.t || [];
+          if (ls.length) L.polyline(ls.map(flip), {renderer: baseR, pane: "base", interactive: false, color: BASE().loc, lineCap: "round"}).addTo(R.L.loc);
+          for (const r of ts) addStreet(r);
+          labelLayer.schedule(); restyleBase();
+        }).catch(() => { R.tiles[k] = 0; });
+      }
+  }
+}
+function restyleBase() {
+  const c = BASE(), z = map.getZoom(), w = {loc: z < 15 ? 1.5 : 3, col: z < 12 ? 0.6 : z < 14 ? 1.4 : z < 15 ? 2.2 : 4, art: z < 12 ? 1 : z < 14 ? 2 : z < 15 ? 3 : 5, hwy: z < 12 ? 1.6 : z < 14 ? 2.8 : z < 15 ? 3.8 : 6};
+  map.getContainer().style.background = c.water;  // sea; land outside BC is masked in the overview
+  if (ovLayer) ovLayer.setStyle(ovStyle);
+  for (const R of Object.values(REGS)) {
+    const vis = z >= 8;  // regional detail only when zoomed in; the overview covers the province
+    for (const l of Object.values(R.L)) { if (vis && !map.hasLayer(l)) l.addTo(map); if (!vis && map.hasLayer(l)) map.removeLayer(l); }
+    R.L.sea.setStyle({fillColor: c.water}); R.L.land.setStyle({fillColor: c.land}); R.L.park.setStyle({fillColor: c.park}); R.L.water.setStyle({fillColor: c.water});
+    for (const k of ["col", "art", "hwy"]) R.L[k].setStyle({color: c[k], weight: w[k]});
+    R.L.loc.eachLayer(l => l.setStyle({color: c.loc, weight: w.loc, opacity: z < 13.5 ? 0 : 1}));
+  }
+  const el = map.getContainer(); el.className = el.className.replace(/\bz\d+\b/g, "").trim() + " z" + Math.min(15, Math.max(11, Math.floor(z)));
+}
+/* province overview: every district outline; mapped districts are tinted and zoom in on tap */
+const ovStyle = f => { const c = BASE(), on = f.properties.on, lo = map.getZoom() < CAT_MINZ;
+  if (f.properties.mask) return {pane: "ov", stroke: false, fillColor: OUTSIDE(), fillOpacity: 1, interactive: false};
+  return {pane: "ov", color: dark() ? "#5b6670" : "#a39b8c", weight: lo ? 1 : 0.6, opacity: lo ? 0.9 : 0.5, fillColor: on && lo ? (dark() ? "#2f4a5a" : "#cfe0d8") : c.land, fillOpacity: 1}; };
+function drawOverview(ov) {
+  ovLayer = L.geoJSON(ov, {pane: "ov", style: ovStyle, onEachFeature: (f, l) => {
+    const p = f.properties; if (p.mask) return;
+    l.bindTooltip(() => map.getZoom() < CAT_MINZ ? `${esc(p.name)}${p.on ? " · tap to zoom in" : " · not mapped yet"}` : "", {sticky: true, direction: "top", offset: [0, -8]});
+    l.on("click", () => { if (map.getZoom() < CAT_MINZ && p.on) { const d = IDX.districts[p.sd]; map.fitBounds([[d.bbox[1], d.bbox[0]], [d.bbox[3], d.bbox[2]]], pad()); } });
+  }}).addTo(map);
+}
+map.on("zoomend", () => { restyleBase(); showCats(); bubblesSoon(); });
+map.on("moveend", () => { syncRegions(); loadTiles(); syncCats(); noDataHint(); bubblesSoon(); });
+const _hinted = new Set();
+function noDataHint() {  // most catchments in view lack the chosen measure: say why once, instead of a map that looks blank
+  clearTimeout(noDataHint._t); noDataHint._t = setTimeout(() => {
+    if (!catLayer || map.getZoom() < CAT_MINZ || S.colour === "median") return;
+    const bd = map.getBounds(), vis = S.feats.filter(f => !f.properties.k7 && f.properties.lat != null && bd.contains([f.properties.lat, f.properties.lon]));
+    if (vis.length < 4) return;
+    const missing = vis.filter(f => METRICS[S.colour].get(f.properties) == null).length;
+    const key = S.colour + "|" + Math.round(map.getCenter().lat) + "|" + Math.round(map.getCenter().lng);
+    if (missing / vis.length > 0.6 && !_hinted.has(key)) { _hinted.add(key); toast(`${mlabel(S.colour)} isn’t available for most schools here (grey). Try Median.`); }
+  }, 1500);
+}
+
+function catStyle(f) {
+  const p = f.properties, sel = S.sel === f;
+  if (p.k7) return {color: dark() ? "#9aa6b0" : "#7b838a", opacity: sel ? 1 : 0.5, weight: sel ? 3 : 0.6, dashArray: null,
+                    fillColor: dark() ? "#2a3138" : "#d9d5cc", fillOpacity: sel ? 0.25 : 0.45};
+  const ok = passes(p), col = ok ? colourOf(metric(p)) : null;
+  if (!ok && !sel) return {color: "#1b1b1b", opacity: 0.25, weight: 0.8, dashArray: null, fillColor: dark() ? "#2a3138" : "#d9d5cc", fillOpacity: 0.55};
+  if (col == null && !sel) { const n = NODATA(); return {color: n.line, opacity: 0.9, weight: 1, dashArray: "3 3", fillColor: n.fill, fillOpacity: dark() ? 0.5 : 0.6}; }
+  return {color: sel ? (dark() ? "#fff" : "#15202b") : "#1b1b1b", opacity: sel ? 1 : 0.45, weight: sel ? 3 : p.quality === "approximate" ? 1 : 1.2,
+          dashArray: p.quality === "traced" ? "5 4" : p.quality === "approximate" || p.quality === "partial" ? "1 4" : null, fillColor: col || (dark() ? "#3a434b" : "#c9c4ba"),
+          fillOpacity: sel ? 0.25 : (col ? (p.quality === "approximate" ? 0.5 : 0.62) : 0.3)};
+}
+function makeCatLayer() {
+  catLayer = L.geoJSON(null, {style: catStyle, onEachFeature: (f, l) => {
+    const p = f.properties;
+    l.bindTooltip(() => { if (p.k7) return `${esc(p.school)} · K–7: Grades 6–7 stay here`; const v = metric(p); return `${esc(p.school)}${v != null ? " · " + mlabel(S.colour).toLowerCase() + " " + METRICS[S.colour].fmt(v) : ""}`; }, {sticky: true, direction: "top", offset: [0, -8]});
+    l.on("click", e => { dropPin(e.latlng); select(f, false); });
+    f._layer = l;
+  }});
+  showCats();
+}
+/* Zoomed out: schools gather into bubbles (the firesmoke.ca hotspot pattern): the number is how many schools,
+   the colour is their median on the chosen measure (same scale as the map). Tap a bubble to zoom to its schools. */
+const bubbleLayer = L.layerGroup(), MIDX = {median: 0, exceeding: 1, meeting: 2, growth: 3, fraser: 4};
+function drawBubbles() {
+  bubbleLayer.clearLayers();
+  if (!IDX || map.getZoom() >= CAT_MINZ) { if (map.hasLayer(bubbleLayer)) map.removeLayer(bubbleLayer); return; }
+  if (!map.hasLayer(bubbleLayer)) bubbleLayer.addTo(map);
+  const lc = LV[S.level], bd = map.getBounds().pad(0.3), R = 48, cl = [];
+  for (const r of IDX.schools) {
+    if (r[2] !== lc || r[3] == null || !bd.contains([r[3], r[4]])) continue;
+    const pt = map.latLngToLayerPoint([r[3], r[4]]);
+    let c = cl.find(c => Math.hypot(c.x - pt.x, c.y - pt.y) < R);
+    if (!c) cl.push(c = {x: pt.x, y: pt.y, rs: []});
+    c.rs.push(r); c.x += (pt.x - c.x) / c.rs.length; c.y += (pt.y - c.y) / c.rs.length;
+  }
+  for (const c of cl) {
+    const vals = c.rs.map(r => r[5] && r[5][MIDX[S.colour]]).filter(v => v != null), med = median(vals), n = c.rs.length;
+    const col = med == null ? NODATA().fill : colourOf(med), light = med != null && RAMP.indexOf(col) >= 4;
+    const size = Math.round(26 + Math.min(24, Math.sqrt(n) * 3.2));
+    const names = {}; for (const r of c.rs) { const d = IDX.districts[r[1]]?.name || ""; names[d] = (names[d] || 0) + 1; }
+    const place = Object.entries(names).sort((a, b) => b[1] - a[1]).map(x => x[0]).slice(0, 2).join(" & ");
+    const label = n === 1 ? esc(c.rs[0][0]) : `${esc(place)}: ${n} schools`;
+    const m = L.marker(map.layerPointToLatLng([c.x, c.y]), {icon: L.divIcon({className: "", iconSize: [size, size],
+      html: `<div class="bub" style="width:${size}px;height:${size}px;background:${col};color:${light ? "#1b1b1b" : "#fff"}">${n}</div>`}), keyboard: false});
+    m.bindTooltip(`${label}${med != null ? ` · ${S.colour === "median" ? "typical school" : "median " + mlabel(S.colour).toLowerCase()} ${METRICS[S.colour].fmt(med)}` : " · no data for this measure"}`, {direction: "top", offset: [0, -size / 2]});
+    m.on("click", () => {
+      if (n === 1) { const r = c.rs[0]; openSchool(slug({sd: r[1], school: r[0]}), LVN[r[2]], r); return; }
+      const b = L.latLngBounds(c.rs.map(r => [r[3], r[4]]));
+      map.fitBounds(b.pad(0.15), {...pad(), maxZoom: Math.max(CAT_MINZ, map.getZoom() + 2)});
+    });
+    m.addTo(bubbleLayer);
+  }
+}
+let _bub = 0; const bubblesSoon = () => { clearTimeout(_bub); _bub = setTimeout(drawBubbles, 60); };
+function showCats() { if (!catLayer) return; const on = map.getZoom() >= CAT_MINZ; if (on && !map.hasLayer(catLayer)) catLayer.addTo(map); if (!on && map.hasLayer(catLayer)) { closeCard(); map.removeLayer(catLayer); } if (ovLayer) ovLayer.setStyle(ovStyle); }
+const DCACHE = {}, DREADY = {}, K7 = {}, shown = new Map();  // shown: "level|file" -> promise of it being on the map
+function loadFile(code, sd) {
+  const k = code + "/" + sd;
+  return DCACHE[k] || (DCACHE[k] = fetch(`d/${k}.json`).then(r => { if (!r.ok) throw r.status; return r.json(); }).then(d => (DREADY[k] = d.features)).catch(e => { delete DCACHE[k]; throw e; }));
+}
+function filesFor(sd, lv) {
+  const d = IDX.districts[sd]; if (!d) return [];
+  if (lv === "middle") return [...(d.levels.m ? [["m", sd]] : []), ...(d.middle !== "full" && d.levels.e ? [["e", sd, 1]] : [])];
+  return d.levels[LV[lv]] ? [[LV[lv], sd]] : [];
+}
+async function ensureDistrict(sd, lv = S.level) {
+  const jobs = filesFor(sd, lv).map(([code, s, k7]) => {
+    const key = lv + "|" + code + "/" + s + (k7 ? "k" : "");
+    if (!shown.has(key)) shown.set(key, (async () => {
+      let fs; try { fs = await loadFile(code, s); } catch (e) { shown.delete(key); return; }
+      if (S.level !== lv) { shown.delete(key); return; }
+      if (k7) fs = K7[s] || (K7[s] = fs.map(f => ({type: "Feature", geometry: f.geometry, properties: {...f.properties, k7: true}})));
+      S.feats.push(...fs);
+      for (const f of fs) if (!f.properties.k7) S.byKey[slug(f.properties)] = f;
+      catLayer.addData({type: "FeatureCollection", features: fs});
+    })());
+    return shown.get(key);
+  });
+  await Promise.all(jobs); legendSoon();
+}
+let _lg = 0; const legendSoon = () => { clearTimeout(_lg); _lg = setTimeout(() => {
+  if (!avail(S.colour)) { S.colour = "median"; catLayer.setStyle(catStyle); }  // e.g. growth isn't measured for secondary
+  for (const k in S.filt) if (S.filt[k] && !avail(k)) S.filt[k] = 0;
+  renderLegend(); countFilt();
+}, 120); };
+function syncCats() {
+  if (!IDX || !catLayer || map.getZoom() < CAT_MINZ) return;
+  const bd = map.getBounds().pad(0.25);
+  for (const [sd, d] of Object.entries(IDX.districts)) if (bbHit(bd, d.bbox)) ensureDistrict(+sd);
+}
+function restyleAll() { catLayer && catLayer.setStyle(catStyle); restyleBase(); renderLegend(); drawListings(); labelLayer.schedule(); bubblesSoon(); }
+const sdOf = sl => +((/^sd(\d+)-/.exec(sl) || [])[1] || 0);
+new MutationObserver(restyleAll).observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", restyleAll);
+
+const avail = k => { const fs = S.feats.filter(f => !f.properties.k7); return !fs.length ? (k !== "growth" || S.level === "elementary") && (k !== "fraser" || S.level === "elementary") : fs.some(f => METRICS[k].get(f.properties) != null); };
+function renderLegend() {
+  const m = METRICS[S.colour], c = CUTS[S.colour], f = METRICS[S.colour].fmt;
+  const rng = i => i === 0 ? "below " + f(c[0]) : i === c.length ? f(c[i - 1]) + " and up" : f(c[i - 1]) + "–" + f(c[i]);
+  const nAct = Object.values(S.filt).filter(Boolean).length;
+  $("#legend").innerHTML = `<div class="seg lv" role="group" aria-label="School level">${[["elementary", "Elementary"], ["middle", "Middle"], ["secondary", "Secondary"], ["french", "French imm."]].map(([k, l]) => `<button type="button" data-lv="${k}" aria-pressed="${S.level === k}"${k === "french" ? ' title="French immersion"' : ""}>${l}</button>`).join("")}</div>
+    <div class="seg" role="group" aria-label="Shade by">${Object.entries(METRICS).filter(([k]) => avail(k)).map(([k, v]) => `<button type="button" data-c="${k}" aria-pressed="${S.colour === k}" data-tip="${tip(mtip(k))}">${esc(mlabel(k))}</button>`).join("")}</div>
+    <div class="ramp">${RAMP.map((col, i) => `<i style="background:${col}${i === 0 ? ";width:30px" : ""}" data-tip="${tip(rng(i))}"></i>`).join("")}<i class="nd" style="background:${NODATA().fill};border:1px dashed ${NODATA().line};margin-left:8px" data-tip="${tip(NODATA_TIP[S.colour] || "No figure published for this school")}"></i></div>
+    <div class="ticks">${c.map((v, i) => `<span style="left:${31 + i * 24}px">${esc(f(v).replace(/(st|nd|rd|th)$/, ""))}</span>`).join("")}</div>
+    <label class="sw"><input type="checkbox" id="stn" ${S.streetNames ? "checked" : ""}> Street names</label>
+    <button type="button" id="fbtn" class="fbtn" aria-expanded="${S.fOpen}">Filter schools${nAct ? ` · ${nAct} on` : ""} ${S.fOpen ? "▴" : "▾"}</button>
+    <div id="fpanel" ${S.fOpen ? "" : "hidden"}>${Object.entries(METRICS).filter(([k]) => avail(k)).map(([k, v]) => `<label class="rng"><span>${esc(mlabel(k))} at least <b id="fv-${k}">${S.filt[k] ? v.fmt(S.filt[k]) : "any"}</b></span>
+      <input type="range" data-f="${k}" min="0" max="${FILT_MAX[k]}" step="${FILT_STEP[k]}" value="${S.filt[k]}" aria-label="${esc(v.label)} at least"></label>`).join("")}
+      <div class="fcount"><span id="fcount"></span><button type="button" id="freset">Reset</button></div></div>`;
+  $("#legend").querySelectorAll(".lv button").forEach(b => b.onclick = () => b.dataset.lv !== S.level && setLevel(b.dataset.lv));
+  $("#legend").querySelectorAll(".seg:not(.lv) button").forEach(b => b.onclick = () => { S.colour = b.dataset.c; store.set("colour", S.colour); restyleAll(); if (S.sel) renderCard(); noDataHint(); });
+  $("#fbtn").onclick = () => { S.fOpen = !S.fOpen; renderLegend(); };
+  $("#stn").onchange = e => { S.streetNames = e.target.checked; store.set("streets", S.streetNames ? "1" : "0"); applyStreetNames(); };
+  $("#freset").onclick = () => { for (const k in S.filt) S.filt[k] = 0; saveFilt(); renderLegend(); catLayer && catLayer.setStyle(catStyle); };
+  $("#legend").querySelectorAll("input[data-f]").forEach(inp => inp.oninput = () => {
+    const k = inp.dataset.f; S.filt[k] = +inp.value; $("#fv-" + k).textContent = S.filt[k] ? METRICS[k].fmt(S.filt[k]) : "any";
+    saveFilt(); restyleSoon(); countFilt();
+    const n = Object.values(S.filt).filter(Boolean).length; $("#fbtn").textContent = `Filter schools${n ? ` · ${n} on` : ""} ▴`;
+  });
+  countFilt();
+}
+let _rs = 0;
+const restyleSoon = () => { if (!_rs) _rs = requestAnimationFrame(() => { _rs = 0; catLayer && catLayer.setStyle(catStyle); }); };  // one restyle per frame while dragging
+function countFilt() { const el = $("#fcount"), fs = S.feats.filter(f => !f.properties.k7); if (el) el.textContent = `${fs.filter(f => passes(f.properties)).length} of ${fs.length} catchments`; }
+function saveFilt() { store.set("filt", JSON.stringify(S.filt)); }
+
+
+
+/* geometry */
+const rings = g => g.type === "Polygon" ? [g.coordinates] : g.coordinates;
+function inRing(x, y, r) { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; }
+const inside = (g, x, y) => rings(g).some(poly => inRing(x, y, poly[0]) && !poly.slice(1).some(h => inRing(x, y, h)));
+function edgeDist(g, x, y) {
+  const kx = 111320 * Math.cos(y * Math.PI / 180), ky = 110574; let best = Infinity;
+  for (const poly of rings(g)) for (const r of poly) for (let i = 1; i < r.length; i++) {
+    const ax = (r[i - 1][0] - x) * kx, ay = (r[i - 1][1] - y) * ky, bx = (r[i][0] - x) * kx, by = (r[i][1] - y) * ky;
+    const dx = bx - ax, dy = by - ay, L2 = dx * dx + dy * dy, t = L2 ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / L2)) : 0;
+    best = Math.min(best, Math.hypot(ax + t * dx, ay + t * dy));
+  }
+  return best;
+}
+const edgeThr = p => p.quality === "official" ? 120 : p.quality === "traced" ? 300 : null;
+const featAt = (x, y) => S.feats.filter(f => inside(f.geometry, x, y)).sort((a, b) => (a.properties.quality === "approximate") - (b.properties.quality === "approximate"))[0];
+
+/* selection + pin */
+function dropPin(ll) {
+  S.pin = ll;
+  if (pinMarker) pinMarker.setLatLng(ll); else pinMarker = L.marker(ll, {keyboard: false, interactive: false, icon: L.divIcon({className: "", html: '<div class="pin"></div>', iconSize: [0, 0]})}).addTo(map);
+}
+function select(f, fly) {
+  const prev = S.sel; S.sel = f;
+  if (prev && prev._layer) prev._layer.setStyle(catStyle(prev));
+  f._layer.setStyle(catStyle(f)); f._layer.bringToFront();
+  if (fly) {  // fit the catchment, but never zoom out past where catchments draw (rural areas can be 10,000 km²)
+    const b = f._layer.getBounds(), o = pad(), z = map.getBoundsZoom(b, false, L.point((o.paddingTopLeft[0] + o.paddingBottomRight[0]), (o.paddingTopLeft[1] + o.paddingBottomRight[1])));
+    if (z >= CAT_MINZ) map.fitBounds(b, {...o, maxZoom: 15});
+    else { const p = f.properties; map.setView(p.lat != null ? [p.lat, p.lon] : b.getCenter(), CAT_MINZ + 1); keepVisible(L.latLng(p.lat ?? b.getCenter().lat, p.lon ?? b.getCenter().lng)); }
+  }
+  else if (S.pin) keepVisible(S.pin);
+  try { history.replaceState(null, "", "#" + slug(f.properties)); } catch (e) {}
+  renderCard(); drawListings(); drawEdges();
+}
+const mobile = () => innerWidth <= 760;
+const pad = () => mobile() ? {paddingTopLeft: [16, 70], paddingBottomRight: [16, Math.round(innerHeight * 0.56) + 16]} : {paddingTopLeft: [24, 80], paddingBottomRight: [410, 24]};
+function keepVisible(ll) {  // the card covers the right side (desktop) or bottom (phone): nudge the map so the pin stays clear
+  const pt = map.latLngToContainerPoint(ll), W = innerWidth, H = innerHeight;
+  const dx = !mobile() && pt.x > W - 420 ? pt.x - (W - 420) / 2 : 0, dy = mobile() && pt.y > H * 0.40 ? pt.y - H * 0.25 : 0;
+  if (dx || dy) map.panBy([dx, dy]);
+}
+function closeCard() { if (S.sel) { const f = S.sel; S.sel = null; f._layer.setStyle(catStyle(f)); } $("#card").classList.remove("show"); listLayer.clearLayers(); edgeLayer.clearLayers(); }
+
+/* card */
+const tip = s => esc(s).replace(/"/g, "&quot;");
+function renderCard() {
+  const f = S.sel, el = $("#card"); if (!f) return;
+  const p = f.properties, st = p.students, fr = p.fraser;
+  const qtip = {official: "Official boundary from district or city data.", traced: "Traced from a district map; accurate to roughly 50 m. Confirm with the district.",
+                approximate: "No official boundary is published for download here. This is the area closest to the school, a rough guide only.",
+                partial: "Langley’s middle schools serve only some neighbourhoods (the rest stay K–7). Shown as the area within about 2.5 km of the school; check with the district."}[p.quality];
+  let h = `<button class="ib x" type="button" id="cx" aria-label="Close">✕</button><h2>${esc(p.school)}</h2>
+    <div class="meta">${esc(p.district)}</div>
+    <span class="chip${p.quality === "official" ? "" : " warn"}" tabindex="0" data-tip="${tip(qtip + (p.note ? " " + p.note : ""))}">${{official: "Official boundary", traced: "Traced boundary", approximate: "Approximate area", partial: "Some neighbourhoods only"}[p.quality]}</span>`;
+  if (p.k7) h += ` <span class="chip" tabindex="0" data-tip="This district has no middle schools: students stay at their K–7 elementary through Grade 7, then go to secondary.">K–7 · no middle school</span>`;
+  if (S.pin && inside(f.geometry, S.pin.lng, S.pin.lat) && edgeThr(p)) {
+    const d = Math.round(edgeDist(f.geometry, S.pin.lng, S.pin.lat));
+    if (d < edgeThr(p)) h += ` <span class="chip warn" tabindex="0" data-tip="Your pin is close to the boundary. Check the address with the district locator.">Pin ${d} m from the line</span>`;
+  }
+  for (const pr of p.programs || []) h += ` <span class="chip" tabindex="0" data-tip="${tip(PROG_TIP[pr] || pr)}">${esc(pr.replace(" Diploma", "").replace("IB Middle Years", "IB MYP"))}</span>`;
+  if (p.locator && /^https:\/\//.test(p.locator)) h += ` <a class="chip" href="${esc(p.locator)}" target="_blank" rel="noopener" data-tip="The district’s own page for finding your catchment school. It has the final say.">Check with district ↗</a>`;
+  if (st && st.kind === "grad") {
+    const pc = v => v == null ? "–" : Math.round(v) + "%";
+    h += `<div class="big"><b>${ord(st.p50)}</b><span class="meta">graduation assessments, vs BC schools</span></div>
+      <div class="three"><div class="${S.colour === "exceeding" ? "on" : ""}" tabindex="0" data-tip="% of Grade 10–12 graduation-assessment writers exceeding expectations (BC’s top level, officially ‘Extending’), 2021/22–2024/25. Blank where the counts are masked."><b>${pc(st.exceeding)}</b><span>exceeding</span></div>
+      <div class="${S.colour === "meeting" ? "on" : ""}" tabindex="0" data-tip="% meeting or exceeding expectations on the graduation assessments (officially ‘Proficient’ or ‘Extending’), 2021/22–2024/25."><b>${pc(st.meeting_or_exceeding)}</b><span>meeting+</span></div>
+      <div class="${S.colour === "median" ? "on" : ""}" tabindex="0" data-tip="${st.writers.toLocaleString("en-CA")} assessment writers pooled over four years"><b>${st.writers.toLocaleString("en-CA")}</b><span>writers</span></div></div>`;
+  } else if (st) {
+    const pos = v => Math.max(0, Math.min(100, v)) + "%";
+    h += `<div class="big"><b>${ord(st.p50)}</b><span class="meta">typical student in BC</span><button class="ib" type="button" id="nb" aria-label="About these numbers" style="width:28px;height:28px;font-size:14px">ⓘ</button></div>
+      <div class="strip" tabindex="0" data-tip="Middle 60% of students: ${ord(st.p20)} to ${ord(st.p80)} percentile. Median ${ord(st.p50)} (90% range ${ord(st.p50_ci[0])}–${ord(st.p50_ci[1])}).${st.nonpart > 0.15 ? " " + Math.round(st.nonpart * 100) + "% didn’t write: read with care." : ""}"><div class="bd" style="left:${pos(st.p20)};width:calc(${pos(st.p80)} - ${pos(st.p20)})"></div><div class="md" style="left:${pos(st.p50)}"></div></div>
+      <div class="three"><div class="${S.colour === "exceeding" ? "on" : ""}" tabindex="0" data-tip="Estimated share exceeding expectations (BC’s top level, officially ‘Extending’). 90% range ${Math.round(st.exceeding_ci[0])}–${Math.round(st.exceeding_ci[1])}%. BC ≈ 10%."><b>${Math.round(st.exceeding)}%</b><span>exceeding</span></div>
+      <div class="${S.colour === "meeting" ? "on" : ""}" tabindex="0" data-tip="Meeting or exceeding expectations (officially ‘On Track’ or ‘Extending’). 90% range ${Math.round(st.meeting_or_exceeding_ci[0])}–${Math.round(st.meeting_or_exceeding_ci[1])}%. BC ≈ 69%."><b>${Math.round(st.meeting_or_exceeding)}%</b><span>meeting+</span></div>
+      ${st.growth != null ? `<div class="gt${S.colour === "growth" ? " on" : ""}${st.growth_flag ? " flag" : ""}" tabindex="0" role="button" data-tip="${tip(growthTip(st))}"><b>${ord(st.growth)}${st.growth_flag ? "<sup>⚠</sup>" : ""}</b><span>growth ⓘ</span></div>` : ""}
+      <div class="${S.colour === "fraser" ? "on" : ""}" tabindex="0" data-tip="${fr.rank ? `Fraser Institute 2026: rank ${fr.rank} of 1,032` : "Not ranked by the Fraser Institute in 2026"}"><b>${fr.pct != null ? ord(fr.pct) : "–"}</b><span>Fraser</span></div></div>`;
+  } else h += `<p class="meta" style="margin-top:14px">No published test results (new, primary-only or very small school).</p>`;
+  h += surveyLine(p);
+  if (S.level === "elementary" && p.feeds) h += nextSchools(p);
+  const rent = S.mode === "rent", STEP = rent ? RSTEP : PSTEP, MAX = rent ? RMAX : PMAX, lab = rent ? rentLabel : priceLabel;
+  const q = JSON.parse(store.get(rent ? "qr" : "q") || "null") || (rent ? {t: "any", b: "2", p: ""} : {t: "HSE", b: "3", p: ""});
+  const pv = +q.p > 0 ? Math.min(+q.p, MAX) : MAX, pl = +q.pmin > 0 ? Math.min(+q.pmin, pv - STEP) : PFLOOR;
+  const opt = (v, l, cur) => `<option value="${v}"${String(cur) === v ? " selected" : ""}>${l}</option>`;
+  const types = rent ? [["any", "Any type"], ["apartment", "Apartments"], ["condo", "Condos"], ["townhome", "Townhouses"], ["singleFamily", "Houses"]]
+                     : [["HSE", "Houses"], ["TWN", "Townhouses"], ["APT", "Condos"], ["ALL", "Any type"]];
+  const beds = rent ? [["", "Any beds"], ["1", "1+ beds"], ["2", "2+ beds"], ["3", "3+ beds"], ["4", "4+ beds"]] : [["", "Any beds"], ["2", "2+ beds"], ["3", "3+ beds"], ["4", "4+ beds"], ["5", "5+ beds"]];
+  const ok = rent ? S.has.zillow : S.has.zealty;
+  h += `<div class="seg mode" role="group" aria-label="Buy or rent"><button type="button" data-m="buy" aria-pressed="${!rent}">Buy</button><button type="button" data-m="rent" aria-pressed="${rent}">Rent</button></div>
+    <form id="qf"><select id="qt" aria-label="Home type">${types.map(([v, l]) => opt(v, l, q.t)).join("")}</select>
+    <select id="qb" aria-label="Bedrooms">${beds.map(([v, l]) => opt(v, l, q.b)).join("")}</select>
+    <div class="rng"><span>${rent ? "Rent" : "Price"} <b id="qpv">${lab(pl, pv)}</b></span><div class="dual"><div class="trk"><i id="qtrk"></i></div>
+      <input type="range" id="qpmin" min="${PFLOOR}" max="${MAX}" step="${STEP}" value="${pl}" aria-label="Minimum ${rent ? "rent" : "price"}">
+      <input type="range" id="qp" min="${PFLOOR}" max="${MAX}" step="${STEP}" value="${pv}" aria-label="Maximum ${rent ? "rent" : "price"}"></div></div>
+    ${S.mcpState === "waiting" ? `<button class="go" type="button" disabled>Checking connectors…</button>`
+      : S.mcp && ok && !(S.mcpState === "reauth" && !rent) ? `<button class="go" id="go" type="submit" ${S.busy ? "disabled" : ""}>${S.busy ? (rent ? "Searching Zillow…" : "Searching Zealty…") : (rent ? "Find rentals" : "Find homes")}</button>`
+      : `<button class="go" id="conn" type="button">${S.mcpState === "reauth" && !rent ? "Reconnect Zealty" : "Connect " + (rent ? "Zillow" : "Zealty")}</button>`}</form>${connectHint()}<div id="res"></div>`;
+  if (el._for !== f) { el.scrollTop = 0; el._for = f; }  // a new school starts at the top of the card
+  el.innerHTML = h; el.classList.add("show");
+  $("#cx").onclick = closeCard;
+  el.querySelectorAll(".vw").forEach(b => b.onclick = () => viewSchool(b.dataset.lv, b.dataset.slug));
+  $("#nb") && ($("#nb").onclick = () => $("#numbers").showModal());
+  $("#qf").onsubmit = e => { e.preventDefault(); if ($("#go")) search(f); };
+  $("#conn") && ($("#conn").onclick = () => openConnect(rent ? "zillow" : "zealty"));
+  el.querySelectorAll(".gt").forEach(t => t.addEventListener("click", () => $("#growthm").showModal()));
+  const syncPrice = moved => {  // keep min below max, label and fill the band between the two thumbs
+    const lo = $("#qpmin"), hi = $("#qp");
+    if (+lo.value > +hi.value - STEP) { if (moved === lo) lo.value = +hi.value - STEP; else hi.value = +lo.value + STEP; }
+    $("#qpv").textContent = lab(+lo.value, +hi.value);
+    $("#qtrk").style.left = (100 * lo.value / MAX) + "%"; $("#qtrk").style.right = (100 - 100 * hi.value / MAX) + "%";
+  };
+  el.querySelectorAll(".seg.mode button").forEach(b => b.onclick = () => { S.mode = b.dataset.m; store.set("mode", S.mode); renderCard(); drawListings(); });
+  $("#qpmin").oninput = e => syncPrice(e.target); $("#qp").oninput = e => syncPrice(e.target); syncPrice();
+  renderResults();
+}
+const PROG_TIP = {"IB Diploma": "Offers the International Baccalaureate Diploma (Grades 11–12), per the district or school website. Entry is usually by application.",
+  "IB Middle Years": "Offers the IB Middle Years Programme, per the district website.",
+  "AP": "Offers Advanced Placement courses, per the district or school website. Course lists vary by year."};
+function growthTip(st) {
+  const sz = st.growth_size == null ? 0 : Math.round(st.growth_size * 100);
+  const warn = {choice: "⚠ Choice program: students apply in, so the Grade 7 class isn’t the Grade 4 class. Not shaded on the map. ",
+                churn: `⚠ Class size changes ${sz > 0 ? "+" : ""}${sz}% between Grade 4 and 7 (a district program or families moving), so it isn’t the same children. Not shaded on the map. `}[st.growth_flag] || "";
+  const sub = st.growth_num != null && st.growth_lit != null ? ` (numeracy ${ord(st.growth_num)}, literacy ${ord(st.growth_lit)})` : "";
+  const va = st.va != null ? ` Value-added, which also allows for who the school serves: ${ord(st.va)} percentile, 90% range ${ord(st.va_lo)}–${ord(st.va_hi)}${st.va_call ? `, confidently in the ${st.va_call} 20%` : ""}.` : "";
+  return `${warn}Growth ${ord(st.growth)}${sub}: from Grade 4 to 7, classes here landed at the ${ord(st.growth)} percentile of classes that started at the same score.${va} Tap for how it’s built.`;
+}
+function surveyLine(p) {
+  const d = SLS && SLS[String(p.sd)], band = S.level === "secondary" ? "sec" : "elem", v = d && d[band]; if (!v) return "";
+  const bc = SLS["0"] && SLS["0"][band] || {}, cmp = (a, b) => b == null ? "" : ` (BC ${b}%)`;
+  return `<div class="meta sls" tabindex="0" data-tip="${tip(`District-wide Student Learning Survey, ${S.level === "secondary" ? "Grades 10–12" : "Grades 4 and 7"}, ${SLS.years.join(" and ")}. % answering positively (‘care’: two or more adults). Safe ${v.safe}%${cmp(0, bc.safe)}, belong ${v.belong}%${cmp(0, bc.belong)}, adults care ${v.care}%${cmp(0, bc.care)}. The ministry publishes this by district, not by school.`)}">District survey: ${v.safe}% feel safe · ${v.belong}% belong · ${v.care}% adults care</div>`;
+}
+const CONNECT = {zealty: {name: "Zealty", what: "homes for sale", server: SERVER}, zillow: {name: "Zillow", what: "rentals", server: ZSERVER}};
+const ZEALTY_URL = "https://www.zealty.ca/api/mcp";  // set to Zealty's connector address if they publish one; shown with a copy button
+const CONNECTORS_URL = "https://claude.ai/customize/connectors";
+function openConnect(which) {
+  const c = CONNECT[which], inClaude = !!S.mcp, d = $("#connect");
+  const steps = !inClaude
+    ? `<p>Live ${c.what} come through your own ${c.name} connector, which only works when this page is opened inside Claude.</p>
+       <ol><li>Sign in at <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> (or the Claude app).</li><li>Open this page’s link there.</li><li>Then come back to this step if ${c.name} still needs adding.</li></ol>`
+    : `<ol><li>Open <a href="${CONNECTORS_URL}" target="_blank" rel="noopener">Claude → Settings → Connectors</a>.</li>
+       ${which === "zillow"
+         ? `<li>Choose <b>Browse connectors</b>, find <b>Zillow</b> and click <b>Connect</b>. No Zillow account is needed.</li>`
+         : `<li>Choose <b>Add custom connector</b> and name it <b>Zealty MCP</b>.</li>
+            <li>Paste this address as the server URL: <code id="zurl">${esc(ZEALTY_URL)}</code> <button type="button" class="lnk" id="zcopy">Copy</button>, then <b>Add</b>. No Zealty account is needed.</li>`}
+       <li>Come back here and press <b>Check again</b>. The first search asks you to allow ${c.name} for this page: choose <b>Allow</b>.</li></ol>`;
+  d.querySelector(".body").innerHTML = `<h3>Connect ${c.name}</h3>${steps}
+    <p class="meta">Searches run from your own account. This page stores nothing: results stay in memory and disappear when you close it.${which === "zealty" ? " Zealty data is for personal, non-commercial use." : ""}</p>
+    ${inClaude ? `<div class="row"><button type="button" class="go" id="recheck">Check again</button><span class="meta" id="recheckmsg"></span></div>` : ""}`;
+  const r = $("#recheck"); if (r) r.onclick = async () => {
+    r.disabled = true; $("#recheckmsg").textContent = "Checking…";
+    await checkConnectors();
+    r.disabled = false;
+    if (S.has[which]) { d.close(); toast(c.name + " is connected"); }
+    else $("#recheckmsg").textContent = `${c.name} isn’t showing yet. If you just added it, reload this page.`;
+  };
+  const cp = $("#zcopy"); if (cp) cp.onclick = () => navigator.clipboard?.writeText(ZEALTY_URL).then(() => cp.textContent = "Copied");
+  d.showModal();
+}
+function connectHint() {
+  if (S.mcpState === "waiting") return `<p class="meta">Checking your connectors…</p>`;
+  if (!S.mcp) return `<p class="meta cn">Live listings work when this page is open in Claude.</p>`;
+  if (S.mcpState === "reauth" && S.mode !== "rent") return `<p class="meta cn">Your Zealty connection needs signing in again.</p>`;
+  if (S.mode === "rent" && !S.has.zillow) return `<p class="meta cn">Rentals come from Zillow, through your own connector.</p>`;
+  if (S.mode !== "rent" && !S.has.zealty) return `<p class="meta cn">Homes for sale come from Zealty, through your own connector.</p>`;
+  return "";
+}
+
+/* the middle / secondary schools this elementary catchment feeds, with their headline numbers */
+function nextSchools(p) {
+  const pinIn = lv => {  // which upper-level catchment the pin is in (once that layer has loaded)
+    const fs = DREADY[LV[lv] + "/" + p.sd]; if (!S.pin || !fs || !inside(S.sel.geometry, S.pin.lng, S.pin.lat)) return null;
+    const f = fs.find(f => inside(f.geometry, S.pin.lng, S.pin.lat)); return f ? slug(f.properties) : null;
+  };
+  let h = "";
+  for (const [lv, title] of [["middle", "Middle school"], ["secondary", "Secondary school"]]) {
+    const list = p.feeds[lv]; if (!list || !list.length) continue;
+    if (list.length > 1 && S.pin && !DREADY[LV[lv] + "/" + p.sd] && IDX.districts[p.sd]?.levels[LV[lv]]) loadFile(LV[lv], p.sd).then(() => { if (S.sel) renderCard(); }).catch(() => {});
+    const mine = pinIn(lv);
+    h += `<div class="next"><div class="nh">${title}${list.length > 1 ? `<span class="meta"> · split</span>` : ""}</div>` + list.map(x => {
+      const q = {approximate: "approximate area", traced: "traced boundary", partial: "some neighbourhoods only"}[x.quality];
+      const nums = lv === "secondary"
+        ? [x.assess != null ? ord(x.assess) : null, x.exceeding != null ? Math.round(x.exceeding) + "% exc" : null, x.meeting != null ? Math.round(x.meeting) + "% meet+" : null]
+        : [x.median != null ? ord(x.median) : null, x.exceeding != null ? Math.round(x.exceeding) + "% exc" : null, x.meeting != null ? Math.round(x.meeting) + "% meet+" : null];
+      const full = (lv === "secondary" ? `${x.assess != null ? ord(x.assess) + " on graduation assessments (vs BC schools). " : ""}` : `${x.median != null ? "Typical student " + ord(x.median) + " in BC. " : ""}`)
+        + `${x.exceeding != null ? Math.round(x.exceeding) + "% exceeding, " : ""}${x.meeting != null ? Math.round(x.meeting) + "% meeting or exceeding expectations." : ""}${list.length > 1 ? ` Covers ${Math.round(x.share * 100)}% of this catchment.` : ""}${q ? " " + q[0].toUpperCase() + q.slice(1) + "." : ""}`;
+      return `<div class="nx"><div><b>${esc(x.school)}</b>${mine === x.slug ? ` <span class="chip">Your pin</span>` : ""}${(x.programs || []).map(pr => ` <span class="chip" tabindex="0" data-tip="${tip(PROG_TIP[pr] || pr)}">${esc(pr.replace(" Diploma", "").replace("IB Middle Years", "IB MYP"))}</span>`).join("")}
+        <div class="meta" tabindex="0" data-tip="${tip(full)}">${esc(nums.filter(Boolean).join(" · ") || "no results")}${list.length > 1 ? ` · ${Math.round(x.share * 100)}%` : ""}</div></div>
+        <button type="button" class="vw" data-lv="${lv}" data-slug="${esc(x.slug)}">View</button></div>`;
+    }).join("") + `</div>`;
+  }
+  return h;
+}
+async function viewSchool(lv, sl) {  // keeps the pin: the family's home stays put while the level changes
+  if (lv !== S.level) await setLevel(lv);
+  await ensureDistrict(sdOf(sl));
+  const f = S.byKey[sl]; if (f && f._layer && catLayer.hasLayer(f._layer)) select(f, true);
+}
+
+/* Zealty */
+function logCall(tool, input, ms, outcome, isErr) {
+  S.log.unshift({t: new Date().toLocaleTimeString(), tool, input, ms, outcome, isErr});
+  $("#log").innerHTML = S.log.slice(0, 60).map(l => `<div><b style="color:${l.isErr ? "var(--edge)" : "var(--acc)"}">${esc(l.tool)}</b> ${esc(l.t)} · ${l.ms} ms · ${esc(l.outcome)}<br><span class="meta">${esc(JSON.stringify(l.input))}</span></div>`).join("");
+}
+function unwrap(r) {
+  let d = r && r.payload !== undefined ? r.payload : r;
+  if (typeof d === "string") { try { d = JSON.parse(d); } catch (e) { return {text: d}; } }
+  return d && d.result && typeof d.result === "object" ? d.result : (d || {});
+}
+async function call(tool, input) {
+  const t0 = performance.now();
+  try {
+    const d = unwrap(await S.mcp.callTool(SERVER, tool, input));
+    logCall(tool, input, Math.round(performance.now() - t0), d.properties ? `${d.properties.length} of ${d.total ?? "?"}` : d.activeSnapshot ? `${d.activeSnapshot.count} active` : "ok");
+    return d;
+  } catch (e) { logCall(tool, input, Math.round(performance.now() - t0), (e && e.code) || "error", true); throw e; }
+}
+function errText(e, which = "zealty") {
+  const c = e && e.code;
+  if (c === "server_not_connected" || c === "server_not_found" || c === "needs_reauth") { S.has[which] = false; if (c === "needs_reauth" && which === "zealty") S.mcpState = "reauth"; setTimeout(() => S.sel && renderCard(), 0); }
+  if (c === "server_not_connected" || c === "server_not_found") return "Zealty isn’t connected. Add it in claude.ai Settings → Connectors.";
+  if (c === "needs_reauth") return "Reconnect Zealty in claude.ai Settings → Connectors.";
+  if (c === "selection_required") return "You have more than one Zealty connector. Pick one when Claude asks, then try again.";
+  if (c === "not_in_manifest" || c === "approval_required" || c === "consent_required") return "Zealty wasn’t allowed for this page. Try again and choose Allow.";
+  if (c === "blocked_by_policy") return "Zealty search isn’t available to pages for your account.";
+  if (c === "held_export") return e.message || "Connectors can’t run on this copy of the page.";
+  if (["not_granted", "capability_disabled", "capability_removed"].includes(c)) return "This view can’t use connectors. Open the page in Claude.";
+  if (c === "tool_error") return "Zealty couldn’t run this search: " + (e.message || "no details");
+  if (c === "server_unavailable" || c === "rate_limited") return "Zealty didn’t answer. Try again in a moment.";
+  return "The search didn’t complete (" + (c || "error") + ").";
+}
+async function withRetry(fn) {
+  try { return await fn(); } catch (e) {
+    if (!e || !e.retryable) throw e;
+    await new Promise(r => setTimeout(r, Math.min(e.retryAfterMs || 0, 60000) + 600 + Math.random() * 900));
+    return fn();
+  }
+}
+/* rentals: Zillow, searched by the catchment polygon itself (WKT, <= 300 points per polygon) */
+function wktParts(g) {
+  const polys = g.type === "Polygon" ? [g.coordinates] : g.coordinates;
+  const area = r => { let a = 0; for (let i = 1; i < r.length; i++) a += (r[i - 1][0] * r[i][1] - r[i][0] * r[i - 1][1]); return Math.abs(a / 2); };
+  return polys.map(pl => pl[0]).sort((a, b) => area(b) - area(a)).filter((r, i, all) => i < 3 && area(r) > area(all[0]) * 0.02).map(r => {
+    const k = Math.ceil(r.length / 280), pts = r.filter((_, i) => i % k === 0);
+    if (pts[pts.length - 1] !== r[r.length - 1]) pts.push(r[r.length - 1]);
+    if (pts[0][0] !== pts[pts.length - 1][0] || pts[0][1] !== pts[pts.length - 1][1]) pts.push(pts[0]);
+    return "POLYGON((" + pts.map(([x, y]) => x.toFixed(5) + " " + y.toFixed(5)).join(", ") + "))";
+  });
+}
+const HOME_TYPE = {apartment: "Apartment", condo: "Condo", townhome: "Townhouse", singleFamily: "House", multiFamily: "Multi-family", manufactured: "Manufactured"};
+function zillowRows(d) {
+  const rng = (a, b, f) => a == null ? null : (b == null || a === b ? f(a) : f(a) + "–" + f(b));
+  return (d.results || []).map(({type, result: x}) => {
+    if (!x) return null;
+    const ll = x.geoRegion?.latLong || x.summary?.geoRegion?.latLong;
+    if (type === "group") {
+      const sm = x.summary || {}, n = x.groupingInfo?.matchingPropertyCount, bd = sm.bedroomCount || {}, ba = sm.bathroomCount || {}, sq = sm.livingAreaSquareFeet || {};
+      const g2 = sm.geoRegion?.latLong;
+      return {streetAddress: sm.formattedAddress?.line1, listingPrice: sm.minBaseRent ?? sm.price?.filteredPrice?.min, priceText: sm.maxBaseRent && sm.maxBaseRent !== sm.minBaseRent ? $mo(sm.minBaseRent) + "–" + Math.round(sm.maxBaseRent).toLocaleString("en-CA") : $mo(sm.minBaseRent),
+              bedroomCount: bd.min, bedsText: rng(bd.min, bd.max, String), bathroomCount: ba.min, bathsText: rng(ba.min, ba.max, String), houseSize: sq.min || null,
+              url: x.homeDetailsPageUrl, listingBrokerage: [sm.title, n ? n + " units" : null].filter(Boolean).join(" · "), latitude: g2?.latitude, longitude: g2?.longitude};
+    }
+    return {streetAddress: x.formattedAddress?.line1, listingPrice: x.rental?.baseRent ?? x.price?.filteredPrice, bedroomCount: x.bedroomCount, bathroomCount: x.bathroomCount,
+            houseSize: x.livingAreaSquareFeet || null, url: x.homeDetailsPageUrl, listingBrokerage: HOME_TYPE[x.homeType] || "", latitude: ll?.latitude, longitude: ll?.longitude};
+  }).filter(r => r && r.listingPrice);
+}
+async function searchRent(f) {
+  const p = f.properties, t = $("#qt").value, beds = $("#qb").value, hi = +$("#qp").value, lo = +$("#qpmin").value;
+  store.set("qr", JSON.stringify({t, b: beds, p: hi < RMAX ? String(hi) : "", pmin: lo > 0 ? String(lo) : ""}));
+  const filt = {homeStatuses: ["forRent"]};
+  if (beds) filt.bedrooms = {min: +beds};
+  if (t !== "any") filt.homeTypes = [t];
+  if (lo > 0 || hi < RMAX) filt.rentalMonthlyPayment = {...(lo > 0 ? {min: lo} : {}), ...(hi < RMAX ? {max: hi} : {})};
+  S.busy = true; renderCard();
+  const key = slug(p) + ":rent", all = new Map(); let total = 0, err = null;
+  try {
+    for (const wkt of wktParts(f.geometry)) {
+      const input = {request: {propertyFiltersRequest: filt, propertySearchRegionFiltersRequest: {customPolygonWKT: wkt}, displayLimit: CAP}};
+      const t0 = performance.now();
+      let d;
+      try { d = unwrapZ(await withRetry(() => S.mcp.callTool(ZSERVER, "zillow_property_search", input))); }
+      catch (e) { logCall("zillow_property_search", {polygonPoints: wkt.split(",").length, ...filt}, Math.round(performance.now() - t0), (e && e.code) || "error", true); throw e; }
+      const rows = zillowRows(d);
+      total += d.resultCounts?.totalMatchingCount ?? rows.length;
+      logCall("zillow_property_search", {polygonPoints: wkt.split(",").length, ...filt}, Math.round(performance.now() - t0), `${rows.length} rentals of ${d.resultCounts?.totalMatchingCount ?? "?"}`);
+      for (const r of rows) { if (all.size >= CAP) break; all.set(r.url || r.streetAddress + r.listingPrice, r); }
+    }
+  } catch (e) { err = e; }
+  S.busy = false;
+  if (err && !all.size) S.res[key] = {error: errText(err, "zillow").replace(/Zealty/g, "Zillow")};
+  else {
+    const g = f.geometry, thr = edgeThr(p), rows = [], out = []; let outside = 0, unlocated = 0;
+    for (const l of all.values()) {
+      const x = +l.longitude, y = +l.latitude;
+      if (!isFinite(x) || !isFinite(y) || !x || !y) { unlocated++; continue; }
+      if (!inside(g, x, y)) { outside++; out.push({...l, x, y}); continue; }
+      const dd = thr ? edgeDist(g, x, y) : Infinity;
+      rows.push({...l, x, y, edge: dd < thr ? Math.round(dd) : null});
+    }
+    S.res[key] = {mode: "rent", rows, out, showOut: false, outside, unlocated, total, fetched: all.size, capped: total > all.size, at: new Date(), type: t,
+                  partial: err ? errText(err, "zillow").replace(/Zealty/g, "Zillow") : null, school: p.school, students: p.students, key};
+  }
+  if (S.sel === f) renderCard();
+  drawListings();
+}
+function unwrapZ(r) {
+  let d = r && r.payload !== undefined ? r.payload : r;
+  if (typeof d === "string") { try { d = JSON.parse(d); } catch (e) { return {}; } }
+  if (d && !d.results && d.result && typeof d.result === "object") d = d.result;
+  if (d && !d.results && Array.isArray(d.content)) { const t = d.content.find(c => c.type === "text"); if (t) try { d = JSON.parse(t.text); } catch (e) {} }
+  return d || {};
+}
+
+async function search(f) {
+  if (S.mode === "rent") { if (!S.busy && S.mcp && S.has.zillow) return searchRent(f); return; }
+  if (S.busy || !S.mcp) return;
+  const p = f.properties, t = $("#qt").value, beds = $("#qb").value, pr = +$("#qp").value, price = pr < PMAX ? String(pr) : "", pm = +$("#qpmin").value, pmin = pm > PFLOOR ? String(pm) : "";
+  store.set("q", JSON.stringify({t, b: beds, p: price, pmin}));
+  const base = {limit: PAGE, sortBy: "price", sortDirection: "asc"};
+  if (t !== "ALL") base.propertyTypes = [t];
+  if (beds) base.beds = {min: +beds};
+  if (price || pmin) base.price = {...(pmin ? {min: +pmin} : {}), ...(price ? {max: +price} : {})};
+  S.busy = true; renderCard();
+  const key = slug(p), all = new Map(); let total = 0, note = null, err = null, capped = false;
+  try {
+    for (const s of p.search.flatMap(s => (s.fsa || [null]).map(fsa => ({...s, fsa})))) {
+      const input = {...base, cityOrRegion: s.region}; if (s.areas.length) input.areaNames = s.areas; if (s.fsa) input.postalCode = s.fsa;
+      let got = PAGE, tot = null;
+      for (let page = 1; got === PAGE; page++) {
+        if (all.size >= CAP) { capped = true; break; }
+        const d = await withRetry(() => call("search_listings", {...input, page}));
+        tot = d.total ?? tot;
+        const m = typeof d.text === "string" && d.text.match(/NOTE: This representation[\s\S]*?Brokerage\./);
+        if (m) note = m[0];
+        const arr = Array.isArray(d.properties) ? d.properties : [];
+        got = arr.length;
+        for (const l of arr) all.set(l.url || (l.streetAddress + l.listingPrice), l);
+        if (tot != null && page * PAGE >= tot) break;
+      }
+      total += tot || 0;
+    }
+    const r0 = p.search[0].region, sk = r0 + "|" + t;
+    if (!(sk in S.stats) && t !== "ALL") { try { S.stats[sk] = (await call("get_market_stats", {region: r0, propertyType: t, months: 1})).activeSnapshot || null; } catch (e) { S.stats[sk] = null; } }
+  } catch (e) { err = e; }
+  S.busy = false;
+  if (err && !all.size) S.res[key] = {error: errText(err)};
+  else {
+    const g = f.geometry, thr = edgeThr(p), rows = [], out = []; let outside = 0, unlocated = 0;
+    for (const l of all.values()) {
+      const x = +l.longitude, y = +l.latitude;
+      if (!isFinite(x) || !isFinite(y) || !x || !y) { unlocated++; continue; }
+      if (!inside(g, x, y)) { outside++; out.push({...l, x, y}); continue; }
+      const d = thr ? edgeDist(g, x, y) : Infinity;
+      rows.push({...l, x, y, edge: d < thr ? Math.round(d) : null});
+    }
+    rows.sort((a, b) => (a.listingPrice || 0) - (b.listingPrice || 0));
+    S.res[key] = {rows, out, showOut: false, outside, unlocated, total, fetched: all.size, capped, note: note || MLS_FALLBACK, at: new Date(), type: t,
+                  partial: err ? errText(err) : null, stat: S.stats[p.search[0].region + "|" + t] || null, region: p.search[0].region, school: p.school, students: p.students, key};
+  }
+  if (S.sel === f) renderCard();
+  drawListings(); renderCompare();
+}
+function renderResults() {
+  const box = $("#res"); if (!box || !S.sel) return;
+  const p = S.sel.properties, r = S.res[resKey(p)]; if (!r) { box.innerHTML = ""; return; }
+  const rentMode = r.mode === "rent";
+  if (r.error) { box.innerHTML = `<p class="msg">${esc(r.error)}</p>`; return; }
+  const ppsf = r.rows.filter(l => l.houseSize > 0).map(l => l.listingPrice / l.houseSize), med = median(r.rows.map(l => l.listingPrice)), mp = median(ppsf);
+  const rn = S.regions[r.region] || r.region;
+  const info = rentMode ? `Zillow returned ${r.fetched}${r.total > r.fetched ? " of " + r.total : ""} rentals for this boundary’s area; ${r.outside} fell just outside it${r.unlocated ? ", " + r.unlocated + " had no map location" : ""}. Rents are as advertised. Retrieved ${r.at.toLocaleTimeString()}.` : `Zealty returned ${r.fetched}${r.total ? " of " + r.total : ""} matches nearby; ${r.outside} were outside this boundary${r.unlocated ? ", " + r.unlocated + " had no map location" : ""}.${r.capped ? " Capped at " + CAP + ": narrow the filters to see more." : ""}${r.stat ? ` ${rn} overall: ${r.stat.count} active, median ${moneyS(r.stat.medianPrice)}, ${money(r.stat.medianPriceSqFt)}/ft².` : ""} Retrieved ${r.at.toLocaleTimeString()}.`;
+  const note = rentMode ? "Rental listings via Zillow, through your own Zillow connector, for personal use. Rents and availability are as advertised; confirm with the landlord." : "";
+  let h = `<div class="sum">${r.rows.length} inside${r.capped ? ` · first ${r.fetched} of ${r.total}` : ""}<button class="ib" type="button" tabindex="0" data-tip="${tip(info + (note ? " " + note : "") + (p.quality === "approximate" ? " Approximate boundary: some may belong to a neighbouring school." : ""))}" aria-label="Details" style="width:26px;height:26px;font-size:13px">ⓘ</button>${r.out && r.out.length ? `<label class="outsw"><input type="checkbox" id="showOut" ${r.showOut ? "checked" : ""}> +${r.out.length} just outside</label>` : ""}</div>`;
+  if (r.partial) h += `<p class="msg">${esc(r.partial)} Showing what arrived.</p>`;
+  if (r.rows.length) {
+    const so = r.sort || (r.sort = {k: "price", dir: 1}), num = v => (v == null || isNaN(v) ? null : +v);
+    const order = r.rows.map((l, i) => i).sort((a, b) => {
+      const A = SORTS[so.k](r.rows[a]), B = SORTS[so.k](r.rows[b]);
+      if (A == null || B == null) return (A == null) - (B == null);
+      return (typeof A === "string" ? A.localeCompare(B) : A - B) * so.dir;
+    });
+    const th = (k, l, n) => `<th class="${n ? "n" : ""}" aria-sort="${so.k === k ? (so.dir > 0 ? "ascending" : "descending") : "none"}"><button type="button" data-k="${k}">${l}${so.k === k ? (so.dir > 0 ? " ▲" : " ▼") : ""}</button></th>`;
+    h += `<div class="scroll"><table class="ls"><thead><tr>${th("addr", "Address")}${th("price", rentMode ? "Rent" : "Price", 1)}${th("beds", "Bd", 1)}${th("baths", "Ba", 1)}${th("sqft", "ft²", 1)}${th("ppsf", "$/ft²", 1)}</tr></thead><tbody>` + order.map(i => {
+      const l = r.rows[i], url = typeof l.url === "string" && l.url.startsWith("https://") ? l.url : null, a = esc(l.streetAddress || "Address withheld"), pp = SORTS.ppsf(l);
+      return `<tr data-i="${i}"><td>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${a}</a>` : a}${l.edge != null ? ` <span class="e" title="${l.edge} m from the boundary: confirm with the district">● ${l.edge} m</span>` : ""}<small>${esc(l.listingBrokerage || "")}</small></td>
+        <td class="n p">${rentMode ? esc(l.priceText || $mo(l.listingPrice)) : moneyS(l.listingPrice)}</td><td class="n">${esc(l.bedsText ?? l.bedroomCount ?? "–")}</td><td class="n">${esc(l.bathsText ?? l.bathroomCount ?? "–")}</td><td class="n">${l.houseSize ? Number(l.houseSize).toLocaleString("en-CA") : "–"}</td><td class="n">${pp ? (rentMode ? "$" + pp.toFixed(2) : money(pp)) : "–"}</td></tr>`;
+    }).join("") + `</tbody></table></div>`;
+  } else h += `<p class="meta">Nothing inside right now.</p>`;
+  h += rentMode ? `<p class="mls">Via Zillow</p>` : `<p class="mls">Via Zealty.ca, personal use. ${esc(r.note)}</p>`;
+  box.innerHTML = h;
+  const so = $("#showOut"); if (so) so.onchange = () => { r.showOut = so.checked; drawListings(); };
+  box.querySelectorAll("tbody tr").forEach(tr => tr.onclick = e => { if (e.target.tagName !== "A") focusListing(+tr.dataset.i); });
+  box.querySelectorAll("th button").forEach(b => b.onclick = () => { const k = b.dataset.k; r.sort = {k, dir: r.sort.k === k ? -r.sort.dir : (k === "addr" || k === "price" || k === "ppsf" ? 1 : -1)}; renderResults(); });
+}
+const SORTS = {addr: l => (l.streetAddress || "").replace(/^#?\S+\s+/, "").toLowerCase(), price: l => l.listingPrice, beds: l => l.bedroomCount, baths: l => l.bathroomCount,
+               sqft: l => l.houseSize || null, ppsf: l => (l.houseSize > 0 && l.listingPrice ? l.listingPrice / l.houseSize : null)};
+const markers = [];
+function drawListings() {
+  listLayer.clearLayers(); markers.length = 0;
+  if (!S.sel) return;
+  const r = S.res[resKey(S.sel.properties)]; if (!r || !r.rows) return;
+  const acc = "#ff2e7e", edge = "#ff8c00";  // distinct from every viridis step
+  if (r.showOut) for (const l of r.out) L.circleMarker([l.y, l.x], {radius: 4.5, color: dark() ? "#11161b" : "#fff", weight: 1, fillColor: dark() ? "#7d8a96" : "#8a939b", fillOpacity: 0.9})
+    .bindTooltip(`${esc(l.streetAddress)} · ${r.mode === "rent" ? esc(l.priceText || $mo(l.listingPrice)) + "/mo" : moneyS(l.listingPrice)} · outside this catchment`).addTo(listLayer);
+  r.rows.forEach((l, i) => markers.push(L.circleMarker([l.y, l.x], {radius: 7, color: "#fff", weight: 2, fillColor: l.edge != null ? edge : acc, fillOpacity: 1})
+    .bindTooltip(`${esc(l.streetAddress)} · ${r.mode === "rent" ? esc(l.priceText || $mo(l.listingPrice)) + "/mo" : moneyS(l.listingPrice)}`).on("click", e => { L.DomEvent.stop(e); focusListing(i, true); }).addTo(listLayer)));
+}
+function focusListing(i, fromMap) {
+  document.querySelectorAll("table.ls tbody tr").forEach(tr => tr.classList.toggle("hi", +tr.dataset.i === i));
+  const m = markers[i]; if (!m) return;
+  if (fromMap) document.querySelector(`table.ls tr[data-i="${i}"]`)?.scrollIntoView({block: "nearest", behavior: "smooth"});
+  else { map.panTo(m.getLatLng()); m.openTooltip(); }
+}
+function renderCompare() {
+  const rows = Object.values(S.res).filter(r => r.rows && r.mode !== "rent");
+  if (!rows.length) return;
+  $("#cmp").innerHTML = `<div style="overflow-x:auto"><table><tr><th>School</th><th class="n">Typical</th><th class="n">Homes</th><th class="n">Median</th><th class="n">$/ft²</th></tr>` + rows.map(r => {
+    const ppsf = median(r.rows.filter(l => l.houseSize > 0).map(l => l.listingPrice / l.houseSize));
+    return `<tr><td>${esc(r.school)} <span class="meta">${{HSE: "houses", TWN: "towns", APT: "condos", ALL: "all"}[r.type]}</span></td><td class="n">${r.students ? ord(r.students.p50) : "–"}</td><td class="n">${r.rows.length}</td><td class="n">${moneyS(median(r.rows.map(l => l.listingPrice)))}</td><td class="n">${ppsf ? money(ppsf) : "–"}</td></tr>`;
+  }).join("") + `</table></div>`;
+}
+
+/* search box */
+let sugItems = [], sugIdx = -1;
+async function ensureStreets() {
+  if (S.streets || !IDX) return; S.streets = "loading";
+  const packed = IDX.regions.some(r => r.pack) ? await fetch("r/packed_streets.json").then(x => x.json()).catch(() => ({})) : {};
+  const parts = await Promise.all(IDX.regions.map(r => r.pack ? packed[r.id] || null : fetch(`r/${r.id}/streets.json`).then(x => x.json()).catch(() => null)));
+  const rows = [];
+  parts.forEach((d, i) => { if (d) for (const r of d.streets) { const m = d.munis[r[1]]; rows.push([r[0], m === "(unincorporated)" ? (IDX.regions[i].id === "metro" ? "UBC / unincorporated" : "Rural area") : m, r[2], r[3], r[4], r[5]]); } });
+  S.streets = {rows};
+}
+const MUNI_LABEL = {"North Vancouver - District": "North Vancouver (District)", "North Vancouver - City": "North Vancouver (City)", "Langley - District": "Langley Township", "Langley - City": "Langley City", "(unincorporated)": "UBC / unincorporated"};
+const words = t => t.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").split(/[^a-z0-9]+/).filter(Boolean);
+function score(qw, text, tw) {  // every query word must start some word of the text; earlier and exact hits rank higher
+  tw = tw || words(text); let sc = 0;
+  for (const q of qw) { const i = tw.findIndex(w => w.startsWith(q)); if (i < 0) return -1; sc += (tw[i] === q ? 3 : 1) + (i === 0 ? 2 : 0); }
+  return sc;
+}
+function suggest() {
+  const qw = words($("#q").value), ul = $("#sug");
+  if (!qw.length || $("#q").value.trim().length < 2) { ul.style.display = "none"; $("#q").setAttribute("aria-expanded", "false"); return; }
+  const c0 = map.getCenter(), near = x => { const r = x.r; const lat = x.kind === "school" ? r[3] : (r[3] + r[5]) / 2, lon = x.kind === "school" ? r[4] : (r[2] + r[4]) / 2;
+    return lat == null ? 9 : Math.hypot(lat - c0.lat, (lon - c0.lng) * 0.65); };  // equal matches: nearer the map view first
+  const top = (arr, n) => arr.filter(x => x.sc >= 0).sort((a, b) => b.sc - a.sc || near(a) - near(b)).slice(0, n);
+  const lc = LV[S.level], LVL = {e: "Elementary", m: "Middle", s: "Secondary", f: "French immersion"};
+  const schools = top(IDX.schools.map(r => { const dn = IDX.districts[r[1]]?.name || ""; const w = r._w || (r._w = words(r[0] + " " + dn));
+    const sc = score(qw, "", w); return {kind: "school", r, label: r[0], sub: (r[2] !== lc ? LVL[r[2]] + " · " : "") + dn,
+      sc: sc < 0 ? -1 : sc + 1 + (r[2] === lc ? 0.5 : 0) - 0.15 * Math.max(0, words(r[0]).length - qw.length)}; }), 5);  // fewer extra words ranks higher
+  let streets = [];
+  if (S.streets && S.streets.rows) {
+    const ml = m => MUNI_LABEL[m] || m;
+    streets = top(S.streets.rows.map(r => ({kind: "street", r, label: r[0], sub: ml(r[1]), sc: score(qw, "", r._w || (r._w = words(r[0] + " " + ml(r[1]))))})), 6);
+  }
+  sugItems = [...schools, ...streets].sort((a, b) => b.sc - a.sc || near(a) - near(b)); sugIdx = -1;
+  ul.innerHTML = sugItems.length ? sugItems.map((s, i) => `<li role="option" id="o${i}" data-i="${i}"><span>${esc(s.label)}</span><small>${s.kind === "school" ? "School · " : ""}${esc(s.sub)}</small></li>`).join("") : `<li class="meta">No match. Try a street name, or tap the map.</li>`;
+  ul.style.display = "block"; $("#q").setAttribute("aria-expanded", "true");
+  ul.querySelectorAll("li[data-i]").forEach(li => li.onmousedown = e => { e.preventDefault(); pick(+li.dataset.i); });
+}
+function pick(i) {
+  const s = sugItems[i]; if (!s) return;
+  $("#sug").style.display = "none"; $("#q").value = s.label; $("#q").blur();
+  if (s.kind === "school") openSchool(slug({sd: s.r[1], school: s.r[0]}), LVN[s.r[2]], s.r);
+  else {
+    const [, , w, so, e, n] = s.r; map.fitBounds([[so, w], [n, e]], {...pad(), maxZoom: 16});
+    toast("Tap your home on the map");
+  }
+}
+function toast(t) {
+  let el = $("#toast"); if (!el) { el = document.createElement("div"); el.id = "toast"; el.className = "float"; el.style.cssText = "left:50%;transform:translateX(-50%);top:70px;padding:8px 14px;font-weight:600"; document.body.append(el); }
+  el.textContent = t; el.style.display = "block"; clearTimeout(el._t); el._t = setTimeout(() => el.style.display = "none", 3500);
+}
+$("#q").addEventListener("focus", () => { ensureStreets().then(suggest); });
+$("#q").addEventListener("input", suggest);
+$("#q").addEventListener("keydown", e => {
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); sugIdx = Math.max(0, Math.min(sugItems.length - 1, sugIdx + (e.key === "ArrowDown" ? 1 : -1))); document.querySelectorAll("#sug li").forEach((li, i) => li.setAttribute("aria-selected", i === sugIdx)); }
+  if (e.key === "Enter") { e.preventDefault(); pick(sugIdx < 0 ? 0 : sugIdx); }
+  if (e.key === "Escape") { $("#sug").style.display = "none"; }
+});
+$("#q").addEventListener("blur", () => setTimeout(() => $("#sug").style.display = "none", 150));
+map.on("click", e => {
+  if (map.getZoom() < CAT_MINZ) return;  // the overview handles taps when zoomed out
+  const f = featAt(e.latlng.lng, e.latlng.lat); dropPin(e.latlng);
+  if (f) select(f, false); else { closeCard(); toast(S.feats.length ? "Outside the mapped catchments" : "Loading…"); }
+});
+
+/* dialogs, status */
+$("#info").onclick = () => $("#about").showModal();
+document.querySelectorAll("dialog").forEach(d => { d.addEventListener("click", e => { if (e.target === d || e.target.closest("[data-close]")) d.close(); }); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !document.querySelector("dialog[open]") && document.activeElement !== $("#q")) closeCard(); });
+async function checkConnectors() {  // which of the declared connectors this viewer has: Zealty (homes for sale), Zillow (rentals)
+  if (!S.mcp) return;
+  try {
+    const r = await S.mcp.listTools();
+    const sv = n => (r.servers || []).find(x => x.server === n);
+    const ready = n => { const x = sv(n); return !!x && (x.tools || []).length > 0 && !/not_connected|disconnected/.test(x.authStatus || ""); };
+    S.has = {zealty: ready(SERVER) || sv(SERVER)?.authStatus === "needs_reauth", zillow: ready(ZSERVER)};
+    if (sv(SERVER)?.authStatus === "needs_reauth") setStatus("reauth");
+    else if (!S.has.zealty && !S.has.zillow) setStatus("nozealty"); else setStatus("on");
+  } catch (e) { S.has = {zealty: true, zillow: true}; setStatus("on"); }  // can't tell: let the search say
+}
+function setStatus(state) {
+  S.mcpState = state;
+  const d = $("#st .dot"), t = {on: S.has.zealty && S.has.zillow ? "Connected: Zealty (homes for sale) and Zillow (rentals)" : S.has.zealty ? "Zealty connected (homes for sale). Zillow isn’t: tap to add it for rentals" : "Zillow connected (rentals). Zealty isn’t: tap to add it for homes for sale", off: "Open in Claude for live listings: tap for how", nozealty: "Zealty and Zillow aren’t connected: tap to connect", reauth: "Reconnect Zealty", waiting: "Checking connectors…"}[state];
+  d.className = "dot " + (state === "on" ? "on" : state === "waiting" ? "" : "off");
+  $("#st").dataset.tip = t; $("#st").setAttribute("aria-label", t);
+  if (S.sel) renderCard();
+}
+$("#st").onclick = () => { const miss = S.mcpState !== "on" ? (S.mode === "rent" ? "zillow" : "zealty") : !S.has.zealty ? "zealty" : !S.has.zillow ? "zillow" : null; miss ? openConnect(miss) : $("#about").showModal(); };
+// desktop: the card starts below the legend, whatever the legend's height (filter panel open or closed)
+const placeCard = () => { $("#card").style.top = mobile() ? "" : Math.round($("#legend").getBoundingClientRect().bottom + 12) + "px"; };
+const legendRO = new ResizeObserver(placeCard); legendRO.observe($("#legend")); addEventListener("resize", placeCard);
+setStatus("waiting");
+
+/* Tooltips: one floating element for every [data-tip], positioned in the viewport (never clipped by the card),
+   shown on hover, keyboard focus, or tap (touch), and flipped above the anchor when there is no room below. */
+const TIP = document.createElement("div"); TIP.id = "tip"; TIP.setAttribute("role", "tooltip"); document.body.append(TIP);
+let tipFor = null;
+function showTip(el) {
+  const t = el.getAttribute("data-tip"); if (!t) return;
+  tipFor = el; TIP.textContent = t; TIP.classList.add("on");
+  const r = el.getBoundingClientRect(), w = TIP.offsetWidth, h = TIP.offsetHeight, M = 8;
+  let x = r.left + r.width / 2 - w / 2, y = r.bottom + 8;
+  if (y + h > innerHeight - M) y = r.top - h - 8;          // no room below: show above
+  if (el.closest("#legend") && innerWidth > 760) { x = r.left - w - 10; y = r.top; }  // legend: to the left, beside the panel
+  x = Math.max(M, Math.min(innerWidth - w - M, x)); y = Math.max(M, Math.min(innerHeight - h - M, y));
+  TIP.style.left = x + "px"; TIP.style.top = y + "px";
+}
+function hideTip() { tipFor = null; TIP.classList.remove("on"); }
+document.addEventListener("pointerover", e => { if (e.pointerType === "touch") return; const el = e.target.closest("[data-tip]"); if (el) showTip(el); });
+document.addEventListener("pointerout", e => { if (e.pointerType === "touch") return; const el = e.target.closest("[data-tip]"); if (el && !el.contains(e.relatedTarget)) hideTip(); });
+document.addEventListener("focusin", e => { const el = e.target.closest("[data-tip]"); if (el && e.target.matches(":focus-visible")) showTip(el); });
+let lastTouch = 0;
+document.addEventListener("focusout", () => { if (Date.now() - lastTouch > 600) hideTip(); });  // a tap moves focus too: don't let that hide the new tip
+document.addEventListener("pointerdown", e => {  // touch: tap shows, tap again or elsewhere hides
+  if (e.pointerType !== "touch") return;
+  lastTouch = Date.now();
+  const el = e.target.closest("[data-tip]");
+  if (el && el !== tipFor) showTip(el); else hideTip();
+});
+addEventListener("scroll", hideTip, true); addEventListener("resize", hideTip);
+map.on("movestart zoomstart", hideTip);
+
+/* school level: elementary / middle / secondary */
+S.level = "elementary";
+async function setLevel(lv) {
+  closeCard(); S.level = lv; store.set("level", lv);
+  CUTS = IDX.cuts[lv] || CUTS;
+  if (!avail(S.colour)) S.colour = "median";
+  S.feats = []; shown.clear(); catLayer.clearLayers();
+  for (const k in S.filt) if (S.filt[k] && !avail(k)) S.filt[k] = 0;
+  renderLegend(); syncCats(); bubblesSoon();
+  if (lv === "middle") toast("Grey areas have no middle school: Grades 6–7 stay at elementary");
+  if (lv === "french") toast("French immersion: areas show the nearest immersion school (approximate). Entry is usually by application or lottery");
+  await new Promise(r => setTimeout(r, 0));
+}
+async function openSchool(sl, lv, row) {  // a school anywhere in BC: switch level, load its district, select it
+  const sd = sdOf(sl); if (!IDX.districts[sd]) return;
+  if (lv && lv !== S.level) await setLevel(lv);
+  if (row && row[3] != null) { map.setView([row[3], row[4]], Math.max(map.getZoom(), 13)); }
+  else if (map.getZoom() < CAT_MINZ) { const d = IDX.districts[sd]; map.fitBounds([[d.bbox[1], d.bbox[0]], [d.bbox[3], d.bbox[2]]]); }
+  await ensureDistrict(sd);
+  const f = S.byKey[sl]; if (!f) return;
+  const p = f.properties; if (p.lat != null) dropPin(L.latLng(p.lat, p.lon));
+  if (!f._layer || !catLayer.hasLayer(f._layer)) return;
+  select(f, true);
+}
+/* start */
+async function fromHash() {
+  const h = location.hash.slice(1); if (!h || !IDX) return;
+  if (S.sel && slug(S.sel.properties) === h) return;
+  const row = IDX.schools.find(r => slug({sd: r[1], school: r[0]}) === h && (LVN[r[2]] === S.level)) || IDX.schools.find(r => slug({sd: r[1], school: r[0]}) === h);
+  if (row) openSchool(h, LVN[row[2]], row);
+}
+window.addEventListener("hashchange", fromHash);
+Promise.all([fetch("index.json").then(r => r.json()), fetch("overview.json").then(r => r.json())]).then(([idx, ov]) => {
+  IDX = idx; S.regions = idx.zregions || {}; SLS = idx.sls;
+  const lv0 = store.get("level"); if (lv0 && LV[lv0]) S.level = lv0;
+  CUTS = idx.cuts[S.level] || CUTS;
+  const sc = store.get("colour"); if (sc && METRICS[sc]) S.colour = sc;
+  if (store.get("mode") === "rent") S.mode = "rent";
+  if (store.get("streets") === "0") S.streetNames = false;
+  applyStreetNames();
+  try { const sf = JSON.parse(store.get("filt") || "null"); if (sf) for (const k in S.filt) S.filt[k] = +sf[k] || 0; } catch (e) {}
+  drawOverview(ov); labelLayer.addTo(map); makeCatLayer(); restyleBase(); renderLegend();
+  map.attributionControl.setPrefix(false).addAttribution("© Province of BC and district/city open data");
+  const sv = idx.sources;
+  $("#src").innerHTML = [...new Set(Object.values(sv.districts))].concat([sv.fraser, sv.students, sv.neighbourhoods, sv.fsa, "Basemap: Province of BC open data (OGL-BC)", "Listings: Zealty.ca via your own connector."]).filter(Boolean).map(esc).join(" · ");
+  syncRegions(); syncCats(); drawBubbles(); fromHash();
+}).catch(e => { console.error(e); toast("Map data didn’t load. Reload the page."); });
+if (window.claude && typeof window.claude.use === "function") {
+  window.claude.use("mcp").then(m => {
+    S.mcp = m; setStatus(m ? "on" : "off");
+    if (m) { setStatus("waiting"); checkConnectors(); }
+  }).catch(() => setStatus("off"));
+} else setTimeout(() => setStatus("off"), 0);
+}
+</script>
+</body>
+</html>

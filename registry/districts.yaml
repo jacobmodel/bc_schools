@@ -1,0 +1,262 @@
+# One entry per BC school district.
+# quality: official | traced | none   (none = school points only, no polygons)
+# locator: the district's own school locator (catchment gives priority, not a seat).
+# zealty_regions: Zealty cityOrRegion codes used by /refresh-listings.
+# To add a district: find SHP/KML/GeoJSON on the district or municipal open-data portal,
+# record source + licence + key_field, set quality: official, then run build_catchments.py.
+# Baragar / District Intelligence viewers: the user approved tracing them (2026-12-10). Trace SCREENSHOTS only
+# (scripts/trace_raster_map.py, placed by the page's street-tile grid); never decode or read their obfuscated
+# map data. Trace PDFs (quality: traced) only when the user asks.
+- sd: 5
+  name: South East Kootenay
+  quality: none
+- sd: 6
+  name: Rocky Mountain
+  quality: none
+- sd: 8
+  name: Kootenay Lake
+  quality: none
+- sd: 10
+  name: Arrow Lakes
+  quality: none
+- sd: 19
+  name: Revelstoke
+  quality: none
+- sd: 20
+  name: Kootenay-Columbia
+  quality: none
+- sd: 22
+  locator: https://www.sd22.bc.ca/district-map-and-school-locator  # verified in a browser 2026-12-09
+  name: Vernon
+  quality: none
+- sd: 23
+  locator: https://www.sd23.bc.ca/catchment  # verified in a browser 2026-12-09
+  name: Central Okanagan
+  quality: official
+- sd: 27
+  name: Cariboo-Chilcotin
+  quality: none
+- sd: 28
+  name: Quesnel
+  quality: none
+- sd: 33
+  attribution: Chilliwack School District catchment maps (via Baragar District Intelligence), traced from screenshots
+  locator: https://www.sd33.bc.ca/find-your-school  # verified in a browser 2026-12-09
+  name: Chilliwack
+  quality: none
+- sd: 34
+  attribution: City of Abbotsford open data, School Catchment Area layers (updated Nov 2026)
+  locator: https://www.abbyschools.ca/schools/catchments  # verified in a browser 2026-12-09
+  name: Abbotsford
+  quality: official
+- sd: 35
+  locator: https://www.sd35.bc.ca/school-locator  # verified in a browser 2026-12-09
+  name: Langley
+  quality: none
+- sd: 36
+  locator: https://www.surreyschools.ca/capital-plan  # verified in a browser 2026-12-09
+  name: Surrey
+  quality: official
+  source: https://services5.arcgis.com/YRpe0VKTJytZSSIB/arcgis/rest/services/Elementary%20School%20Catchments/FeatureServer/0
+  source_page: https://opendata-surrey.hub.arcgis.com/
+  format: geojson
+  raw: data/raw/36/surrey_elem.geojson
+  licence: Open Government Licence – Surrey
+  attribution: Contains information licensed under the Open Government Licence – City of Surrey.
+  key_field: SCHOOL_NAME
+  zealty_regions:
+  - surrey-city
+- sd: 37
+  locator: https://www.deltasd.bc.ca/schools/school-locator/  # verified in a browser 2026-12-09
+  name: Delta
+  quality: none
+- sd: 38
+  locator: https://sd38.bc.ca/schools/locations-catchments/  # verified in a browser 2026-12-09
+  name: Richmond
+  quality: traced
+  source: Richmond School District 2026-27 School Catchment Boundaries map (PDF, user-supplied)
+  source_page: https://www.sd38.bc.ca/?p=67
+  format: geojson
+  raw: data/raw/38/richmond_traced.geojson
+  licence: Derived (approximate) from the Richmond School District catchment map
+  attribution: Catchments traced from the Richmond School District 2026-27 catchment map; georeferenced to BC road atlas (median road offset ~12 m). Not official.
+  key_field: key
+  rms_m: 42
+  zealty_regions:
+  - mapri
+- sd: 39
+  locator: https://www.vsb.bc.ca/your-school-catchment  # verified in a browser 2026-12-09
+  name: Vancouver
+  quality: official
+  source: https://media.vsb.bc.ca/media/Default/medialib/elementarycatchmentboundaries.d7543490727.zip
+  source_page: https://www.vsb.bc.ca/catchment-boundaries
+  format: geojson
+  raw: data/raw/39/vsb_elementary.geojson
+  licence: Vancouver School Board open data
+  attribution: Catchment boundaries © Vancouver School Board (published GIS shapefiles).
+  key_field: SchoolName
+  zealty_regions:
+  - vancouver-city
+- sd: 40
+  name: New Westminster
+  quality: none
+- sd: 41
+  locator: https://burnabyschools.ca/registration/  # verified in a browser 2026-12-09
+  name: Burnaby
+  quality: none
+- sd: 42
+  locator: https://www.sd42.ca/school-locator/  # verified in a browser 2026-12-09
+  name: Maple-Ridge Pitt-Meadows
+  quality: none
+- sd: 43
+  locator: https://www.sd43.bc.ca/district-map-of-schools  # verified in a browser 2026-12-09
+  name: Coquitlam
+  quality: none
+- sd: 44
+  locator: https://www.sd44.ca/schools/school-locator/  # verified in a browser 2026-12-09
+  name: North Vancouver
+  quality: official
+  source: https://geoweb.dnv.org/Products/Data/KML/RegSchoolCatchmentAreas_kml.zip
+  source_page: https://geoweb.dnv.org/data/
+  format: kml
+  raw: data/raw/44/kml/kmz/doc.kml
+  licence: Open Government Licence – North Vancouver
+  attribution: Contains information licensed under the Open Government Licence – North Vancouver.
+  key_field: Primary_Name
+  feeder_field: Secondary_Name
+  zealty_regions:
+  - mapnv
+- sd: 45
+  locator: https://westvancouverschools.ca/admissions/student-admissions-guidelines/  # verified in a browser 2026-12-09
+  name: West Vancouver
+  quality: traced
+  source: data/raw/45/wv_catchments_located.geojson
+  format: geojson
+  raw: data/raw/45/wv_catchments_located.geojson
+  licence: Derived (approximate) from the West Vancouver Schools boundary map
+  attribution: "Catchments traced from the West Vancouver Schools boundary map (~2018), refit to the road network and checked against the district's School Locator (where it shows a street is the boundary, the line follows that street). Not official, so confirm with the School Locator."
+  key_field: key
+  rms_m: 12
+  zealty_regions:
+  - mapwv
+  - mapbd
+- sd: 46
+  name: Sunshine Coast
+  quality: none
+- sd: 47
+  name: Powell River
+  quality: none
+- sd: 48
+  name: Sea To Sky
+  quality: none
+- sd: 49
+  name: Central Coast
+  quality: none
+- sd: 50
+  name: Haida Gwaii
+  quality: none
+- sd: 51
+  name: Boundary
+  quality: none
+- sd: 52
+  name: Prince Rupert
+  quality: none
+- sd: 53
+  name: Okanagan-Similkameen
+  quality: none
+- sd: 54
+  name: Bulkley Valley
+  quality: none
+- sd: 57
+  name: Prince George
+  quality: none
+- sd: 58
+  name: Nicola-Similkameen
+  quality: none
+- sd: 59
+  name: Peace River South
+  quality: none
+- sd: 60
+  name: Peace River North
+  quality: none
+- sd: 61
+  locator: https://www.sd61.bc.ca/schools/school-catchment-boundaries/  # verified in a browser 2026-12-09
+  name: Victoria
+  quality: none
+- sd: 62
+  attribution: Sooke School District 2020 schools map, traced (about 10 m median fit to the road atlas)
+  locator: https://www.sd62.bc.ca/registration  # verified in a browser 2026-12-09
+  name: Sooke
+  quality: none
+- sd: 63
+  attribution: Saanich School District catchment maps (via Baragar District Intelligence), traced from screenshots (lines on roads within about 4 m median)
+  locator: https://saanichschools.ca/node/370  # verified in a browser 2026-12-09
+  name: Saanich
+  quality: none
+- sd: 64
+  name: Gulf Islands
+  quality: none
+- sd: 67
+  attribution: Okanagan Skaha School District catchment maps (via Baragar District Intelligence), traced from screenshots
+  name: Okanagan-Skaha
+  quality: none
+- sd: 68
+  locator: https://www.sd68.bc.ca/catchment-information/  # verified in a browser 2026-12-09
+  name: Nanaimo-Ladysmith
+  quality: none
+- sd: 69
+  name: Qualicum
+  quality: none
+- sd: 70
+  name: Pacific Rim
+  quality: none
+- sd: 71
+  name: Comox Valley
+  quality: none
+- sd: 72
+  attribution: Campbell River School District catchment maps (via Baragar District Intelligence), traced from screenshots
+  name: Campbell River
+  quality: none
+- sd: 73
+  attribution: Kamloops-Thompson School District catchment maps (via Baragar District Intelligence), traced from screenshots
+  locator: https://www.sd73.bc.ca/find-my-catchment-school  # verified in a browser 2026-12-09
+  name: Kamloops-Thompson
+  quality: none
+- sd: 74
+  name: Gold Trail
+  quality: none
+- sd: 75
+  attribution: Mission School District catchment maps (via Baragar District Intelligence), traced from screenshots
+  locator: https://www.mpsd.ca/district-map  # verified in a browser 2026-12-09
+  name: Mission
+  quality: none
+- sd: 78
+  name: Fraser-Cascade
+  quality: none
+- sd: 79
+  name: Cowichan
+  quality: none
+- sd: 81
+  name: Fort Nelson
+  quality: none
+- sd: 82
+  name: Coast Mountains
+  quality: none
+- sd: 83
+  name: Okanagan-Shuswap
+  quality: none
+- sd: 84
+  name: Vancouver Island West
+  quality: none
+- sd: 85
+  name: Vancouver Island North
+  quality: none
+- sd: 87
+  name: Stikine
+  quality: none
+- sd: 91
+  name: Nechako Lakes
+  quality: none
+- sd: 92
+  name: Nisgaa
+  quality: none

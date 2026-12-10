@@ -1,0 +1,194 @@
+region,name,lon,lat
+vancouver-city,Arbutus,-123.155,49.255
+vancouver-city,Cambie,-123.115,49.245
+vancouver-city,Champlain Heights,-123.035,49.217
+vancouver-city,Collingwood VE,-123.035,49.238
+vancouver-city,Downtown VE,-123.100,49.280
+vancouver-city,Downtown VW,-123.118,49.283
+vancouver-city,Dunbar,-123.185,49.245
+vancouver-city,Fraser VE,-123.090,49.245
+vancouver-city,Fraserview VE,-123.060,49.215
+vancouver-city,Grandview Woodland,-123.068,49.272
+vancouver-city,Hastings,-123.050,49.280
+vancouver-city,Hastings Sunrise,-123.040,49.278
+vancouver-city,Knight,-123.077,49.240
+vancouver-city,MacKenzie Heights,-123.172,49.237
+vancouver-city,Main,-123.100,49.235
+vancouver-city,Point Grey,-123.200,49.265
+vancouver-city,Quilchena,-123.160,49.240
+vancouver-city,Renfrew Heights,-123.035,49.252
+vancouver-city,Renfrew VE,-123.040,49.260
+vancouver-city,South Marine,-123.080,49.210
+vancouver-city,South Granville,-123.140,49.255
+vancouver-city,South Vancouver,-123.090,49.215
+vancouver-city,Southlands,-123.195,49.225
+vancouver-city,S.W. Marine,-123.160,49.225
+vancouver-city,University VW,-123.245,49.260
+vancouver-city,Victoria VE,-123.065,49.245
+vancouver-city,Yaletown,-123.120,49.275
+vancouver-city,False Creek,-123.120,49.267
+mapby,Big Bend,-122.975,49.195
+mapby,Burnaby Hospital,-123.015,49.250
+mapby,Central BN,-122.990,49.252
+mapby,Central Park BS,-123.020,49.228
+mapby,Deer Lake Place,-122.970,49.238
+mapby,East Burnaby,-122.950,49.225
+mapby,Edmonds BE,-122.955,49.212
+mapby,Forest Glen BS,-123.000,49.245
+mapby,Government Road,-122.965,49.265
+mapby,Greentree Village,-122.940,49.235
+mapby,Highgate,-122.965,49.218
+mapby,Lake City Industrial,-122.935,49.262
+mapby,Montecito,-122.945,49.282
+mapby,Oakdale,-122.990,49.210
+mapby,Oaklands,-122.955,49.237
+mapby,Parkcrest,-122.965,49.272
+mapby,Simon Fraser Hills,-122.925,49.275
+mapby,Simon Fraser Univer.,-122.915,49.278
+mapby,Sperling-Duthie,-122.975,49.278
+mapby,The Crest,-122.920,49.230
+mapby,Upper Deer Lake,-122.980,49.235
+mapby,Vancouver Heights,-123.012,49.285
+mapby,Burnaby Lake,-122.950,49.245
+mapby,Deer Lake,-122.975,49.235
+mapri,Boyd Park,-123.110,49.155
+mapri,Brighouse South,-123.140,49.160
+mapri,East Cambie,-123.090,49.180
+mapri,East Richmond,-123.050,49.170
+mapri,Garden City,-123.130,49.155
+mapri,Gilmore,-123.110,49.135
+mapri,Granville,-123.155,49.163
+mapri,Hamilton RI,-123.000,49.185
+mapri,Ironwood,-123.100,49.130
+mapri,Lackner,-123.180,49.155
+mapri,McLennan,-123.090,49.155
+mapri,McLennan North,-123.120,49.172
+mapri,McNair,-123.100,49.160
+mapri,Quilchena RI,-123.170,49.145
+mapri,Riverdale RI,-123.160,49.175
+mapri,Saunders,-123.120,49.135
+mapri,South Arm,-123.150,49.140
+mapri,Steveston North,-123.180,49.135
+mapri,Steveston South,-123.170,49.125
+mapri,Steveston Village,-123.183,49.125
+mapri,Terra Nova,-123.185,49.175
+mapri,West Cambie,-123.120,49.183
+mapri,Westwind,-123.180,49.145
+mapri,Woodwards,-123.140,49.135
+surrey-city,Bear Creek Green Timbers,-122.845,49.165
+surrey-city,Bolivar Heights,-122.860,49.205
+surrey-city,Cedar Hills,-122.875,49.200
+surrey-city,Clayton,-122.720,49.130
+surrey-city,Crescent Bch Ocean Pk.,-122.860,49.040
+surrey-city,East Newton,-122.810,49.120
+surrey-city,Elgin Chantrell,-122.800,49.055
+surrey-city,Fleetwood Tynehead,-122.770,49.155
+surrey-city,King George Corridor,-122.840,49.065
+surrey-city,Morgan Creek,-122.775,49.055
+surrey-city,Pacific Douglas,-122.750,49.010
+surrey-city,Queen Mary Park Surrey,-122.825,49.155
+surrey-city,Royal Heights,-122.885,49.210
+surrey-city,Serpentine,-122.760,49.120
+surrey-city,Sullivan Station,-122.790,49.110
+surrey-city,Sunnyside Park Surrey,-122.790,49.035
+surrey-city,West Newton,-122.860,49.120
+coquitlam,Burke Mountain,-122.750,49.305
+coquitlam,Canyon Springs,-122.800,49.285
+coquitlam,Cape Horn,-122.810,49.235
+coquitlam,Central Coquitlam,-122.800,49.255
+coquitlam,Coquitlam East,-122.790,49.245
+coquitlam,Coquitlam West,-122.865,49.245
+coquitlam,Harbour Place,-122.845,49.270
+coquitlam,Hockaday,-122.785,49.290
+coquitlam,Meadow Brook,-122.795,49.265
+coquitlam,New Horizons,-122.790,49.255
+coquitlam,North Coquitlam,-122.800,49.270
+coquitlam,Park Ridge Estates,-122.810,49.290
+coquitlam,Summitt View,-122.800,49.295
+coquitlam,Upper Eagle Ridge,-122.810,49.282
+coquitlam,Westwood Plateau,-122.790,49.300
+coquitlam,Westwood Summit CQ,-122.790,49.310
+coquitlam,Scott Creek,-122.800,49.280
+langley,Campbell Valley,-122.620,49.030
+langley,County Line Glen Valley,-122.500,49.170
+langley,Fort Langley,-122.580,49.170
+langley,Langley City,-122.660,49.105
+langley,Otter District,-122.480,49.070
+langley,Willoughby Heights,-122.670,49.140
+langley,Salmon River,-122.550,49.100
+maple-ridge,Cottonwood MR,-122.585,49.225
+maple-ridge,East Central,-122.575,49.215
+maple-ridge,North Maple Ridge,-122.600,49.245
+maple-ridge,Northeast,-122.530,49.240
+maple-ridge,Northwest Maple Ridge,-122.640,49.235
+maple-ridge,Southwest Maple Ridge,-122.650,49.210
+maple-ridge,Thornhill MR,-122.520,49.205
+maple-ridge,West Central,-122.615,49.220
+mapnv,Boulevard,-123.06,49.322
+mapnv,Calverhall,-123.05,49.331
+mapnv,Harbourside,-123.095,49.312
+mapnv,Northlands,-122.985,49.328
+mapnv,Princess Park,-123.063,49.341
+mapnv,Queensbury,-123.055,49.317
+mapnv,Roche Point,-122.958,49.314
+mapnv,Tempe,-123.04,49.334
+mapnv,Westlynn Terrace,-123.028,49.346
+mapnv,Woodlands-Sunshine-Cascade,-122.925,49.335
+mapnv,Grouse Woods,-123.088,49.36
+mapnv,Braemar,-123.07,49.356
+mapnv,Upper Delbrook,-123.1,49.356
+mapnv,Seymour NV,-122.985,49.316
+mapnv,Indian River,-122.94,49.33
+mapnv,Capilano NV,-123.115,49.332
+mapnv,Pemberton NV,-123.12,49.318
+mapnv,Mosquito Creek,-123.088,49.33
+mapnv,Lynnmour,-123.02,49.318
+mapnv,Indian Arm,-122.905,49.37
+mapnv,Central Lonsdale,-123.073,49.322
+mapnv,Edgemont,-123.105,49.345
+mapnv,Upper Lonsdale,-123.07,49.336
+mapnv,Westlynn,-123.025,49.33
+mapwv,Canterbury WV,-123.14,49.342
+mapwv,Chartwell,-123.155,49.357
+mapwv,Chelsea Park,-123.208,49.34
+mapwv,Westhill,-123.19,49.346
+mapwv,Bayridge,-123.235,49.351
+mapwv,Eagleridge,-123.268,49.363
+mapwv,Sentinel Hill,-123.152,49.332
+mapwv,Panorama Village,-123.185,49.357
+mapwv,Queens,-123.165,49.343
+mapwv,Rockridge,-123.25,49.346
+mapwv,Whitby Estates,-123.205,49.357
+mapwv,Upper Caulfeild,-123.243,49.355
+mapwv,Olde Caulfeild,-123.247,49.34
+mapwv,Cypress Park Estates,-123.222,49.349
+mapwv,Deer Ridge WV,-123.23,49.357
+mapwv,Park Royal,-123.137,49.326
+mapwv,Westmount WV,-123.18,49.343
+mapwv,Cypress,-123.215,49.372
+mapwv,Horseshoe Bay WV,-123.274,49.373
+mapwv,Altamont,-123.19,49.338
+mapwv,Cedardale,-123.128,49.334
+mapwv,Glenmore,-123.118,49.355
+mapfv-abbotsford,Abbotsford East,-122.240,49.050
+mapfv-abbotsford,Abbotsford West,-122.335,49.050
+mapfv-abbotsford,Central Abbotsford,-122.290,49.045
+mapfv-abbotsford,Poplar,-122.280,49.065
+mapfv-mission,Mission BC,-122.300,49.135
+mapfv-mission,Mission-West,-122.340,49.140
+mapfv-mission,Dewdney Deroche,-122.130,49.170
+mapfv-mission,Hemlock,-121.930,49.370
+chilliwack,Chilliwack Downtown,-121.955,49.160
+chilliwack,Chilliwack Proper West,-121.975,49.165
+chilliwack,Chilliwack Proper East,-121.935,49.165
+chilliwack,Chilliwack Proper South,-121.955,49.145
+chilliwack,West Chilliwack,-122.010,49.170
+chilliwack,Lower Landing,-121.970,49.185
+chilliwack,East Chilliwack,-121.860,49.165
+chilliwack,Eastern Hillsides,-121.850,49.130
+chilliwack,Little Mountain,-121.930,49.150
+sardis,Sardis West Vedder,-121.990,49.110
+sardis,Sardis East Vedder,-121.955,49.115
+sardis,Sardis South,-121.970,49.095
+sardis,Garrison Crossing,-121.955,49.105
+sardis,Chilliwack River Valley,-121.800,49.090

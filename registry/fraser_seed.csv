@@ -1,0 +1,39 @@
+name,city,rank,rank5,trend,rating,rating5,source
+Highlands,North Vancouver,91,97,,8.4,8.1,brief
+Queensbury,North Vancouver,113,250,,8.1,6.8,brief
+Carisbrooke,North Vancouver,119,128,,8.0,7.7,brief
+Upper Lynn,North Vancouver,151,117,,7.7,7.8,brief
+Braemar,North Vancouver,151,151,,7.7,7.4,brief
+Ross Road,North Vancouver,168,241,,7.5,6.9,brief
+Ridgeway,North Vancouver,168,273,,7.5,6.7,brief
+Capilano,North Vancouver,186,128,,7.4,7.7,brief
+Brooksbank,North Vancouver,197,241,,7.3,6.9,brief
+Boundary,North Vancouver,197,188,,7.3,7.1,brief
+Montroyal,North Vancouver,212,233,,7.2,6.9,brief
+Cove Cliff,North Vancouver,212,202,,7.2,7.1,brief
+Eastview,North Vancouver,235,192,,7.1,7.1,brief
+Blueridge,North Vancouver,273,188,,6.9,7.1,brief
+Dorothy Lynas,North Vancouver,273,233,,6.9,6.9,brief
+Sherwood Park,North Vancouver,302,352,up,6.8,6.2,brief
+Canyon Heights,North Vancouver,347,149,,6.6,7.4,brief
+Cleveland,North Vancouver,369,,,6.5,,brief
+Lynn Valley,North Vancouver,473,249,,6.1,6.8,brief
+Westview,North Vancouver,501,468,,6.0,5.6,brief
+Larson,North Vancouver,524,411,,5.9,5.9,brief
+Seymour Heights,North Vancouver,599,391,,5.6,6.0,brief
+Lynnmour,North Vancouver,842,,,4.4,,brief
+Queen Mary Community,North Vancouver,894,605,,4.0,5.0,brief
+Norgate Community,North Vancouver,918,,,3.8,,brief
+Cousteau,North Vancouver,1,,,,,brief (rank only)
+Andre-Piolat,North Vancouver,235,,,,,brief (rank only)
+Westcot,West Vancouver,1,13,,10.0,9.9,brief
+Caulfeild,West Vancouver,40,37,,9.4,9.3,brief
+West Bay,West Vancouver,44,53,up,9.3,9.0,brief
+Chartwell,West Vancouver,56,74,,9.1,8.6,brief
+Irwin Park,West Vancouver,63,58,,9.0,8.9,brief
+Ridgeview,West Vancouver,73,72,,8.7,8.6,brief
+Gleneagles,West Vancouver,84,65,down,8.5,8.7,brief
+Hollyburn,West Vancouver,212,125,,7.2,7.7,brief
+Cedardale,West Vancouver,33,,,,,brief (rank only)
+Pauline Johnson,West Vancouver,40,,,,,brief (rank only)
+Bowen Island Community,Bowen Island,91,,,,,brief (rank only)

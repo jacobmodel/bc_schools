@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BC elementary catchments × Fraser rank</title>
+<meta name="claude:search" content="Interactive map of British Columbia elementary school catchments shaded by each school's Fraser Institute provincial percentile. Pick a district or click catchments, pin an address to see its catchment and distance to the boundary, and compare latest versus five-year ranks in a table and scatter plot. A school-catchment choropleth and house-hunting aid.">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="title-row">
+    <div>
+      <p class="kicker">BC elementary catchments × Fraser Institute 2026 ranks</p>
+      <h1 id="finding">Loading…</h1>
+    </div>
+    <button id="themeBtn" class="ghost" type="button" aria-label="Toggle light/dark theme">◐ Theme</button>
+  </div>
+  <div class="tiles" id="tiles"></div>
+</header>
+
+<main class="layout">
+  <section class="mapwrap" aria-label="Map">
+    <div id="map"></div>
+    <div id="legend" class="legend" aria-label="Legend"></div>
+    <div id="mapNote" class="mapnote" hidden></div>
+  </section>
+
+  <aside class="side">
+    <section class="card controls" aria-label="Area and filters">
+      <h2>Area</h2>
+      <div class="row">
+        <label class="grow">District
+          <select id="districtSel"><option value="">All of BC</option></select>
+        </label>
+      </div>
+      <form id="searchForm" class="row" autocomplete="off">
+        <label class="grow">Find district, municipality or school
+          <input id="searchBox" list="searchList" placeholder="e.g. West Vancouver, Highlands">
+        </label>
+        <button type="submit">Go</button>
+        <datalist id="searchList"></datalist>
+      </form>
+      <p class="hint">Click a catchment to select it; <kbd>Shift</kbd>-click to add more. The selection is the “area”.</p>
+      <div id="areaLine" class="arealine"></div>
+
+      <h2>Filters</h2>
+      <div class="row seg" role="radiogroup" aria-label="Ranking period">
+        <label><input type="radio" name="mode" value="latest" checked> Latest (2024/25)</label>
+        <label><input type="radio" name="mode" value="five"> 5-year average</label>
+      </div>
+      <label>Percentile threshold: <output id="thrOut">0</output>th and up
+        <input id="thr" type="range" min="0" max="95" step="5" value="0">
+      </label>
+      <form id="addrForm" class="row" autocomplete="off">
+        <label class="grow">Pin an address or “lat, lon”
+          <input id="addrBox" placeholder="e.g. 1750 Mathers Ave, West Vancouver">
+        </label>
+        <button type="submit">Pin</button>
+      </form>
+      <label>Basemap <select id="baseSel"></select></label>
+      <label class="check"><input type="checkbox" id="voronoiChk"> Show nearest-school areas where no official map exists</label>
+    </section>
+
+    <section class="card" id="pinCard" hidden aria-live="polite"></section>
+    <section class="card" id="panel" aria-live="polite">
+      <p class="muted">Select a district or click a catchment to see its school’s rank.</p>
+    </section>
+
+    <section class="card">
+      <div class="cardhead">
+        <h2>Schools in this area</h2>
+        <button id="csvBtn" type="button" class="ghost">Copy as CSV</button>
+      </div>
+      <div class="tablewrap"><table id="schoolTable" class="data"></table></div>
+    </section>
+
+    <section class="card">
+      <h2>Latest vs 5-year percentile</h2>
+      <p class="hint">Above the dashed line = this year beat the school’s 5-year average. Labelled points swung ≥ 15 points.</p>
+      <div id="scatter" class="scatter"></div>
+    </section>
+
+    <section class="card" id="listingsCard">
+      <div class="cardhead">
+        <h2>Listings</h2>
+        <button id="refreshBtn" type="button">Refresh listings for this area</button>
+      </div>
+      <div id="privNotice"></div>
+      <div class="row wrap">
+        <label class="file">Import CSV or listings JSON
+          <input id="fileIn" type="file" accept=".csv,.json,text/csv,application/json">
+        </label>
+        <label>Max price <input id="maxPrice" type="number" min="0" step="50000" placeholder="any" inputmode="numeric"></label>
+        <label>Min beds <input id="minBeds" type="number" min="0" max="10" step="1" placeholder="any" inputmode="numeric"></label>
+      </div>
+      <label class="check"><input type="checkbox" id="meetsChk"> Only in catchments meeting the percentile filter</label>
+      <p class="hint">Files are read in your browser only and never uploaded. CSV needs <code>lat</code>/<code>lon</code> or <code>address</code>; optional <code>price</code>, <code>beds</code>, <code>url</code>.</p>
+      <div id="listingStatus" class="hint"></div>
+      <div class="tablewrap"><table id="listingTable" class="data"></table></div>
+      <div id="mlsNote" class="mls"></div>
+    </section>
+
+    <section class="card">
+      <details>
+        <summary><h2 class="inline">Method notes</h2></summary>
+        <div id="method"></div>
+      </details>
+    </section>
+  </aside>
+</main>
+
+<footer class="foot" id="footer"></footer>
+
+<dialog id="refreshDlg">
+  <form method="dialog" class="dlg">
+    <h2>Refresh listings for this area</h2>
+    <p id="dlgIntro"></p>
+    <div class="row wrap">
+      <label>Property type
+        <select id="ptype">
+          <option value="HSE">House</option><option value="TWN">Townhouse</option>
+          <option value="APT">Apartment</option><option value="HSE,TWN">House + Townhouse</option>
+          <option value="">Any</option>
+        </select>
+      </label>
+      <label>Listed in last
+        <select id="newer"><option value="">any time</option><option value="7d">7 days</option><option value="30d">30 days</option></select>
+      </label>
+    </div>
+    <label>Command <textarea id="cmdText" rows="3" readonly></textarea></label>
+    <p class="hint" id="dlgFoot"></p>
+    <div class="row end">
+      <button type="button" id="copyCmd">Copy command</button>
+      <button type="button" id="reloadBtn" hidden>Reload</button>
+      <button value="close" class="ghost">Close</button>
+    </div>
+  </form>
+</dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="tip" class="tip" hidden></div>
+
+<script src="vendor/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

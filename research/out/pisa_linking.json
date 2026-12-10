@@ -1,0 +1,350 @@
+{
+ "sources": {
+  "British Columbia": {
+   "math": 496,
+   "reading": 511,
+   "science": 519,
+   "src": "math: CMEC https://www.cmec.ca/Publications/Lists/Publications/Attachments/438/PISA-2022_Canadian_Report_EN.pdf; reading/science: https://www.tandfonline.com/doi/full/10.1080/0969594X.2026.2687498",
+   "status": "via search"
+  },
+  "Canada": {
+   "math": 497,
+   "reading": 507,
+   "science": 515,
+   "src": "https://www.oecd.org/en/publications/2023/12/pisa-2022-results-volume-i_76772a36/full-report/how-did-countries-perform-in-pisa_dc514907.html",
+   "status": "via search"
+  },
+  "OECD average": {
+   "math": 472,
+   "reading": 476,
+   "science": 485,
+   "src": "https://www.oecd.org/en/publications/2023/12/pisa-2022-results-volume-i_76772a36/full-report/how-did-countries-perform-in-pisa_dc514907.html",
+   "status": "via search"
+  },
+  "Singapore": {
+   "math": 575,
+   "reading": 543,
+   "science": 561,
+   "src": "https://www.oecd.org/en/publications/2023/12/pisa-2022-results-volume-i_76772a36/full-report/how-did-countries-perform-in-pisa_dc514907.html",
+   "status": "via search"
+  },
+  "Japan": {
+   "math": 536,
+   "reading": 516,
+   "science": 547,
+   "src": "https://www.oecd.org/en/publications/2023/12/pisa-2022-results-volume-i_76772a36/full-report/how-did-countries-perform-in-pisa_dc514907.html",
+   "status": "via search"
+  },
+  "Estonia": {
+   "math": 510,
+   "reading": 511,
+   "science": 526,
+   "src": "https://www.oecd.org/en/publications/2023/12/pisa-2022-results-volume-i_76772a36/full-report/how-did-countries-perform-in-pisa_dc514907.html",
+   "status": "via search"
+  }
+ },
+ "icc_fsa_persistent": {
+  "math": 0.188121367344843,
+  "reading": 0.1527585813447896
+ },
+ "g4_to_g7_same_cohort_corr": {
+  "reading": {
+   "observed": 0.7510181131280423,
+   "disattenuated": 0.8344645701422693,
+   "n": 1390
+  },
+  "math": {
+   "observed": 0.7669685165791537,
+   "disattenuated": 0.852187240643504,
+   "n": 1387
+  }
+ },
+ "linked_school_mean_distribution": {
+  "math": {
+   "p10": 458.0,
+   "median": 491.0,
+   "p90": 531.0,
+   "max": 639.0,
+   "min": 346.0
+  },
+  "reading": {
+   "p10": 475.0,
+   "median": 506.0,
+   "p90": 545.0,
+   "max": 652.0,
+   "min": 383.0
+  }
+ },
+ "median_interval_width": {
+  "math": 33.0,
+  "reading": 34.0
+ },
+ "share_math_above_singapore_mean": 0.014084507042253521,
+ "share_math_above_japan_mean": 0.08302446256486286,
+ "share_math_below_oecd_mean": 0.2223869532987398,
+ "student_percentile_table": [
+  {
+   "BC student percentile": 50,
+   "math_score": 496,
+   "math_pctile_in_OECD average": 61.0,
+   "math_pctile_in_Singapore": 19.0,
+   "math_pctile_in_Japan": 33.0,
+   "math_pctile_in_Estonia": 44.0,
+   "reading_score": 511,
+   "reading_pctile_in_OECD average": 65.0,
+   "reading_pctile_in_Singapore": 36.0,
+   "reading_pctile_in_Japan": 48.0,
+   "reading_pctile_in_Estonia": 50.0
+  },
+  {
+   "BC student percentile": 75,
+   "math_score": 557,
+   "math_pctile_in_OECD average": 83.0,
+   "math_pctile_in_Singapore": 42.0,
+   "math_pctile_in_Japan": 59.0,
+   "math_pctile_in_Estonia": 70.0,
+   "reading_score": 578,
+   "reading_pctile_in_OECD average": 87.0,
+   "reading_pctile_in_Singapore": 65.0,
+   "reading_pctile_in_Japan": 76.0,
+   "reading_pctile_in_Estonia": 77.0
+  },
+  {
+   "BC student percentile": 90,
+   "math_score": 611,
+   "math_pctile_in_OECD average": 94.0,
+   "math_pctile_in_Singapore": 66.0,
+   "math_pctile_in_Japan": 80.0,
+   "math_pctile_in_Estonia": 87.0,
+   "reading_score": 639,
+   "reading_pctile_in_OECD average": 97.0,
+   "reading_pctile_in_Singapore": 86.0,
+   "reading_pctile_in_Japan": 91.0,
+   "reading_pctile_in_Estonia": 92.0
+  },
+  {
+   "BC student percentile": 95,
+   "math_score": 644,
+   "math_pctile_in_OECD average": 97.0,
+   "math_pctile_in_Singapore": 78.0,
+   "math_pctile_in_Japan": 89.0,
+   "math_pctile_in_Estonia": 93.0,
+   "reading_score": 675,
+   "reading_pctile_in_OECD average": 99.0,
+   "reading_pctile_in_Singapore": 93.0,
+   "reading_pctile_in_Japan": 96.0,
+   "reading_pctile_in_Estonia": 97.0
+  }
+ ],
+ "examples": [
+  {
+   "school_name": "Westcot Elementary",
+   "city": "West Vancouver",
+   "fraser_rating": 10.0,
+   "fraser_pct": 100.0,
+   "our_pct": 99.0,
+   "student_pctile_num": 89.7,
+   "student_pctile_lit": 86.2,
+   "pisa_math": 580.0,
+   "pisa_math_lo90": 560.0,
+   "pisa_math_hi90": 602.0,
+   "pisa_math_schooleq_icc_lo": 559.0,
+   "pisa_math_schooleq_icc_hi": 596.0,
+   "pisa_reading": 590,
+   "pisa_reading_lo90": 572,
+   "pisa_reading_hi90": 612,
+   "math_nearest_system_mean": "Singapore",
+   "flags": NaN
+  },
+  {
+   "school_name": "Highlands Elementary",
+   "city": "North Vancouver",
+   "fraser_rating": 8.4,
+   "fraser_pct": 91.3,
+   "our_pct": 90.9,
+   "student_pctile_num": 70.8,
+   "student_pctile_lit": 68.7,
+   "pisa_math": 532.0,
+   "pisa_math_lo90": 519.0,
+   "pisa_math_hi90": 548.0,
+   "pisa_math_schooleq_icc_lo": 523.0,
+   "pisa_math_schooleq_icc_hi": 539.0,
+   "pisa_reading": 546,
+   "pisa_reading_lo90": 533,
+   "pisa_reading_hi90": 562,
+   "math_nearest_system_mean": "Japan",
+   "flags": NaN
+  },
+  {
+   "school_name": "Norgate Community Elementary",
+   "city": "North Vancouver",
+   "fraser_rating": 3.8,
+   "fraser_pct": 11.1,
+   "our_pct": 22.8,
+   "student_pctile_num": 37.0,
+   "student_pctile_lit": 37.6,
+   "pisa_math": 474.0,
+   "pisa_math_lo90": 457.0,
+   "pisa_math_hi90": 489.0,
+   "pisa_math_schooleq_icc_lo": 479.0,
+   "pisa_math_schooleq_icc_hi": 470.0,
+   "pisa_reading": 488,
+   "pisa_reading_lo90": 471,
+   "pisa_reading_hi90": 504,
+   "math_nearest_system_mean": "OECD average",
+   "flags": NaN
+  },
+  {
+   "school_name": "Ridgeway Elementary",
+   "city": "North Vancouver",
+   "fraser_rating": 7.5,
+   "fraser_pct": 83.8,
+   "our_pct": 60.6,
+   "student_pctile_num": 52.8,
+   "student_pctile_lit": 49.3,
+   "pisa_math": 501.0,
+   "pisa_math_lo90": 488.0,
+   "pisa_math_hi90": 513.0,
+   "pisa_math_schooleq_icc_lo": 500.0,
+   "pisa_math_schooleq_icc_hi": 502.0,
+   "pisa_reading": 510,
+   "pisa_reading_lo90": 497,
+   "pisa_reading_hi90": 523,
+   "math_nearest_system_mean": "Canada",
+   "flags": NaN
+  },
+  {
+   "school_name": "Cleveland Elementary",
+   "city": "North Vancouver",
+   "fraser_rating": 6.5,
+   "fraser_pct": 64.3,
+   "our_pct": 61.2,
+   "student_pctile_num": 54.5,
+   "student_pctile_lit": 48.3,
+   "pisa_math": 503.0,
+   "pisa_math_lo90": 491.0,
+   "pisa_math_hi90": 517.0,
+   "pisa_math_schooleq_icc_lo": 502.0,
+   "pisa_math_schooleq_icc_hi": 505.0,
+   "pisa_reading": 508,
+   "pisa_reading_lo90": 495,
+   "pisa_reading_hi90": 521,
+   "math_nearest_system_mean": "Canada",
+   "flags": NaN
+  },
+  {
+   "school_name": "Queen Mary Community Elementary",
+   "city": "North Vancouver",
+   "fraser_rating": 4.0,
+   "fraser_pct": 13.4,
+   "our_pct": 22.5,
+   "student_pctile_num": 35.9,
+   "student_pctile_lit": 38.4,
+   "pisa_math": 472.0,
+   "pisa_math_lo90": 457.0,
+   "pisa_math_hi90": 485.0,
+   "pisa_math_schooleq_icc_lo": 478.0,
+   "pisa_math_schooleq_icc_hi": 467.0,
+   "pisa_reading": 490,
+   "pisa_reading_lo90": 475,
+   "pisa_reading_hi90": 503,
+   "math_nearest_system_mean": "OECD average",
+   "flags": NaN
+  },
+  {
+   "school_name": "Lynn Valley Elementary",
+   "city": "North Vancouver",
+   "fraser_rating": 6.1,
+   "fraser_pct": 54.2,
+   "our_pct": 73.7,
+   "student_pctile_num": 57.6,
+   "student_pctile_lit": 55.4,
+   "pisa_math": 509.0,
+   "pisa_math_lo90": 495.0,
+   "pisa_math_hi90": 522.0,
+   "pisa_math_schooleq_icc_lo": 506.0,
+   "pisa_math_schooleq_icc_hi": 511.0,
+   "pisa_reading": 521,
+   "pisa_reading_lo90": 507,
+   "pisa_reading_hi90": 535,
+   "math_nearest_system_mean": "Estonia",
+   "flags": NaN
+  },
+  {
+   "school_name": "Montroyal Elementary",
+   "city": "North Vancouver",
+   "fraser_rating": 7.2,
+   "fraser_pct": 79.5,
+   "our_pct": 83.5,
+   "student_pctile_num": 64.8,
+   "student_pctile_lit": 60.1,
+   "pisa_math": 521.0,
+   "pisa_math_lo90": 507.0,
+   "pisa_math_hi90": 537.0,
+   "pisa_math_schooleq_icc_lo": 515.0,
+   "pisa_math_schooleq_icc_hi": 526.0,
+   "pisa_reading": 530,
+   "pisa_reading_lo90": 516,
+   "pisa_reading_hi90": 544,
+   "math_nearest_system_mean": "Estonia",
+   "flags": NaN
+  },
+  {
+   "school_name": "Ecole Cedardale",
+   "city": "West Vancouver",
+   "fraser_rating": 9.7,
+   "fraser_pct": 96.9,
+   "our_pct": 97.5,
+   "student_pctile_num": 85.1,
+   "student_pctile_lit": 80.3,
+   "pisa_math": 565.0,
+   "pisa_math_lo90": 547.0,
+   "pisa_math_hi90": 586.0,
+   "pisa_math_schooleq_icc_lo": 548.0,
+   "pisa_math_schooleq_icc_hi": 578.0,
+   "pisa_reading": 573,
+   "pisa_reading_lo90": 557,
+   "pisa_reading_hi90": 592,
+   "math_nearest_system_mean": "Singapore",
+   "flags": NaN
+  },
+  {
+   "school_name": "Larson Elementary",
+   "city": "North Vancouver",
+   "fraser_rating": 5.9,
+   "fraser_pct": 49.3,
+   "our_pct": 48.2,
+   "student_pctile_num": 46.5,
+   "student_pctile_lit": 46.5,
+   "pisa_math": 490.0,
+   "pisa_math_lo90": 477.0,
+   "pisa_math_hi90": 502.0,
+   "pisa_math_schooleq_icc_lo": 492.0,
+   "pisa_math_schooleq_icc_hi": 489.0,
+   "pisa_reading": 505,
+   "pisa_reading_lo90": 491,
+   "pisa_reading_hi90": 518,
+   "math_nearest_system_mean": "British Columbia",
+   "flags": NaN
+  }
+ ],
+ "params": {
+  "BC_SD": {
+   "math": 90.0,
+   "reading": 100.0
+  },
+  "LINK_METHOD": "student_z",
+  "ICC_PISA": 0.12,
+  "ICC_PISA_RANGE": [
+   0.08,
+   0.2
+  ],
+  "RHO": null,
+  "RHO_DISCOUNT": [
+   0.75,
+   1.0
+  ],
+  "BC_MEAN_SE": 4.0,
+  "BC_SD_UNCERT": 8.0
+ }
+}

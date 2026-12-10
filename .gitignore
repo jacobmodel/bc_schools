@@ -1,0 +1,17 @@
+data/private/
+dist/private/
+__pycache__/
+node_modules/
+*.pyc
+test-results/
+dist/artifact/
+
+# never committed: listing data (Zealty terms: personal use, no redistribution) and the private build
+data/private/
+dist/private/
+dist/artifact/
+# too large for GitHub (>100 MB); public downloads, see data/raw/LARGE_FILES.md
+data/raw/fsa/shp/
+data/raw/fsa/*.zip
+data/raw/fwa_bays.json
+*.sqlite-journal

@@ -1,0 +1,107 @@
+# Districts outside Metro Vancouver (built by scripts/province.py). Per level:
+#   kind: lines     boundary lines without names (path to GeoJSON)  -> official
+#   kind: polygons  named polygons (path, name_field)               -> official
+#   kind: nearest   nearest-school areas on built-up land (default) -> approximate
+# middle_schools: true where the district runs middle schools (Grades 6/7-8) for everyone.
+- sd: 34
+  name: Abbotsford
+  middle_schools: true
+  source: City of Abbotsford open data, School Catchment Area layers (updated Nov 2026), City of Abbotsford Open Data Licence
+  elementary: {kind: lines, path: data/raw/34/elem.geojson}
+  middle: {kind: lines, path: data/raw/34/middle.geojson}
+  secondary: {kind: lines, path: data/raw/34/secondary.geojson}
+- sd: 33
+  name: Chilliwack
+  middle_schools: true
+  clip_land: true
+  source: Traced from Chilliwack School District's catchment maps (Baragar District Intelligence viewer, 2026), placed by the viewer's street grid
+  elementary: {kind: polygons, path: data/raw/33/traced_elementary.geojson, name_field: School, quality: traced}
+  middle: {kind: polygons, path: data/raw/33/traced_middle.geojson, name_field: School, quality: traced}
+  secondary: {kind: polygons, path: data/raw/33/traced_secondary.geojson, name_field: School, quality: traced}
+- sd: 75
+  name: Mission
+  middle_schools: true
+  clip_land: true
+  source: Traced from Mission School District's catchment maps (Baragar District Intelligence viewer, 2026), placed by the viewer's street grid
+  elementary: {kind: polygons, path: data/raw/75/traced_elementary.geojson, name_field: School, quality: traced}
+  middle: {kind: polygons, path: data/raw/75/traced_middle.geojson, name_field: School, quality: traced}
+  secondary: {kind: polygons, path: data/raw/75/traced_secondary.geojson, name_field: School, quality: traced}
+- sd: 61
+  name: Greater Victoria
+  middle_schools: true
+  source: Greater Victoria School District 2020-21 catchment boundaries, drawn to lot lines (public ArcGIS Online maps)
+  elementary: {kind: polygons, path: data/raw/61/elem.geojson, name_field: School}
+  middle: {kind: polygons, path: data/raw/61/middle.geojson, name_field: School}
+  secondary: {kind: polygons, path: data/raw/61/secondary.geojson, name_field: School}
+- sd: 62
+  name: Sooke
+  middle_schools: true
+  clip_land: true
+  source: Traced from Sooke School District's 2020 schools map (vector PDF), aligned to the road atlas (about 10 m median)
+  elementary: {kind: lines, path: data/raw/62/elementary_lines.geojson, quality: traced, gap_m: 8, note: "From the district's 2020 map; boundaries changed in 2025 near SĆIȺNEW̱ SṮEȽIṮḴEȽ."}
+  middle: {kind: lines, path: data/raw/62/middle_lines.geojson, quality: traced, gap_m: 8, note: "From the district's 2020 map."}
+  secondary: {kind: lines, path: data/raw/62/secondary_lines.geojson, quality: traced, gap_m: 8, note: "From the district's 2020 map.", extra: [Edward Milne Community School]}
+- sd: 63
+  name: Saanich
+  middle_schools: true
+  clip_land: true
+  source: Traced from Saanich School District's catchment maps (Baragar District Intelligence viewer, 2026), placed by the viewer's street grid (lines that follow roads sit about 4 m from them)
+  elementary: {kind: polygons, path: data/raw/63/traced_elementary.geojson, name_field: School, quality: traced}
+  middle: {kind: polygons, path: data/raw/63/traced_middle.geojson, name_field: School, quality: traced}
+  secondary: {kind: polygons, path: data/raw/63/traced_secondary.geojson, name_field: School, quality: traced}
+- sd: 23
+  name: Central Okanagan
+  middle_schools: true
+  source: Central Okanagan Public Schools catchment layer (public ArcGIS, current year; new boundaries take effect Sept 2027)
+  elementary: {kind: polygons, path: data/raw/23/elem.geojson, name_field: SCH_NAME}
+  middle: {kind: polygons, path: data/raw/23/middle.geojson, name_field: SCH_NAME}
+  secondary: {kind: polygons, path: data/raw/23/secondary.geojson, name_field: SCH_NAME}
+- sd: 22
+  name: Vernon
+  middle_schools: false
+  source: "Approximate: nearest school, clipped to built-up land"
+- sd: 73
+  name: Kamloops-Thompson
+  middle_schools: false
+  clip_land: true
+  source: Traced from Kamloops-Thompson School District's catchment maps (Baragar District Intelligence viewer, 2026), placed by the viewer's street grid
+  elementary: {kind: polygons, path: data/raw/73/traced_elementary.geojson, name_field: School, quality: traced, note: "Kindergarten areas. The district draws its areas grade by grade and some change in later grades; check its map for other grades."}
+  secondary: {kind: polygons, path: data/raw/73/traced_secondary.geojson, name_field: School, quality: traced, note: "Grade 10 areas. Grades 8 and 9 can go to a different school; check the district map."}
+- sd: 68
+  name: Nanaimo-Ladysmith
+  middle_schools: false
+  source: "Approximate elementary areas (nearest school on built-up land); secondary areas follow the district's published feeder-school list"
+  pairs: [[Ladysmith Intermediate, Ladysmith Primary]]
+  secondary:
+    kind: feeders
+    note: Built from the district's feeder-school list (each secondary serves its feeder elementaries' areas); elementary areas are approximate.
+    groups:
+      Cedar Secondary: [Cedar Elementary, Cinnabar Valley, Qwam Qwum Stuwixwulh]
+      Dover Bay Secondary: [Frank J. Ney, McGirr, Pleasant Valley, Randerson Ridge, Rutherford, Seaview]
+      John Barsby Secondary: [Bayview, Chase River, Georgia Avenue, Park Avenue]
+      Ladysmith Secondary: [Ladysmith Primary, Ladysmith Intermediate, North Oyster]
+      Nanaimo District Secondary: [Brechin, Fairview, Forest Park, Gabriola, Mountain View, Hammond Bay, Pauline Haarer, Quarterway]
+      Wellington Secondary: [Cilaire, Coal Tyee, Departure Bay, Rock City, Uplands Park]
+- sd: 69
+  name: Qualicum
+  middle_schools: false
+  source: "Approximate: nearest school, clipped to built-up land"
+- sd: 71
+  name: Comox Valley
+  middle_schools: false
+  source: "Approximate: nearest school, clipped to built-up land (the district publishes maps of recent changes only)"
+- sd: 67
+  name: Okanagan Skaha
+  middle_schools: false
+  clip_land: true
+  source: Traced from Okanagan Skaha School District's catchment maps (Baragar District Intelligence viewer, 2026), placed by the viewer's street grid
+  elementary: {kind: polygons, path: data/raw/67/traced_elementary.geojson, name_field: School, quality: traced, note: "Kindergarten to Grade 6 areas. The district draws separate Grade 7 areas; check its map for Grade 7."}
+  secondary: {kind: polygons, path: data/raw/67/traced_secondary.geojson, name_field: School, quality: traced}
+- sd: 72
+  name: Campbell River
+  middle_schools: true
+  clip_land: true
+  source: Traced from Campbell River School District's catchment maps (Baragar District Intelligence viewer, 2026), placed by the viewer's street grid
+  elementary: {kind: polygons, path: data/raw/72/traced_elementary.geojson, name_field: School, quality: traced, note: "Kindergarten to Grade 5 areas. The district draws separate Grade 6 areas; check its map for Grade 6."}
+  middle: {kind: polygons, path: data/raw/72/traced_middle.geojson, name_field: School, quality: traced, note: "Grade 7 and 8 areas."}
+  secondary: {kind: polygons, path: data/raw/72/traced_secondary.geojson, name_field: School, quality: traced}

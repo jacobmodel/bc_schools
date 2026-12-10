@@ -1,0 +1,350 @@
+{
+ "n_schools": 1032,
+ "rating_formula": {
+  "mu": 5.9927,
+  "sigma": 1.8215,
+  "z_for_10": 2.2,
+  "z_for_0": -3.29,
+  "note": "rating = mu + sigma*z, clipped (PDF p.20-21)"
+ },
+ "rating_dist": {
+  "mean": 5.9772,
+  "sd": 1.7685,
+  "n_10": 28,
+  "n_0": 2,
+  "expected_10_if_normal": 14.3484,
+  "n_distinct_ratings": 89
+ },
+ "ties": {
+  "largest_tie_group": 31,
+  "rating_of_largest": 5.4,
+  "schools_sharing_rank_with_others": 1021,
+  "median_tie_group_size_per_school": 19.0
+ },
+ "pct_points_per_rating_step": {
+  "0-4": {
+   "schools_per_tenth": 4.2333,
+   "pct_points_per_tenth": 0.4106
+  },
+  "4-5": {
+   "schools_per_tenth": 14.7,
+   "pct_points_per_tenth": 1.4258
+  },
+  "5-6": {
+   "schools_per_tenth": 23.5,
+   "pct_points_per_tenth": 2.2793
+  },
+  "6-7": {
+   "schools_per_tenth": 25.1,
+   "pct_points_per_tenth": 2.4345
+  },
+  "7-8": {
+   "schools_per_tenth": 14.3,
+   "pct_points_per_tenth": 1.387
+  },
+  "8-9": {
+   "schools_per_tenth": 6.3,
+   "pct_points_per_tenth": 0.6111
+  },
+  "9-10.01": {
+   "schools_per_tenth": 7.3333,
+   "pct_points_per_tenth": 0.7113
+  }
+ },
+ "rank_vs_rank5": {
+  "n": 767,
+  "spearman_rating_rating5": 0.9262,
+  "mean_abs_dpct": 10.3331,
+  "median_abs_dpct": 7.7595,
+  "p75": 16.3434,
+  "p90": 24.0931,
+  "share_gt10": 0.4289,
+  "share_gt20": 0.1669,
+  "rms_dpct": 13.761
+ },
+ "replication": {
+  "year": "2024/25",
+  "n_matched": 1012,
+  "spearman_rep_vs_fraser": 0.9525,
+  "pearson_rep_vs_fraser": 0.9609,
+  "r2": 0.9234,
+  "note": "replicated without gender gaps, without Type-2 grade-7 attribution, emerging counts partly imputed (masking); residual = gender gap + those differences"
+ },
+ "indicator_spearman_with_fraser": {
+  "avg G4 literacy": 0.8444,
+  "avg G4 numeracy": 0.864,
+  "avg G7 literacy": 0.8755,
+  "avg G7 numeracy": 0.8563,
+  "% below expectations (est.)": -0.9337,
+  "% not written": -0.3225
+ },
+ "open_data_year_to_year_nogap": {
+  "2022->2023": {
+   "n": 967,
+   "spearman": 0.8037,
+   "median_abs_dpct": 9.1097,
+   "rms_dpct": 18.1863
+  },
+  "2023->2024": {
+   "n": 992,
+   "spearman": 0.8236,
+   "median_abs_dpct": 8.9808,
+   "rms_dpct": 17.2685
+  },
+  "2024->2025": {
+   "n": 1023,
+   "spearman": 0.8348,
+   "median_abs_dpct": 8.4149,
+   "rms_dpct": 16.6807
+  },
+  "2025->2026": {
+   "n": 1044,
+   "spearman": 0.8187,
+   "median_abs_dpct": 8.629,
+   "rms_dpct": 17.4763
+  }
+ },
+ "open_data_lag_spearman_nogap": {
+  "lag1": 0.8202,
+  "lag2": 0.8028,
+  "lag3": 0.7819,
+  "lag4": 0.7402
+ },
+ "transient_decomposition": {
+  "persistent_corr_extrapolated_lag0": 0.8469,
+  "transient_share_of_single_year_variance": 0.1531,
+  "predicted_var_ratio_rating_minus_rating5_if_all_transient": 0.1225,
+  "observed_var_ratio_rating_minus_rating5": 0.1222,
+  "note": "x_t = P + T_t: var(x_t - mean of 5 yrs)/var(x_t) = 0.8*T. If predicted >= observed, the published rank-vs-rank5 movement is fully consistent with transient (cohort + sampling) variation."
+ },
+ "open_data_last_vs_mean_2022_2025_nogap": {
+  "n": 901,
+  "rms_dpct": 11.2754,
+  "median_abs_dpct": 5.5556
+ },
+ "school_mean_reliability": {
+  "G4_Lit": {
+   "true_between_sd": 49.0068,
+   "obs_between_sd": 51.8681,
+   "within_sd": 89.2692,
+   "reliability_single_year": 0.8925,
+   "icc_school_level": 0.2308,
+   "median_n": 33.0,
+   "adjacent_year_spearman": 0.7009
+  },
+  "G4_Num": {
+   "true_between_sd": 58.6887,
+   "obs_between_sd": 61.3343,
+   "within_sd": 93.4688,
+   "reliability_single_year": 0.9157,
+   "icc_school_level": 0.2824,
+   "median_n": 33.0,
+   "adjacent_year_spearman": 0.7535
+  },
+  "G7_Lit": {
+   "true_between_sd": 55.6298,
+   "obs_between_sd": 58.2274,
+   "within_sd": 91.6258,
+   "reliability_single_year": 0.9128,
+   "icc_school_level": 0.2694,
+   "median_n": 36.0,
+   "adjacent_year_spearman": 0.7831
+  },
+  "G7_Num": {
+   "true_between_sd": 64.4123,
+   "obs_between_sd": 66.8796,
+   "within_sd": 96.3778,
+   "reliability_single_year": 0.9275,
+   "icc_school_level": 0.3089,
+   "median_n": 36.0,
+   "adjacent_year_spearman": 0.8146
+  }
+ },
+ "selection_sector": {
+  "Independent School": {
+   "n": 184,
+   "mean_not_written": 0.0516,
+   "median_not_written": 0.0272,
+   "mean_fraser_rating": 8.0567,
+   "n_rated": 157
+  },
+  "Public School": {
+   "n": 901,
+   "mean_not_written": 0.1384,
+   "median_not_written": 0.087,
+   "mean_fraser_rating": 5.5919,
+   "n_rated": 855
+  }
+ },
+ "corr_not_written_vs_mean_score": -0.1708,
+ "corr_not_written_vs_fraser_rating": -0.3225,
+ "french_immersion_public": {
+  "efi_mean_rating": 6.0098,
+  "n_efi": 133,
+  "non_efi_mean_rating": 5.515,
+  "n_non": 722
+ },
+ "size_by_fraser_decile_median_writers": {
+  "0": 26.4,
+  "1": 35.8,
+  "2": 37.5,
+  "3": 40.0,
+  "4": 43.0,
+  "5": 45.0,
+  "6": 40.0,
+  "7": 42.0,
+  "8": 39.0,
+  "9": 34.5
+ },
+ "abs_rating_minus_rating5_by_size_quartile": {
+  "Q1 smallest": 0.534,
+  "Q2": 0.458,
+  "Q3": 0.438,
+  "Q4 largest": 0.39
+ },
+ "spearman_fraser_vs_SEI_public": {
+  "n": 855,
+  "rho": 0.5064,
+  "r2_linear": 0.2557
+ },
+ "spearman_fraser_vs_SEI_independent": {
+  "n": 157,
+  "rho": 0.5678,
+  "r2_linear": 0.3666
+ },
+ "sim_inputs": {
+  "true_between_sd": {
+   "G4_Lit": 51.9,
+   "G4_Num": 60.2,
+   "G7_Lit": 53.6,
+   "G7_Num": 63.9
+  },
+  "within_sd": {
+   "G4_Lit": 90.4,
+   "G4_Num": 90.6,
+   "G7_Lit": 92.3,
+   "G7_Num": 91.2
+  },
+  "cuts": {
+   "G4_Lit": 415.5,
+   "G4_Num": 428.4,
+   "G7_Lit": 398.9,
+   "G7_Num": 434.5
+  },
+  "cohort_n4_median": 37.0,
+  "cohort_n7_median": 39.0,
+  "true_corr": [
+   [
+    1.0,
+    0.987,
+    0.833,
+    0.793
+   ],
+   [
+    0.987,
+    1.0,
+    0.825,
+    0.836
+   ],
+   [
+    0.833,
+    0.825,
+    1.0,
+    0.936
+   ],
+   [
+    0.793,
+    0.836,
+    0.936,
+    1.0
+   ]
+  ]
+ },
+ "simulation_noise_only": {
+  "reps": 20,
+  "assumptions": {
+   "GENDER_EFFECT": {
+    "Lit": 12.0,
+    "Num": -3.0
+   },
+   "GAP_TAU": 6.0
+  },
+  "year_vs_year": {
+   "median_abs_dpct": 5.4316,
+   "p90": 16.9738,
+   "spearman": 0.9365
+  },
+  "year_vs_5yr_avg": {
+   "median_abs_dpct": 3.3948,
+   "mean_abs_dpct": 4.7662,
+   "p90": 10.8632,
+   "rms": 6.574,
+   "share_gt10": 0.1202,
+   "share_gt20": 0.0109
+  },
+  "share_of_actual_variance_rank_vs_rank5_explained_by_sampling": 0.2282,
+  "spearman_observed_vs_true_rating": 0.9454,
+  "one_year_reliability": {
+   "avg_score": 0.922,
+   "gender_gap": 0.1108,
+   "below_expectations": 0.958
+  },
+  "true_median_school_observed_pct_90pct_interval": [
+   29.4859,
+   69.3501
+  ],
+  "true_top20pct_school_observed_in_top20pct": 0.8246,
+  "population_sds": {
+   "sd_avg": [
+    53.7927,
+    60.9579,
+    54.3144,
+    63.8942
+   ],
+   "sd_mean_of_4z": 0.9176,
+   "sd_gap": [
+    22.6216,
+    22.1394
+   ],
+   "mean_gap": [
+    27.4693,
+    26.6345
+   ],
+   "sd_comp": 0.7201
+  }
+ },
+ "gender_gap_worked_example": {
+  "scenarios": {
+   "A: boys +20 (gap 20->0)": {
+    "d_rating": 0.309,
+    "d_rating_ignoring_be": 0.281
+   },
+   "B: girls -20 (gap 20->0)": {
+    "d_rating": 0.138,
+    "d_rating_ignoring_be": 0.167
+   },
+   "C: girls +20 (gap 20->40)": {
+    "d_rating": -0.138,
+    "d_rating_ignoring_be": -0.167
+   },
+   "D: everyone +20 (gap unchanged)": {
+    "d_rating": 0.171,
+    "d_rating_ignoring_be": 0.114
+   }
+  },
+  "inputs": {
+   "sd_avg_g7lit": 54.3144,
+   "sd_mean4z": 0.9176,
+   "sd_abs_gap": 22.6216,
+   "sd_be": 0.1839,
+   "sd_comp": 0.7201,
+   "be_slope_per_point": 0.0008
+  }
+ },
+ "gender_gap_sampling": {
+  "se_gap_30v30": 23.8431,
+  "se_gap_15v15": 33.7193,
+  "expected_abs_gap_if_true_gap_0_n30v30": 19.0241,
+  "assumed_true_gap_sd": 6.0
+ }
+}

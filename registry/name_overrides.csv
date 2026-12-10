@@ -1,0 +1,29 @@
+# Manual join fixes. kind=catchment: catchment key -> BCGW school name. kind=fraser: Fraser name/city -> BCGW school name.
+kind,sd,key_or_fraser_name,fraser_city,bcgw_name,note
+catchment,44,HIGHLAND,,Highlands Elementary,GIS key lacks the s
+catchment,44,QUEENMARY,,Queen Mary Community Elementary,GIS key has no space
+catchment,44,NORGATE,,Norgate Community Elementary,
+catchment,44,LYNNMOUR,,Lynnmour Elementary School,
+catchment,45,GLENEAGLES,,Gleneagles Elementary,district name "Gleneagles Ch'ax̱áy̓"
+catchment,45,CYPRESS PARK,,Cypress Park Primary,
+catchment,45,EAGLE HARBOUR,,Eagle Harbour Montessori,
+fraser,44,Highlands,North Vancouver,Highlands Elementary,
+fraser,44,Queen Mary Community,North Vancouver,Queen Mary Community Elementary,
+fraser,44,Norgate Community,North Vancouver,Norgate Community Elementary,
+fraser,44,Lynnmour Elementary,North Vancouver,Lynnmour Elementary School,
+fraser,45,Gleneagles,West Vancouver,Gleneagles Elementary,
+fraser,45,Gleneagles Ch'ax̱áy̓,West Vancouver,Gleneagles Elementary,
+fraser,44,Cousteau,North Vancouver,Cousteau L'ecole Francaise Interna'le,independent
+fraser,93,Andre-Piolat,North Vancouver,Andre-Piolat,CSF (SD93)
+fraser,45,Cedardale,West Vancouver,Ecole Cedardale,French immersion
+fraser,45,Pauline Johnson,West Vancouver,Ecole Pauline Johnson Elementary,French immersion
+fraser,,Sun Peaks,Sun Peaks,Sun Peaks School,locality differs (Kamloops)
+fraser,,Collettville,Merritt,Collettville Elementary,BCGW locality blank
+fraser,,w¿k¿¿an¿¿s t¿ syaq¿¿m,Vancouver,wək̓ʷan̓əs tə syaqʷəm Elementary School,PDF font garbles the name
+fraser,,Syu¿én'ct,Nanaimo,Syuẁén'ct Elementary School,PDF font garbles the name
+fraser,,Garibaldi Highlands,Squamish,Garibaldi Highlands Elementary,city listed as Squamish
+fraser,,Sk'aadgaa Naay,Queen Charlotte,Sk'aadgaa Naay Elementary,locality Skidegate
+fraser,,Nak'albun,Fort St James,Nak'al Bun Elementary School,
+fraser,,Spruceland Traditional,Prince George,Spruceland Community School of the Arts,PROBABLE rename - verify
+fraser,,c’ǝsqǝnelǝ Elementary,Maple Ridge,c'usqunela Elementary,"PROBABLE same school, different romanisation - verify"
+catchment,39,Selkirk,,Lord Selkirk Elementary,VSB short name; annex shares the catchment
