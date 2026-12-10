@@ -1,0 +1,3383 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<title>COSMOS - City of Surrey Mapping Online System</title>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<script language="javascript">
+
+function popupFixed(url) {
+  var vars = "left=0,top=0,screenX=0,screenY=0,height=";
+  vars += 580;
+  vars += ",width=";
+  vars += 780;
+  vars += ",menubar=1,scrollbars=1,titlebar=1,directories=1,fullscreen=0,status=1,toolbar=1,location=1,resizable=1";
+  var Win = window.open(url,"popup",vars);
+}
+
+function popupOptimum(url) {
+  var vars = "left=0,top=0,screenX=0,screenY=0,height=";
+  vars += (screen.availHeight - 50);
+  vars += ",width=";
+  vars += (screen.availWidth - 10);
+  vars += ",directories=0,fullscreen=0,status=1,toolbar=0,location=0,resizable=1";
+  var Win = window.open(url,"popup",vars);
+}
+
+function reloadImages() {
+  document.images['title'].height = 46;
+  //document.images['titleBackground'].height = 46;
+  //document.images['titleFrame'].height = 46;
+}
+
+function initialize() {
+  reloadImages();
+  window.resizeTo(780,580);
+}
+
+function openFeedback() {
+ var Win1 = window.open("../../../../imf/imfFeedbackForm.jsp", "gcxFeedback", "left=0,top=0,screenX=0,screenY=0,width=500,height=500");
+ Win1.focus();
+}
+
+</script>
+<style type="text/css">
+.txtBody {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10pt;
+  font-weight: normal;
+  color: #000000;
+  text-decoration: none;
+}
+.txtBodyBold {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10pt;
+  font-weight: bold;
+  color: #000000;
+  text-decoration: none;
+}
+.txtGeocortex {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10pt;
+  font-weight: bold;
+  color: #333333;
+  text-decoration: none;
+}
+a.footer:link {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 8pt;
+  font-weight: bold;
+  color: #FFFFFF;
+  text-decoration: none;
+}
+.footer {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 8pt;
+  font-weight: bold;
+  color: #FFFFFF;
+  text-decoration: none;
+}
+.launch {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10pt;
+  font-weight: bold;
+  color: #0000FF;
+  text-decoration: none;
+}
+.txtTitle {
+  font-family : Verdana, Arial, Helvetica, sans-serif;
+  font-size: 14pt;
+  font-weight: bold;
+  color: #FFFFFF;
+}
+</style>
+</head>
+
+<body onload="initialize();">
+<table align="center" border="0" cellpadding="0" cellspacing="0" width="720" height="46">
+  <tr>
+    <td height="100%" background="../images/title.jpg" width="249" valign="middle"></td>
+    <td background="../images/titleBackground.jpg" nowrap class="txtTitle">MetaData</td>
+    <td align="right" width="160"><img src="../images/titleFrame.jpg" name="title"></td>
+  </tr>
+</table>
+<br>
+<table align="center" width="730" border="0" cellspacing="2" cellpadding="0">
+  <tr>
+       <td colspan="4" align="left" class="txtBody">
+       	 <H3>Layer Information</H3>
+       	 <a name="TOC"><H4>Table of Contents:</H4></a>
+	   </td>
+  </tr>
+  <tr>
+    <td width="180" valign="top">
+      <font size="2"><p>
+      <br><b>CADASTRE:</b>
+      <br><a href="#cadAddresses"><font style="color:#0000ff;text-decoration:none">Addresses</font></a>
+
+      <br><a href="#cadActiveLegal"><font style="color:#0000ff;text-decoration:none">Active Legal</font></a>
+
+      <br><a href="#cadBCGSBoundaries"><font style="color:#0000ff;text-decoration:none">BCGS Boundaries</font></a>
+
+      <br><a href="#cadBenefittingLands"><font style="color:#0000ff;text-decoration:none">Benefiting Lands</font></a>
+
+      <br><a href="#cadBuildings"><font style="color:#0000ff;text-decoration:none">Buildings</font></a>
+
+      <br><a href="#cadCityCentreSubArea"><font style="color:#0000ff;text-decoration:none">City Center Sub-Area</font></a>
+
+      <br><a href="#cadEarlyCopyLots"><font style="color:#0000ff;text-decoration:none">Early Copy Lots</font></a>
+
+      <br><a href="#cadEasements"><font style="color:#0000ff;text-decoration:none">Easements</font></a>
+
+      <br><a href="#cadFRPAForeshoreTenure"><font style="color:#0000ff;text-decoration:none">FRPA Foreshore Tenure</font></a>
+
+      <br><a href="#cadHooks"><font style="color:#0000ff;text-decoration:none">Hooks</font></a>
+
+      <br><a href="#cadIntegratedSurveyArea"><font style="color:#0000ff;text-decoration:none">Integrated Survey Area</font></a>
+
+      <br><a href="#cadLegalPlanBoundariesAll"><font style="color:#0000ff;text-decoration:none">Legal Plan Boundaries (all)</font></a>
+
+      <br><a href="#cadLegalPlanBoundariesCurrent"><font style="color:#0000ff;text-decoration:none">Legal Plan Boundaries (current)</font></a>
+
+      <br><a href="#cadLegalPlanBoundariesEC"><font style="color:#0000ff;text-decoration:none">Legal Plan Boundaries (early copy)</font></a>
+
+      <br><a href="#cadLots"><font style="color:#0000ff;text-decoration:none">Lots</font></a>
+
+      <br><a href="#cadLotDimensions"><font style="color:#0000ff;text-decoration:none">Lot Dimensions</font></a>
+
+      <br><a href="#cadLotOwnership"><font style="color:#0000ff;text-decoration:none">Lot Ownership</font></a>
+
+      <br><a href="#cadLotNumbers"><font style="color:#0000ff;text-decoration:none">Lot Numbers</font></a>
+
+      <br><a href="#cadLTOBoundaries"><font style="color:#0000ff;text-decoration:none">LTO Boundaries</font></a>
+
+      <br><a href="#cadPostingPlans"><font style="color:#0000ff;text-decoration:none">Posting Plans</font></a>
+
+      <br><a href="#cadRightsofWay"><font style="color:#0000ff;text-decoration:none">Rights of Way</font></a>
+
+      <br><a href="#cadRoadWidthLabels"><font style="color:#0000ff;text-decoration:none">Road Width Labels</font></a>
+
+      <br><a href="#cadSurreyMapIndex"><font style="color:#0000ff;text-decoration:none">Surrey Map Index</font></a>
+
+      <br><a href="#cadSurveyMonuments"><font style="color:#0000ff;text-decoration:none">Survey Monuments</font></a>
+
+
+
+
+      <br>
+      <br><b>COMMUNITY SERVICES:</b>
+
+      <br><a href="#comCityFacilities"><font style="color:#0000ff;text-decoration:none">All City Facilities</font></a>
+
+      <br><a href="#comCollectionBoundaries"><font style="color:#0000ff;text-decoration:none">Garbage and Recycling Collection Boundaries</font></a>
+
+      <br><a href="#comCollectionRearLaneways"><font style="color:#0000ff;text-decoration:none">Garbage and Recycling Collection Rear Laneways</font></a>
+
+      <br><a href="#comCollectionRouteBoundaries"><font style="color:#0000ff;text-decoration:none">Garbage and Recycling Collection Route Boundaries</font></a>
+
+      <br><a href="#comCollectionSecondarySuites"><font style="color:#0000ff;text-decoration:none">Garbage and Recycling Collection Route Boundaries</font></a>
+
+      <br><a href="#comCollectionStrataComplexes"><font style="color:#0000ff;text-decoration:none">Garbage and Recycling Collection Strata Complexes</font></a>
+
+      <br><a href="#comGarbageAndRecyclingCentres"><font style="color:#0000ff;text-decoration:none">Garbage and Recycling Centres</font></a>
+
+      <br><a href="#comRecyclingToterCollectionComplexes"><font style="color:#0000ff;text-decoration:none">Recycling Toter Collection Complexes</font></a>
+
+      </p></font>
+    </td>
+
+    <td valign="top">
+      <font size="2"><p>
+      <b>EDUCATION:</b>
+      <br><a href="#eduAdultContinuingEducation"><font style="color:#0000ff;text-decoration:none">Adult / Continuing Education</font></a>
+
+      <br><a href="#eduElementarySchools"><font style="color:#0000ff;text-decoration:none">Elementary Schools</font></a>
+
+      <br><a href="#eduElementarySchoolCatchments"><font style="color:#0000ff;text-decoration:none">Elementary School Catchments</font></a>
+
+      <br><a href="#eduLibraries"><font style="color:#0000ff;text-decoration:none">Libraries</font></a>
+
+      <br><a href="#eduPostSecondarySchools"><font style="color:#0000ff;text-decoration:none">Post-Secondary Schools</font></a>
+
+      <br><a href="#eduPrivateSchools"><font style="color:#0000ff;text-decoration:none">Private Schools</font></a>
+
+      <br><a href="#eduSchoolAdministration"><font style="color:#0000ff;text-decoration:none">School Administration</font></a>
+
+      <br><a href="#eduSecondarySchools"><font style="color:#0000ff;text-decoration:none">Secondary Schools</font></a>
+
+      <br><a href="#eduSecondarySchoolCatchments"><font style="color:#0000ff;text-decoration:none">Secondary School Catchments</font></a>
+
+      <br>
+      <br><b>PUBLIC HEALTH AND SAFETY:</b>
+      <br><a href="#pubFireHalls"><font style="color:#0000ff;text-decoration:none">Fire Halls</font></a>
+
+      <br><a href="#pubFireHallZones"><font style="color:#0000ff;text-decoration:none">Fire Zones</font></a>
+
+      <br><a href="#pubHospitals"><font style="color:#0000ff;text-decoration:none">Hospitals</font></a>
+
+      <br><a href="#pubJusticeCentres"><font style="color:#0000ff;text-decoration:none">Justice Centres</font></a>
+
+      <br><a href="#pubRCMPAtoms"><font style="color:#0000ff;text-decoration:none">RCMP Atoms</font></a>
+
+      <br><a href="#pubRCMPDistricts"><font style="color:#0000ff;text-decoration:none">RCMP Districts</font></a>
+
+      <br><a href="#pubRCMPOffices"><font style="color:#0000ff;text-decoration:none">RCMP Offices</font></a>
+
+      <br>
+      <br><b>LAND USE:</b>
+      <br><a href="#lndAgriculturalLandReserve"><font style="color:#0000ff;text-decoration:none">Agricultural Land Reserve</font></a>
+
+      <br><a href="#lndAquaticHubs"><font style="color:#0000ff;text-decoration:none">Aquatic Hubs</font></a>
+
+      <br><a href="#lndArchaeologicallySensitiveArea"><font style="color:#0000ff;text-decoration:none">Archaeologically Sensitive Areas</font></a>
+
+      <br><a href="#lndBuildingContext"><font style="color:#0000ff;text-decoration:none">Building Context</font></a>
+
+      <br><a href="#lndBusinessImprovementAreas"><font style="color:#0000ff;text-decoration:none">Business Improvement Areas</font></a>
+
+      <br><a href="#lndConceptPlans"><font style="color:#0000ff;text-decoration:none">Concept Plans</font></a>
+
+      <br><a href="#lndConceptPlanCulDeSacs"><font style="color:#0000ff;text-decoration:none">Concept Plan Cul-de-Sacs</font></a>
+
+      <br><a href="#lndConceptPlanExistingCreeks"><font style="color:#0000ff;text-decoration:none">Concept Plan Existing Creeks</font></a>
+
+      <br><a href="#lndConceptPlanParksAndSchoolParks"><font style="color:#0000ff;text-decoration:none">Concept Plan Parks and School Parks</font></a>
+
+      <br><a href="#lndConceptPlanRoad"><font style="color:#0000ff;text-decoration:none">Concept Plan Roads</font></a>
+
+      <br><a href="#lndConceptPlanRoadClosures"><font style="color:#0000ff;text-decoration:none">Concept Plan Road Closures</font></a>
+
+      <br><a href="#lndDevelopmentApplications"><font style="color:#0000ff;text-decoration:none">Development Applications</font></a>
+
+      <br><a href="#lndDevelopmentConceptPlans"><font style="color:#0000ff;text-decoration:none">Development Concept Plans</font></a>
+
+      <br><a href="#lndEcosystemCorridors"><font style="color:#0000ff;text-decoration:none">Ecosystem Corridors</font></a>
+
+	  <br><a href="#lndEcosystemSites"><font style="color:#0000ff;text-decoration:none">Ecosystem Sites</font></a>
+
+      <br><a href="#lndEngineeringDevelopmentBoundaries"><font style="color:#0000ff;text-decoration:none">Engineering Development Boundaries</font></a>
+
+      <br><a href="#lndGeneralLandUsePlans"><font style="color:#0000ff;text-decoration:none">General Land Use Plans</font></a>
+
+      <br><a href="#lndHeritageRoutes"><font style="color:#0000ff;text-decoration:none">Heritage Routes</font></a>
+
+      <br><a href="#lndHeritageSites"><font style="color:#0000ff;text-decoration:none">Heritage Sites</font></a>
+
+      <br><a href="#lndHRA"><font style="color:#0000ff;text-decoration:none">HRA Zoning Labels</font></a>
+
+      <br><a href="#lndImportantTrees"><font style="color:#0000ff;text-decoration:none">Important Trees</font></a>
+
+      <br><a href="#lndLandUsePlanBoundaries"><font style="color:#0000ff;text-decoration:none">Land Use Plan Boundaries</font></a>
+
+      <br><a href="#lndLocalAreaPlans"><font style="color:#0000ff;text-decoration:none">Local Area Plans</font></a>
+
+      <br><a href="#lndLUCBoundaries"><font style="color:#0000ff;text-decoration:none">Land Use Contract Boundaries</font></a>
+
+      <br><a href="#lndNeighbourhoodConceptPlans"><font style="color:#0000ff;text-decoration:none">NCPs</font></a>
+
+      <br><a href="#lndNestBuffers"><font style="color:#0000ff;text-decoration:none">Nest Buffers</font></a>
+
+      <br><a href="#lndNestLocations"><font style="color:#0000ff;text-decoration:none">Nest Locations</font></a>
+
+      <br><a href="#lndOfficialCommunityPlan"><font style="color:#0000ff;text-decoration:none">Official Community Plan</font></a>
+
+      <br><a href="#lndPreApplications"><font style="color:#0000ff;text-decoration:none">Pre-Applications</font></a>
+
+      <br><a href="#lndTerrestrialHubs"><font style="color:#0000ff;text-decoration:none">Terrestrial Hubs</font></a>
+
+      <br><a href="#lndTownCentreLandUsePlans"><font style="color:#0000ff;text-decoration:none">Town Centre Land Use Plans</font></a>
+
+      <br><a href="#lndZoningBoundaries"><font style="color:#0000ff;text-decoration:none">Zoning Boundaries</font></a>
+
+      <br><a href="#lndZoningSmallLotSF"><font style="color:#0000ff;text-decoration:none">Zoning Small Lot Single Family</font></a>
+
+      </p></font>
+    </td>
+    <td valign="top">
+      <font size="2"><p>
+      <b>PARKS AND RECREATION:</b>
+
+      <br><a href="#prkArenas"><font style="color:#0000ff;text-decoration:none">Arenas</font></a>
+
+      <br><a href="#prkCourtsAllWeatherFields"><font style="color:#0000ff;text-decoration:none">Park Courts and All Weather Fields</font></a>
+
+      <br><a href="#prkDogOffLeashParks"><font style="color:#0000ff;text-decoration:none">Dog Off-Leash Parks</font></a>
+
+      <br><a href="#prkDrainageLines"><font style="color:#0000ff;text-decoration:none">Park Drainage Lines</font></a>
+
+      <br><a href="#prkDrainagePoints"><font style="color:#0000ff;text-decoration:none">Park Drainage Points</font></a>
+
+      <br><a href="#prkGolfCourses"><font style="color:#0000ff;text-decoration:none">Golf Courses</font></a>
+
+      <br><a href="#prkHorticulturalBeds"><font style="color:#0000ff;text-decoration:none">Park Horticultural Beds</font></a>
+
+      <br><a href="#prkHorticulturalZones"><font style="color:#0000ff;text-decoration:none">Park Horticultural Zones</font></a>
+
+      <br><a href="#prkLacrosseBoxes"><font style="color:#0000ff;text-decoration:none">Lacrosse Boxes</font></a>
+
+      <br><a href="#prkLights"><font style="color:#0000ff;text-decoration:none">Park Lights</font></a>
+
+      <br><a href="#prkLots"><font style="color:#0000ff;text-decoration:none">Park Lots and Names</font></a>
+
+      <br><a href="#prkOtherRecSites"><font style="color:#0000ff;text-decoration:none">Other Recreational Sites</font></a>
+
+      <br><a href="#prkPassiveGrass"><font style="color:#0000ff;text-decoration:none">Park Passive Grass</font></a>
+
+      <br><a href="#prkPaths"><font style="color:#0000ff;text-decoration:none">Park Paths</font></a>
+
+      <br><a href="#prkPlaygrounds"><font style="color:#0000ff;text-decoration:none">Park Playgrounds</font></a>
+
+      <br><a href="#prkNaturalAreas"><font style="color:#0000ff;text-decoration:none">Park Natural Areas</font></a>
+
+      <br><a href="#prkScreenTrees"><font style="color:#0000ff;text-decoration:none">Park Screen Trees</font></a>
+
+      <br><a href="#prkShelters"><font style="color:#0000ff;text-decoration:none">Park Shelters and Tables</font></a>
+
+      <br><a href="#prkSpecimenTrees"><font style="color:#0000ff;text-decoration:none">Park Specimen Trees</font></a>
+
+      <br><a href="#prkSportsFields"><font style="color:#0000ff;text-decoration:none">Park Sports Fields</font></a>
+
+      <br><a href="#prkTrailsInNaturalAreas"><font style="color:#0000ff;text-decoration:none">Park Trails and Paths</font></a>
+
+      <br><a href="#prkRecreationCentres"><font style="color:#0000ff;text-decoration:none">Recreation Centres</font></a>
+
+      <br><a href="#prkSkateParks"><font style="color:#0000ff;text-decoration:none">Skate Parks</font></a>
+
+      <br><a href="#prkSwimmingPools"><font style="color:#0000ff;text-decoration:none">Swimming Pools</font></a>
+
+      <br><a href="#prkTennisCourts"><font style="color:#0000ff;text-decoration:none">Tennis Courts</font></a>
+
+      <br><a href="#prkTransCanadaTrail"><font style="color:#0000ff;text-decoration:none">Trans Canada Trail</font></a>
+
+      <br><a href="#prkUnimprovedParkland"><font style="color:#0000ff;text-decoration:none">Park Unimproved Parkland</font></a>
+
+      <br><a href="#prkWaterParks"><font style="color:#0000ff;text-decoration:none">Water Parks</font></a>
+
+      <br>
+      <br><b>TOPOGRAPHY:</b>
+
+      <br><a href="#topContours"><font style="color:#0000ff;text-decoration:none">Contours</font></a>
+
+      <br>
+      <br><b>TRANSPORTATION:</b>
+
+      <br><a href="#trnBarriers"><font style="color:#0000ff;text-decoration:none">Barriers</font></a>
+
+      <br><a href="#trnBeaconSignals"><font style="color:#0000ff;text-decoration:none">Beacon Signals</font></a>
+
+      <br><a href="#trnBikeRoutes"><font style="color:#0000ff;text-decoration:none">Bike Routes</font></a>
+
+      <br><a href="#trnBusStops"><font style="color:#0000ff;text-decoration:none">Transit Stops</font></a>
+
+      <br><a href="#trnCurbs"><font style="color:#0000ff;text-decoration:none">Curbs</font></a>
+
+      <br><a href="#trnExistingRoadClassifications"><font style="color:#0000ff;text-decoration:none">Road Classifications - Existing</font></a>
+
+      <br><a href="#trnFutureRoadClassifications"><font style="color:#0000ff;text-decoration:none">Road Classifications - Future</font></a>
+
+      <br><a href="#trnFireSignals"><font style="color:#0000ff;text-decoration:none">Fire Signals</font></a>
+
+      <br><a href="#trnFraserRiverCrossing"><font style="color:#0000ff;text-decoration:none">Fraser River Crossing - Proposed</font></a>
+
+      <br><a href="#trnGreenWays"><font style="color:#0000ff;text-decoration:none">Greenways</font></a>
+
+      <br><a href="#trnHistoricRoads"><font style="color:#0000ff;text-decoration:none">Historic Roads</font></a>
+
+      <br><a href="#trnLitterContainers"><font style="color:#0000ff;text-decoration:none">Litter Containers</font></a>
+
+      <br><a href="#trnMedians"><font style="color:#0000ff;text-decoration:none">Medians</font></a>
+
+      <br><a href="#trnMiscellaneousAssets"><font style="color:#0000ff;text-decoration:none">Miscellaneous Assets</font></a>
+
+      <br><a href="#trnMOTJurisdictionCorridor"><font style="color:#0000ff;text-decoration:none">MOT Jurisdiction Corridor</font></a>
+
+      <br><a href="#trnNonMotorizedRoutes"><font style="color:#0000ff;text-decoration:none">Non Motorized Routes</font></a>
+
+      <br><a href="#trnPedestrianSignals"><font style="color:#0000ff;text-decoration:none">Pedestrian Signals</font></a>
+
+      <br><a href="#trnPoles"><font style="color:#0000ff;text-decoration:none">Poles</font></a>
+
+      <br><a href="#trnRoadCentrelines"><font style="color:#0000ff;text-decoration:none">Roads</font></a>
+
+      <br><a href="#trnRoadCodeLabels"><font style="color:#0000ff;text-decoration:none">Road Code Labels</font></a>
+
+      <br><a href="#trnRoadEdges"><font style="color:#0000ff;text-decoration:none">Road Edges</font></a>
+
+      <br><a href="#trnRoadROWRequirements"><font style="color:#0000ff;text-decoration:none">Road ROW Requirements</font></a>
+
+      <br><a href="#trnRoadROWRequirementsDowntown"><font style="color:#0000ff;text-decoration:none">Road ROW Requirements Downtown</font></a>
+
+      <br><a href="#trnSFPR"><font style="color:#0000ff;text-decoration:none">S.F.P.R. - Proposed - CONFIDENTIAL</font></a>
+
+      <br><a href="#trnSignalsPhotos"><font style="color:#0000ff;text-decoration:none">Signal Photos</font></a>
+
+      <br><a href="#trnSidewalks"><font style="color:#0000ff;text-decoration:none">Sidewalks</font></a>
+
+      <br><a href="#trnSigns"><font style="color:#0000ff;text-decoration:none">Signs</font></a>
+
+      <br><a href="#trnSkytrainGuideways"><font style="color:#0000ff;text-decoration:none">Skytrain Guideways</font></a>
+
+      <br><a href="#trnSnowPloughZones"><font style="color:#0000ff;text-decoration:none">Snow Plough Zones</font></a>
+
+      <br><a href="#trnSpecialCrosswalks"><font style="color:#0000ff;text-decoration:none">Special Crosswalks</font></a>
+
+      <br><a href="#trnTrafficControlDevices"><font style="color:#0000ff;text-decoration:none">Traffic Calming</font></a>
+
+      <br><a href="#trnTrafficSignals"><font style="color:#0000ff;text-decoration:none">Traffic Signals</font></a>
+
+      <br><a href="#trnTransitRoutes"><font style="color:#0000ff;text-decoration:none">Transit Routes</font></a>
+
+      <br><a href="#trnTruckRoutes"><font style="color:#0000ff;text-decoration:none">Truck Routes</font></a>
+
+      <br><a href="#trnVehicularBridges"><font style="color:#0000ff;text-decoration:none">Vehicular Bridges</font></a>
+
+      <br><a href="#trnWinterMaintenanceRoutes"><font style="color:#0000ff;text-decoration:none">Winter Maintenance Routes</font></a>
+
+      <br>
+      <br><b>UTILITIES:</b>
+      <br><a href="#utiBCHydroLines"><font style="color:#0000ff;text-decoration:none">BC Hydro Lines</font></a>
+
+      <br><a href="#utiCapitalConstruction"><font style="color:#0000ff;text-decoration:none">Capital Construction (year)</font></a>
+
+      <br><a href="#utiMethaneLines"><font style="color:#0000ff;text-decoration:none">Sanitary Methane Lines</font></a>
+
+      <br><a href="#utiOilPipelines"><font style="color:#0000ff;text-decoration:none">Oil Pipelines</font></a>
+
+      <br><a href="#utiTelecomDistributionLines"><font style="color:#0000ff;text-decoration:none">Telecom Distribution Lines</font></a>
+
+      <br><a href="#utiTenYearPlan"><font style="color:#0000ff;text-decoration:none">Ten Year Plan</font></a>
+
+      <br><a href="#utiTerasenGasMains"><font style="color:#0000ff;text-decoration:none">Terasen Gas Mains</font></a>
+
+      <br><a href="#utiWorksyardAreaBoundaries"><font style="color:#0000ff;text-decoration:none">Worksyard Area Boundaries</font></a>
+
+      <br>
+      <br><b>DRAINAGE:</b>
+      <br><a href="#drnCasingsandSleeves"><font style="color:#0000ff;text-decoration:none">Drainage Casings and Sleeves</font></a>
+
+      <br><a href="#drnDetentionPonds"><font style="color:#0000ff;text-decoration:none">Drainage Detention Ponds</font></a>
+
+      </p></font>
+    </td>
+    <td valign="top">
+      <font size="2"><p>
+      <br><a href="#drn200YrFloodPlain"><font style="color:#0000ff;text-decoration:none">200 Year Flood Plain</font></a>
+
+      <br><a href="#drnBasins"><font style="color:#0000ff;text-decoration:none">Drainage Basins</font></a>
+
+      <br><a href="#drnDevices"><font style="color:#0000ff;text-decoration:none">Drainage Devices</font></a>
+
+      <br><a href="#drnDitches"><font style="color:#0000ff;text-decoration:none">Drainage Ditches</font></a>
+
+      <br><a href="#drnDrivewayCulverts"><font style="color:#0000ff;text-decoration:none">Drainage Driveway Culverts</font></a>
+
+      <br><a href="#drnErosionProtectionWorks"><font style="color:#0000ff;text-decoration:none">Drainage Erosion Protection Works</font></a>
+
+      <br><a href="#drnFishClassifications"><font style="color:#0000ff;text-decoration:none">Fish Classifications</font></a>
+
+      <br><a href="#drnFloodControl"><font style="color:#0000ff;text-decoration:none">Drainage Flood Control</font></a>
+
+      <br><a href="#drnFlowArrows"><font style="color:#0000ff;text-decoration:none">Drainage Flow Arrows</font></a>
+
+      <br><a href="#drnGrillages"><font style="color:#0000ff;text-decoration:none">Drainage Grillages</font></a>
+
+      <br><a href="#drnLaterals"><font style="color:#0000ff;text-decoration:none">Drainage Laterals</font></a>
+
+      <br><a href="#drnMains"><font style="color:#0000ff;text-decoration:none">Drainage Mains</font></a>
+
+      <br><a href="#drnMajorCatchments"><font style="color:#0000ff;text-decoration:none">Drainage Major Catchments</font></a>
+
+      <br><a href="#drnManholes"><font style="color:#0000ff;text-decoration:none">Drainage Manholes</font></a>
+
+      <br><a href="#drnMonitoringStations"><font style="color:#0000ff;text-decoration:none">Drainage Monitoring Stations</font></a>
+
+      <br><a href="#drnMainOffsets"><font style="color:#0000ff;text-decoration:none">Drainage Main Offsets</font></a>
+
+      <br><a href="#drnPumpStations"><font style="color:#0000ff;text-decoration:none">Drainage Pump Stations</font></a>
+
+      <br><a href="#drnServiceConnections"><font style="color:#0000ff;text-decoration:none">Drainage Service Connections</font></a>
+
+      <br><a href="#drnSubCatchments"><font style="color:#0000ff;text-decoration:none">Drainage Sub Catchments</font></a>
+
+      <br><a href="#drnWaterBodies"><font style="color:#0000ff;text-decoration:none">Drainage Water Bodies</font></a>
+
+      <br><a href="#drnWatercourses"><font style="color:#0000ff;text-decoration:none">Drainage Watercourses</font></a>
+
+      <br><a href="#drnWhiteRockLines"><font style="color:#0000ff;text-decoration:none">Drainage White Rock Lines</font></a>
+
+      <br><a href="#drnWhiteRockNodes"><font style="color:#0000ff;text-decoration:none">Drainage White Rock Nodes</font></a>
+
+      <br>
+      <br><b>SANITARY:</b>
+      <br><a href="#sanCasingsAndSleeves"><font style="color:#0000ff;text-decoration:none">Sanitary Casings and Sleeves</font></a>
+
+      <br><a href="#sanCatchments"><font style="color:#0000ff;text-decoration:none">Sanitary Catchments</font></a>
+
+      <br><a href="#sanChambers"><font style="color:#0000ff;text-decoration:none">Sanitary Chambers</font></a>
+
+      <br><a href="#sanFlowArrows"><font style="color:#0000ff;text-decoration:none">Sanitary Flow Arrows</font></a>
+
+      <br><a href="#sanFlowSystemNodes"><font style="color:#0000ff;text-decoration:none">Sanitary Flow System Nodes</font></a>
+
+      <br><a href="#sanGVRDFraserSewageArea"><font style="color:#0000ff;text-decoration:none">GVRD Fraser Sewage Area</font></a>
+
+      <br><a href="#sanLaterals"><font style="color:#0000ff;text-decoration:none">Sanitary Laterals</font></a>
+
+      <br><a href="#sanLiftStations"><font style="color:#0000ff;text-decoration:none">Sanitary Lift Stations</font></a>
+
+      <br><a href="#sanMains"><font style="color:#0000ff;text-decoration:none">Sanitary Mains</font></a>
+
+      <br><a href="#sanManholes"><font style="color:#0000ff;text-decoration:none">Sanitary Manholes</font></a>
+
+      <br><a href="#sanNodes"><font style="color:#0000ff;text-decoration:none">Sanitary Nodes</font></a>
+
+      <br><a href="#sanNorthGrandviewInterceptor"><font style="color:#0000ff;text-decoration:none">N.G.I. Phase 1 and 2 - Proposed CONFIDENTIAL</font></a>
+
+      <br><a href="#sanMainOffsets"><font style="color:#0000ff;text-decoration:none">Sanitary Main Offsets</font></a>
+
+      <br><a href="#sanProjectLabels"><font style="color:#0000ff;text-decoration:none">Sanitary Project Labels</font></a>
+
+      <br><a href="#sanValves"><font style="color:#0000ff;text-decoration:none">Sanitary Valves</font></a>
+
+      <br>
+      <br><b>WATER:</b>
+      <br><a href="#wtrAssemblies"><font style="color:#0000ff;text-decoration:none">Water Assemblies</font></a>
+
+      <br><a href="#wtrChambers"><font style="color:#0000ff;text-decoration:none">Water Chambers</font></a>
+
+      <br><a href="#wtrDimensions"><font style="color:#0000ff;text-decoration:none">Water Dimensions</font></a>
+
+      <br><a href="#wtrFittings"><font style="color:#0000ff;text-decoration:none">Water Fittings</font></a>
+
+      <br><a href="#wtrHydrants"><font style="color:#0000ff;text-decoration:none">Water Hydrants</font></a>
+
+      <br><a href="#wtrHydrantConnections"><font style="color:#0000ff;text-decoration:none">Water Hydrant Connections</font></a>
+
+      <br><a href="#wtrIntersectionDetails"><font style="color:#0000ff;text-decoration:none">Water Intersection Details</font></a>
+
+      <br><a href="#wtrMains"><font style="color:#0000ff;text-decoration:none">Water Mains</font></a>
+
+      <br><a href="#wtrMainOffsets"><font style="color:#0000ff;text-decoration:none">Water Main Offsets</font></a>
+
+      <br><a href="#wtrMeters"><font style="color:#0000ff;text-decoration:none">Water Meters</font></a>
+
+      <br><a href="#wtrMetersProposed"><font style="color:#0000ff;text-decoration:none">Water Meters - Proposed</font></a>
+
+      <br><a href="#wtrOffsetLines"><font style="color:#0000ff;text-decoration:none">Water Offset Lines</font></a>
+
+      <br><a href="#wtrPipeBridges"><font style="color:#0000ff;text-decoration:none">Water Pipe Bridges</font></a>
+
+      <br><a href="#wtrPipeProtection"><font style="color:#0000ff;text-decoration:none">Water Pipe Protection</font></a>
+
+      <br><a href="#wtrPressureZones"><font style="color:#0000ff;text-decoration:none">Water Pressure Zones</font></a>
+
+      <br><a href="#wtrPRVDetails"><font style="color:#0000ff;text-decoration:none">Water PRV Details</font></a>
+
+      <br><a href="#wtrSamplingStations"><font style="color:#0000ff;text-decoration:none">Water Sampling Stations</font></a>
+
+      <br><a href="#wtrServiceConnections"><font style="color:#0000ff;text-decoration:none">Water Service Connections</font></a>
+
+      <br><a href="#wtrServiceConnectionOffsets"><font style="color:#0000ff;text-decoration:none">Water Service Connection Offsets</font></a>
+
+      <br><a href="#wtrUtilityFacilities"><font style="color:#0000ff;text-decoration:none">Water Utility Facilities</font></a>
+
+      <br><a href="#wtrValves"><font style="color:#0000ff;text-decoration:none">Water Valves</font></a>
+
+      <br><a href="#wtrValveChamberDetails"><font style="color:#0000ff;text-decoration:none">Water Valve Chamber Details</font></a>
+
+      </p></font>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="4">&nbsp;</td>
+  </tr>
+  <tr>
+    <td colspan="4" class="txtBody">
+
+<!--   CADASTRE  -->
+<!--   NEW LAYER  -->
+       <a name="#cadAddresses"><hr color="#000066"></a>
+       <span class="txtBodyBold">Addresses</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Street address (house number).</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#cadActiveLegal"><hr color="#000066"></a>
+       <span class="txtBodyBold">Active Legal</span>
+
+       <p>Maintained by: Survey Section</p>
+
+       <p>Description: Indicates preliminary and approximate locations of survey plans and SRW's that have not yet been added to the City's cadastral spatial data.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#cadBCGSBoundaries"><hr color="#000066"></a>
+       <span class="txtBodyBold">BCGS Boundaries</span>
+
+       <p>Maintained by: Survey Section</p>
+
+       <p>Description: BCGS Boundaries identify the British Columbia Geographic System designation or designations shown immediately after the BCGS title using the 6 minute latitude and 12 minute longitude breakdown.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#cadBenefittingLands"><hr color="#000066"></a>
+       <span class="txtBodyBold">Benefiting Lands</span>
+
+       <p>Maintained by: GIS Section and Land Development</p>
+
+       <p>Description: Describes the land surrounding a development that will benefit from connecting to new infrastructure made available from a particular development, thus dictating costs for future developments on the benefiting lands.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#cadBuildings"><hr color="#000066"></a>
+       <span class="txtBodyBold">Buildingss</span>
+
+       <p>Maintained by: Planning</p>
+
+       <p>Description: A building footprint is captured by the boundary of the exterior walls of a building.  In the absence of exterior walls, the building footprint is the area under the horizontal projection of the roof.  Building footprints were created using 2010 Aerial Photos.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#cadCityCentreSubArea"><hr color="#000066"></a>
+       <span class="txtBodyBold">City Centre Sub-Area</span>
+
+       <p>Maintained by: Planning</p>
+
+       <p>Description: A sub-area of the Communities layer, this area and its boundary is used for administrative convenience only and has no official status.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#cadEarlyCopyLots"><hr color="#000066"></a>
+       <span class="txtBodyBold">Early Copy Lots</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Proposed lots and road allowances. This data is preliminary and subject to change.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#cadEasements"><hr color="#000066"></a>
+       <span class="txtBodyBold">Easements</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: The limits of 3 Party Easement (3PE) (Property rights between private owners) & Restrictive Covenant (RC) (Limiting property rights or uses), and other encumbrances registered in the name of private owners or the City. Not all legal encumbrances are necessarily shown. All land title information regarding 3 Party Easement & Restrictive Covenant including ownership and limitations must be confirmed at the New Westminster Land Title Office. Data shown on this layer is provided for information purposes only.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#cadFRPAForeshoreTenure"><hr color="#000066"></a>
+       <span class="txtBodyBold">FRPA Foreshore Tenure</span>
+
+       <p>Maintained by: Fraser River Port Authority (FRPA)</p>
+
+       <p>Description: Lease parcels and other foreshore tenures that are managed by the FRPA.  Each parcel is labeled with
+       the FRPA file number.  This data is provided for general information purposes only and may not be current or accurate.
+       For further information please contact the <a href="http://www.fraserportauthority.com/" target="_blank">
+       <font style="color:#0000ff;text-decoration:none">FRPA</font></a>.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#cadHooks"><hr color="#000066"></a>
+       <span class="txtBodyBold">Hooks</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Used to link a lot that has been separated by a road, park, lot, or watercourse.
+       All legal survey information must be confirmed at the New Westminster Land Title Office.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#cadIntegratedSurveyArea"><hr color="#000066"></a>
+       <span class="txtBodyBold">Integrated Survey Area</span>
+
+       <p>Maintained by: Survey Section</p>
+
+       <p>Description: An Integrated Survey Area (ISA) provides a network of control monumentation surveyed to a higher
+       order that is maintained jointly by Local and Provincial Government. The local government maintains the physical
+       monumentation while the provincial government maintains the information about the control monumentation in the
+       MASCOT database. The control monumentation within ISA No.1 (Surrey) acts as the horizontal and vertical reference
+       system for all points located within the ISA boundary. As well, all legal surveys completed with an ISA must be
+       geo-referenced to the control monumentation within the ISA.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#cadLegalPlanBoundariesAll"><hr color="#000066"></a>
+       <span class="txtBodyBold">Legal Plan Boundaries (all)</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Shows the extent of each legal survey plan, including a history of all legal plans to date.
+       All legal survey information must be confirmed at the New Westminster Land Title Office.  This data originates in the Survey Section and is forwarded to the GIS Section for input through formal business processes.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#cadLegalPlanBoundariesCurrent"><hr color="#000066"></a>
+       <span class="txtBodyBold">Legal Plan Boundaries (current)</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Shows the extent of each current legal survey plan.
+       All legal survey information must be confirmed at the New Westminster Land Title Office.  This data originates in the Survey Section and is forwarded to the GIS Section for input through formal business processes.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#cadLegalPlanBoundariesEC"><hr color="#000066"></a>
+       <span class="txtBodyBold">Legal Plan Boundaries (early copy)</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Shows the extent of each proposed legal survey plan.
+       All legal survey information must be confirmed at the New Westminster Land Title Office.  This data originates in the Survey Section and is forwarded to the GIS Section for input through formal business processes.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#cadLots"><hr color="#000066"></a>
+       <span class="txtBodyBold">Lots</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: A representation of the legal boundaries shown on registered legal survey plans.
+       All legal survey information must be confirmed at the New Westminster Land Title Office.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#cadLotDimensions"><hr color="#000066"></a>
+       <span class="txtBodyBold">Lot Dimensions</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Approximate lot dimensions (in metres).
+       All lot dimension information must be confirmed at the New Westminster Land Title Office.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#cadLotNumbers"><hr color="#000066"></a>
+       <span class="txtBodyBold">Lot Numbers</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: The lot number that is indicated on the registered plan of subdivision.
+       All legal survey information must be confirmed at the New Westminster Land Title Office.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#cadLotOwnership"><hr color="#000066"></a>
+       <span class="txtBodyBold">Lot Ownership</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Indicates ownership of government, utility company, and railway lands.
+       All land ownership information must be confirmed at the New Westminster Land Title Office.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#cadLTOBoundaries"><hr color="#000066"></a>
+       <span class="txtBodyBold">LTO Boundaries</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Indicates the limits of primary parcels such as District Lots and Sections.
+       All legal survey information must be confirmed at the New Westminster Land Title Office.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#cadRightsofWay"><hr color="#000066"></a>
+       <span class="txtBodyBold">Rights of Way</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: The limits of Statutory Right of Way and other
+       encumbrances registered in the name of the City or GVRD.  Not all legal encumbrances are necessarily shown. Utility Rights of way are corridors for major utilities such as overhead transmission lines and underground pipelines.
+       All land title information must be confirmed at the New Westminster Land Title Office.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#cadPostingPlans"><hr color="#000066"></a>
+       <span class="txtBodyBold">Posting Plans</span>
+
+       <p>Maintained by: Survey Section</p>
+
+       <p>Description: Posting plans are prepared by BC Land Surveyors to re-define property corners with new survey monuments.
+       The "Posting Plan" layer shows the extents of the posting plans that are on file at the City of Surrey. Not all posting
+       plans are necessarily shown.  All posting plan information must be confirmed at New Westminster Land Title Office.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#cadRoadWidthLabels"><hr color="#000066"></a>
+       <span class="txtBodyBold">Road Width Labels</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: The approximate width of the road allowance at a particular location. All road width information is subject
+       to confirmation at New Westminster Land Title Office or by field survey performed by a British Columbia Land Surveyor.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#cadSurreyMapIndex"><hr color="#000066"></a>
+       <span class="txtBodyBold">Surrey Map Index</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: A grid based reference which divides the City of Surrey into 140 map tiles, each approximately 8 square
+       blocks, or about one square mile in size. The tiles are uniquely numbered and are sometimes used internally as
+       a locational reference tool.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#cadSurveyMonuments"><hr color="#000066"></a>
+       <span class="txtBodyBold">Survey Monuments</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Integrated Survey Control Monuments and benchmarks.  Please call the Survey Section
+       to confirm coordinate and elevation information (604-591-4253).</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+
+<!--   COMMUNITY SERVICES  -->
+
+<!--   NEW LAYER  -->
+       <a name="#comCityFacilities"><hr color="#000066"></a>
+       <span class="txtBodyBold">All City Facilities</span>
+
+       <p>Maintained by: GIS Section, Parks, or Facilities</p>
+
+       <p>Description: Public and Private facilities located or operating within the City of Surrey.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#comCollectionBoundaries"><hr color="#000066"></a>
+       <span class="txtBodyBold">Garbage and Recycling Collection Boundaries</span>
+
+       <p>Maintained by: Solid Waste Section, Engineering Operations</p>
+
+       <p>Description: Boundaries outlining areas of garbage and recycling collection by their standard pickup day.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+        <a name="#comCollectionRearLaneways"><hr color="#000066"></a>
+        <span class="txtBodyBold">Garbage and Recycling Collection Rear Laneways</span>
+
+        <p>Maintained by: Solid Waste Section, Engineering Operations</p>
+
+        <p>Description: Supplementary road information depicting all households that have rear laneway collection.  This is to advise collection crews and staff that collection occurs from the rear laneway rather than from curbside.  A list of these laneways is maintained exclusively by Operations.</p>
+
+        <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+ <!--   NEW LAYER  -->
+       <a name="#comCollectionRouteBoundaries"><hr color="#000066"></a>
+       <span class="txtBodyBold">Garbage and Recycling Collection Route Boundaries</span>
+
+       <p>Maintained by: Solid Waste Section, Engineering Operations</p>
+
+       <p>Description: Bounding areas of garbage and recycling pick up, by day of the week and route number (Monday/100 to Friday/500).</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+        <a name="#comCollectionSecondarySuites"><hr color="#000066"></a>
+        <span class="txtBodyBold">Garbage and Recycling Collection Secondary Suites</span>
+
+        <p>Maintained by: Solid Waste Section, Engineering Operations</p>
+
+        <p>Description: Secondary suites receiving curbside garbage & recycling collection service and are entitled to one garbage can or bag at curbside during collection.  The list of secondary suites is taken from the City's Taxation system, as taxes maintains the list for billings.</p>
+
+        <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#comCollectionStrataComplexes"><hr color="#000066"></a>
+       <span class="txtBodyBold">Garbage and Recycling Collection Strata Complexes</span>
+
+       <p>Maintained by: Solid Waste Section, Engineering Operations</p>
+
+       <p>Description: Townhouse complexes in the each collection day that the City provides curbside garbage & recycling services too.  This data originates as a result of Service Agreements between the City and the Complex.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#comGarbageAndRecyclingCentres"><hr color="#000066"></a>
+       <span class="txtBodyBold">Garbage and Recycling Centres</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Garbage Transfer Station, bottle depots, and places that recycle used oil.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#comRecyclingToterCollectionComplexes"><hr color="#000066"></a>
+       <span class="txtBodyBold">Recycling Toter Collection Complexes</span>
+
+       <p>Maintained by: Solid Waste Section, Engineering Operations</p>
+
+       <p>Description: Townhouse, apartment and condo complexes in the each collection day that the City provides recycling services to.  This data originates as a result of Service Agreements between the City and the Complex and is also tracked in the City's Taxation system. Operations updates GIS data when a Service Request for Toter Delivery is generated.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#eduAdultContinuingEducation"><hr color="#000066"></a>
+       <span class="txtBodyBold">Adult / Continuing Education</span>
+
+       <p>Maintained by: GIS Section, Parks, or Facilities</p>
+
+       <p>Description: Academic Institutions that provide education to adults.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#eduElementarySchools"><hr color="#000066"></a>
+       <span class="txtBodyBold">Elementary Schools</span>
+
+       <p>Maintained by: GIS Section, Parks, or Facilities</p>
+
+       <p>Description: Academic Institutions that provide formal education to children from ages four to eight.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#eduElementarySchoolCatchments"><hr color="#000066"></a>
+       <span class="txtBodyBold">Elementary School Catchments</span>
+
+       <p>Maintained by: Planning</p>
+
+       <p>Description: Residential boundaries for students attending a particular elementary school.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#eduLibraries"><hr color="#000066"></a>
+       <span class="txtBodyBold">Libraries</span>
+
+       <p>Maintained by: GIS Section, Parks, or Facilities</p>
+
+       <p>Description: A collection of literary documents and records that are stored for public reference or borrowing</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#eduPostSecondarySchools"><hr color="#000066"></a>
+       <span class="txtBodyBold">Post-Secondary Schools</span>
+
+       <p>Maintained by: GIS Section, Parks, or Facilities</p>
+
+       <p>Description: Universities, Colleges, or Institutes of Technology that provide a higher level of education and award academic degrees or
+       professional certifications.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#eduPrivateSchools"><hr color="#000066"></a>
+       <span class="txtBodyBold">Private Schools</span>
+
+       <p>Maintained by: GIS Section, Parks, or Facilities</p>
+
+       <p>Description: Academic Institutions that are independent and not administered by local, state or national governments.  Private Schools are
+       controlled privately and are financially supported by endowment and tuition.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#eduSchoolAdministration"><hr color="#000066"></a>
+       <span class="txtBodyBold">School Administration</span>
+
+       <p>Maintained by: GIS Section, Parks, or Facilities</p>
+
+       <p>Description: Provides a wide range of services to schools and school administrators.  Services include staffing, evaluation of staff,
+       day-to-day operational issues and safety of students.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#eduSecondarySchools"><hr color="#000066"></a>
+       <span class="txtBodyBold">Secondary Schools</span>
+
+       <p>Maintained by: GIS Section, Parks, or Facilities</p>
+
+       <p>Description: Academic Institutions that provide formal education to intermediate students usually from grades 8 to 12.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#eduSecondarySchoolCatchments"><hr color="#000066"></a>
+       <span class="txtBodyBold">Secondary School Catchments</span>
+
+       <p>Maintained by: Planning</p>
+
+       <p>Description: Residential boundaries for students attending a particular secondary school.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#pubFireHalls"><hr color="#000066"></a>
+       <span class="txtBodyBold">Fire Halls</span>
+
+       <p>Maintained by: Facilities</p>
+
+       <p>Description: Facility where firefighters reside and where firefighting apparatus such as fire engines and related
+       vehicles, protective equipment, fire hoses and other fire extinguishing equipment are stored.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#pubFireHallZones"><hr color="#000066"></a>
+       <span class="txtBodyBold">Fire Zones</span>
+
+       <p>Maintained by: Fire Department</p>
+
+       <p>Description: An area or catchment boundary to which each Fire Hall patrols.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#pubHospitals"><hr color="#000066"></a>
+       <span class="txtBodyBold">Hospitals</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: An institution that provides medical, surgical or pyschiatric care and treatment to individuals who are
+       sick or injured.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#pubJusticeCentres"><hr color="#000066"></a>
+       <span class="txtBodyBold">Justice Centres</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Legal offices that provide effective dispute resolution services for individuals, businesses and the public sector.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#pubRCMPAtoms"><hr color="#000066"></a>
+       <span class="txtBodyBold">RCMP Atoms</span>
+
+       <p>Maintained by: Surrey RCMP</p>
+
+       <p>Description: Atoms are the smallest geographical (sub) areas for which we gather (amalgamated/collate) crime stat information. Groupings of atoms comprise the Policing Districts within the City of Surrey. These areas and their boundaries are used only for compilation and analysis of crime occurrence and calls for service data, and have no official status.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#pubRCMPDistricts"><hr color="#000066"></a>
+       <span class="txtBodyBold">RCMP Districts</span>
+
+       <p>Maintained by: Surrey RCMP</p>
+
+       <p>Description: General areas within the City of Surrey served by our Community Policing (District) offices.  These areas also provide a basis for the deployment of General Duty resources in response to calls for service (i.e., Patrol Zones). Each Policing District has an assigned District Commander to provide local level leadership and coordination of community policing efforts (e.g., community liaison, local issue identification, problem-oriented policing response, crime prevention). <i>These areas and their boundaries are used primarily for administrative convenience, and have no official status.</i></p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#pubRCMPOffices"><hr color="#000066"></a>
+       <span class="txtBodyBold">RCMP Offices</span>
+
+       <p>Maintained by: Facilities</p>
+
+       <p>Description: Headquarters for policemen and serves as a place from which policemen are dispatched and where arrested
+       persons are brought in.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+
+<!--   LANDUSE  -->
+<!--   NEW LAYER  -->
+       <a name="#lndAgriculturalLandReserve"><hr color="#000066"></a>
+       <span class="txtBodyBold">Agricultural Land Reserve</span>
+
+       <p>Maintained by: Planning</p>
+
+       <p>Description: Boundaries for the provincial Agricultural Land Reserve.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#lndAquaticHubs"><hr color="#000066"></a>
+       <span class="txtBodyBold">Aquatic Hubs</span>
+
+       <p>Maintained by: Planning</p>
+
+       <p>Description: Aquatic Hubs are large contiguous or near contiguous areas of Streams, wetlands, and foreshore areas, within or immediately adjacent to Surrey with complex ecological processes identified in the Surrey  Ecosystem Management Study (EMS) that are at least 10 inches size.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#lndArchaeologicallySensitiveArea"><hr color="#000066"></a>
+       <span class="txtBodyBold">Archaeologically Sensitive Areas</span>
+
+       <p>Maintained by: Ministry of Environment</p>
+
+       <p>Description: Boundaries marking Archaeologically Sensitive Areas. Digging must not occur in these areas without proper approval.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#lndBuildingContext"><hr color="#000066"></a>
+       <span class="txtBodyBold">Building Context</span>
+
+       <p>Maintained by: Planning</p>
+
+       <p>Description: Subdivision and development information in effect on properties (as passed by Council and consistent with Amanda data)
+       and where to find the documents in Building File Registry (a.k.a. Records).</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#lndBusinessImprovementAreas"><hr color="#000066"></a>
+       <span class="txtBodyBold">Business Improvement Areas</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Areas designated by By-Laws for a set period of time where the properties are assessed an annual levy based
+       on a specific formula, which is collected as part of the annual tax bill. The funds collected by the City are then returned
+       to the BIA Association to be used for promotion within the designated area.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#lndConceptPlans"><hr color="#000066"></a>
+       <span class="txtBodyBold">Concept Plans</span>
+
+       <p>Maintained by: Planning</p>
+
+       <p>Description: Proposed Land Use plan, based on the Surrey Official Community Plan.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#lndConceptPlanCulDeSacs"><hr color="#000066"></a>
+       <span class="txtBodyBold">Concept Plan Cul-de-Sacs</span>
+
+       <p>Maintained by: Planning</p>
+
+       <p>Description: Proposed and Existing cul-de-sacs that make up Concept Plans.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#lndConceptPlanExistingCreeks"><hr color="#000066"></a>
+       <span class="txtBodyBold">Concept Plan Existing Creeks</span>
+
+       <p>Maintained by: Planning</p>
+
+       <p>Description: Creeks that are protected as part of Concept Plans.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#lndConceptPlanParksAndSchoolParks"><hr color="#000066"></a>
+       <span class="txtBodyBold">Concept Plan Parks and School Parks</span>
+
+       <p>Maintained by: Planning</p>
+
+       <p>Description: Parks and School Parks that are part of Concept Plans.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#lndConceptPlanRoads"><hr color="#000066"></a>
+       <span class="txtBodyBold">Concept Plan Roads</span>
+
+       <p>Maintained by: Planning</p>
+
+       <p>Description: Citywide existing and proposed roads to be incorporated in the transportation system, as dictated by the Concept Plans.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#lndConceptPlanRoadClosures"><hr color="#000066"></a>
+       <span class="txtBodyBold">Concept Plan Road Closures</span>
+
+       <p>Maintained by: Planning</p>
+
+       <p>Description: Existing and Proposed road closures that are part of Concept Plans.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#lndDevelopmentApplications"><hr color="#000066"></a>
+       <span class="txtBodyBold">Development Applications</span>
+
+       <p>Maintained by: Planning</p>
+
+       <p>Description: Historic and current sites of Land Development Applications (rezoning, subdivision etc) submitted to the City of Surrey.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#lndDevelopmentConceptPlans"><hr color="#000066"></a>
+       <span class="txtBodyBold">Development Concept Plans</span>
+
+       <p>Maintained by: Planning</p>
+
+       <p>Description: Development Concept Plans are older plans that may be replaced by newer NCP areas where there is
+       overlap. They are plans that contain policy that define more specific land uses than defined by Surrey's Generalized
+       Land Uses. These plans set out policy framework for the development of the plan area. Primarily, these plans main
+       focus is to define any 'Urban Design Concepts' and 'Design Guidelines' that are relevant to the plan area. Often
+       there are amendments to the current land use designations in the OCP that are required to implement the Town Centre Land Use Plan.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+	   <a name="#lndEcosystemCorridors"><hr color="#000066"></a>
+	   <span class="txtBodyBold">Ecosystem Corridors</span>
+
+	   <p>Maintained by: Planning</p>
+
+	   <p>Description: Ecosystem Corridor Opportunities include linear pathways identified in the Surrey Ecosystem Management Study (EMS) that offer possible species and ecological process connections between ecosystem hubs that include a 100 meter wide study area.</p>
+
+	   <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+	   <a name="#lndEcosystemSites"><hr color="#000066"></a>
+	   <span class="txtBodyBold">Ecosystem Sites</span>
+
+	   <p>Maintained by: Planning</p>
+
+	   <p>Description: Ecosystem Sites are smaller areas of natural vegetation with complex ecological processes identified in the Surrey Ecosystem Management Study (EMS) that are between 0.25 and 10 hectares in size.</p>
+
+	   <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#lndEngineeringDevelopmentBoundaries"><hr color="#000066"></a>
+       <span class="txtBodyBold">Engineering Development Boundaries</span>
+
+       <p>Maintained by: GIS Section and Land Development</p>
+
+       <p>Description: Historic and current sites of applications for City Infrastructure (water mains, sanitary sewer, roads etc.)
+       not related to rezoning or subdivision applications.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#lndGeneralLandUsePlans"><hr color="#000066"></a>
+       <span class="txtBodyBold">General Land Use Plans</span>
+
+       <p>Maintained by: Planning</p>
+
+       <p>Description: General Land Use Plans provide an overall planning framework that will act as a guide for
+       the preparation of Neighbourhood Concept Plans ("NCPs") that will allow for the servicing, development and
+       build-out of the plan area as a comprehensively planned community.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#lndGreenInfraNetwork"><hr color="#000066"></a>
+       <span class="txtBodyBold">Green Infrastructure Network</span>
+
+       <p>Maintained by: Planning</p>
+
+       <p>Description: Terrestrial Hubs are large contiguous or near contiguous areas of natural upland vegetation with complex ecological processes identified in the Surrey Ecosystem Management Study (EMS) that are at least 10 inches in size.  Aquatic Hubs are large contiguous or near contiguous areas of Streams, wetlands, and foreshore areas, within or immediately adjacent to Surrey with complex ecological processes identified in the Surrey  Ecosystem Management Study (EMS) that are at least 10 inches in size.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#lndHeritageRoutes"><hr color="#000066"></a>
+       <span class="txtBodyBold">Heritage Routes</span>
+
+       <p>Maintained by: Planning Department </p>
+
+       <p>Description: Heritage routes are locations having specific Heritage status and are included on the Surrey Heritage Register.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#lndHeritageSites"><hr color="#000066"></a>
+       <span class="txtBodyBold">Heritage Sites</span>
+
+       <p>Maintained by: Planning Department </p>
+
+       <p>Description: Heritage sites are locations having specific Heritage status and are included on the Surrey Heritage Register.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#lndHRA"><hr color="#000066"></a>
+       <span class="txtBodyBold">HRA Zoning Labels</span>
+
+       <p>Maintained by: Planning Department </p>
+
+       <p>Description: </p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+	   <a name="#lndImportantTrees"><hr color="#000066"></a>
+	   <span class="txtBodyBold">Important Trees</span>
+
+	   <p>Maintained by: Parks Division (public property trees); Planning (private property trees)</p>
+
+	   <p>Description: :  Important trees are those trees that have been set aside as examples of significant trees under Surrey's Tree Preservation By-Law and/or listed on Surrey's Heritage Register and/or identified by the Heritage Advisory Commission.</p>
+
+	   <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+	  <a name="#lndLandUsePlanBoundaries"><hr color="#000066"></a>
+	  <span class="txtBodyBold">Land Use Plan Boundaries</span>
+
+	  <p>Maintained by: Planning</p>
+
+	  <p>Description: Outlines of Local Area, General Land Use and Town Centre plan boundaries.</p>
+
+	  <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+      <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+	  <a name="#lndLocalAreaPlans"><hr color="#000066"></a>
+	  <span class="txtBodyBold">Local Area Plans</span>
+
+	  <p>Maintained by: Planning</p>
+
+	  <p>Description: Local Area Plans are older plans that may be replaced by newer NCP areas where there is overlap.
+	  These plans contain policy that define more specific land uses than defined by Surrey's Generalized Land Uses.
+	  These plans set out a policy framework for the development of the plan area. The policies of the plan reflect
+	  existing policies of the OCP, policies of Council, and values of the majority of the community.</p>
+
+	  <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+      <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#lndLUCBoundaries"><hr color="#000066"></a>
+       <span class="txtBodyBold">Land Use Contract Boundaries</span>
+
+       <p>Maintained by: Planning</p>
+
+       <p>Description: Boundaries for current Land Use Contracts specifying allowable land uses on the subject properties.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#lndNeighbourhoodConceptPlans"><hr color="#000066"></a>
+       <span class="txtBodyBold">NCPs</span>
+
+       <p>Maintained by: Planning</p>
+
+       <p>Description: Land Use Designations (by neighbourhood) for particular types of land uses as defined by Surrey's Neighbourhood Community Plans (NCPs).</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#lndNestBuffers"><hr color="#000066"></a>
+       <span class="txtBodyBold">Nest Buffers</span>
+
+       <p>Maintained by: Drainage and GIS Section</p>
+
+       <p>Description: Applications must be consistent with Provincial BMP’s for Raptor Conservation During Urban and Rural Development in BC or Protected Nest Management Plan. Vegetated Buffer restricts vegetation and tree removal within the Vegetation Buffer area. Noise Buffer restricts noisy activities within the Noise Buffer area while the nest site is considered active (generally February 15 - September 1).</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#lndNestLocations"><hr color="#000066"></a>
+       <span class="txtBodyBold">Nest Locations</span>
+
+       <p>Maintained by: Planning</p>
+
+       <p>Description: Reported Nest locations of Provincial Wildlife Act, Section 34(b) wildlife including; bald eagles, great blue herons, osprey. Please call City of Surrey, Environmental Coordinator to verify data (604-591-4691)</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#lndOfficialCommunityPlan"><hr color="#000066"></a>
+       <span class="txtBodyBold">Official Community Plan</span>
+
+       <p>Maintained by: Planning</p>
+
+       <p>Description: Land Use Designations for particular types of land uses as defined by Surrey's Official Community Plan.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+
+<!--   NEW LAYER  -->
+       <a name="#lndPreApplications"><hr color="#000066"></a>
+       <span class="txtBodyBold">Pre-Applications</span>
+
+       <p>Maintained by: GIS Section and Land Development</p>
+
+       <p>Description: Describes property locations that have requested information prior to a formal application being submitted.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#lndTerrestrialHubs"><hr color="#000066"></a>
+       <span class="txtBodyBold">Terrestrial Hubs</span>
+
+       <p>Maintained by: Planning</p>
+
+       <p>Description: Terrestrial Hubs are large contiguous or near contiguous areas of natural upland vegetation with complex ecological processes identified in the Surrey Ecosystem Management Study (EMS) that are at least 10 inches in size.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#lndTownCentreLandUsePlans"><hr color="#000066"></a>
+       <span class="txtBodyBold">Town Centre Land Use Plans</span>
+
+       <p>Maintained by: Planning</p>
+
+       <p>Description: Town Centres define Surrey's Municipal Town Centres as defined by Metro Vancouver's 'Livable Region Strategic Plan'.
+       These plans contain policy that define more specific land uses than defined by Surrey's Generalized Land Uses. These plans set
+       out policy framework for the development of the plan area. These plans also define any 'Urban Design Concepts' and 'Design Guidelines'
+       that are relevant to the plan area. Often there are amendments to the current land use designations in the OCP that are required to
+       implement the Town Centre Land Use Plan.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#lndZoningBoundaries"><hr color="#000066"></a>
+       <span class="txtBodyBold">Zoning Boundaries</span>
+
+       <p>Maintained by: Planning</p>
+
+       <p>Description: Current boundaries identifying allowable land uses on the subject properties as defined by the
+       Surrey Zoning By-law 12000 or other relevant By-law.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#lndZoningSmallLotSF"><hr color="#000066"></a>
+       <span class="txtBodyBold">Zoning Small Lot Single Family</span>
+
+       <p>Maintained by: Planning</p>
+
+       <p>Description: Lots created through subdivision in each zone shall conform to one of the lot types which define the minimum standards for lot subdivision.  Lot types for each zone define the building envelop in terms of front, rear, side yard setbacks for the principal and accessory buildings and structures.</p>
+
+       <p class="FigureText">Figure 1. Description of Lot Types</p>
+        <img src="//vwdevgisfe/Geocortex/EssentialsExternal/Web/Images/Metadata/Table_Zoning.png" width="623" height="413"></div>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   PARKS AND RECREATION  -->
+<!--   NEW LAYER  -->
+       <a name="#prkArenas"><hr color="#000066"></a>
+       <span class="txtBodyBold">Arenas</span>
+
+       <p>Maintained by: Parks Division</p>
+
+       <p>Description: An enclosed area designed for the presentation of sporting events and artistic performances.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#prkCourtsAllWeatherFields"><hr color="#000066"></a>
+       <span class="txtBodyBold">Park Courts and All Weather Fields</span>
+
+       <p>Maintained by: Parks Division</p>
+
+       <p>Description: This layer displays court and all-weather field playing surfaces that are maintained
+       and/or operated by the City of Surrey Parks Division.  Feature types that are included in this layer
+       are All-weather Fields, Games Courts, Lacrosse Boxes, Tennis Courts, Volleyball Courts, and Skate Parks.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#prkDogOffLeashParks"><hr color="#000066"></a>
+       <span class="txtBodyBold">Dog Off-Leash Parks</span>
+
+       <p>Maintained by: Parks Division</p>
+
+       <p>Description: An enclosed area designated for dogs to roam freely without wearing a leash.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#prkDrainageLines"><hr color="#000066"></a>
+       <span class="txtBodyBold">Park Drainage Lines</span>
+
+       <p>Maintained by: Parks Division</p>
+
+       <p>Description: This layer displays drainage lines that are maintained and/or operated by the City of Surrey Parks Division.
+       This layer is in its very early stages of development and, thus, very few features are identified.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#prkDrainagePoints"><hr color="#000066"></a>
+       <span class="txtBodyBold">Park Drainage Points</span>
+
+       <p>Maintained by: Parks Division</p>
+
+       <p>Description: This layer displays drainage points that are maintained and/or operated by the City of Surrey Parks Division. Feature types that are included in this layer are Catch Basins, Storm Manholes, and Headwalls.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#prkGolfCourses"><hr color="#000066"></a>
+       <span class="txtBodyBold">Golf Courses</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: A course consisting of a large landscaped area designed for playing golf.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#prkHorticulturalBeds"><hr color="#000066"></a>
+       <span class="txtBodyBold">Park Horticultural Beds</span>
+
+       <p>Maintained by: Parks Division</p>
+
+       <p>Description: This layer displays horticulture bed polygons that are maintained and/or operated by the City of Surrey Parks Division.
+       This layer is in its early stages of development and, thus, not all horticulture beds are identified.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#prkHorticulturalZones"><hr color="#000066"></a>
+       <span class="txtBodyBold">Park Horticultural Zones</span>
+
+       <p>Maintained by: Parks Division</p>
+
+       <p>Description: This layer displays horticultural zone polygons that are maintained and/or operated by the City of Surrey
+       Parks Division. Horticulture zones are specifically identified areas that contain significant horticulture/landscape
+       development and receive moderately high to high horticulture maintenance service levels. The maintenance of all horticulture
+       and trees in these areas is the responsibility of landscape maintenance staff in the Parks North and South Operations Sections.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#prkLacrosseBoxes"><hr color="#000066"></a>
+       <span class="txtBodyBold">Lacrosse Boxes</span>
+
+       <p>Maintained by: Parks Division</p>
+
+       <p>Description: An outdoor or indoor rectangular field with two opposing goal nets.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#prkOtherRecSites"><hr color="#000066"></a>
+       <span class="txtBodyBold">Other Recreational Sites</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Areas that are used to facilitate a broad range of recreational activities.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#prkLights"><hr color="#000066"></a>
+       <span class="txtBodyBold">Park Lights</span>
+
+       <p>Maintained by: Parks Division</p>
+
+       <p>Description: This layer displays lights that are maintained and/or operated by the City of Surrey Parks Division.
+       Feature types that are included in this layer are Sportsfield Lights, Court Lights, Parking Lot Lights, Path Lights,
+       and Building Exterior Lights.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#prkLots"><hr color="#000066"></a>
+       <span class="txtBodyBold">Park Lots and Names</span>
+
+       <p>Maintained by: Parks Division</p>
+
+       <p>Description: Lots classified as Parks (City, Provincial, or Regional) labelled by their name. Developers are required to allow for a 5% park dedication to the City, therefore these dedicated parks are distinguished from City purchases using owner type City - Park Dedication versus City - Park Purchased. </p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#prkNaturalAreas"><hr color="#000066"></a>
+       <span class="txtBodyBold">Park Natural Areas</span>
+
+       <p>Maintained by: Parks Division</p>
+
+       <p>This layer displays natural areas that are maintained and/or operated by the Urban Forestry Section
+       of the City of Surrey Parks Division.  Feature types that are included in this layer are Forest - coniferous,
+       Forest - deciduous, Forest - mixed, Grassland, and Shrubland.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#prkPassiveGrass"><hr color="#000066"></a>
+       <span class="txtBodyBold">Park Passive Grass</span>
+
+       <p>Maintained by: Parks Division</p>
+
+       <p>Description: This layer displays passive grass areas that are maintained and/or operated by the City of Surrey Parks Division.
+       Feature types that are included in this layer are Well Groomed, Groomed, Moderate, Background, and Industrial grass areas.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#prkPaths"><hr color="#000066"></a>
+       <span class="txtBodyBold">Park Paths</span>
+
+       <p>Maintained by: Parks Division</p>
+
+       <p>Description: This layer displays paths that are maintained and/or operated by the North and South Operations Section of the City of
+       Surrey Parks Division.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#prkPlaygrounds"><hr color="#000066"></a>
+       <span class="txtBodyBold">Park Playgrounds</span>
+
+       <p>Maintained by: Parks Division</p>
+
+       <p>Description: This layer displays playgrounds and water playgrounds that are maintained and/or operated by the City of Surrey Parks Division.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#prkScreenTrees"><hr color="#000066"></a>
+       <span class="txtBodyBold">Park Screen Trees</span>
+
+       <p>Maintained by: Parks Division</p>
+
+       <p>Description: This layer displays screen trees that are maintained and/or operated by the City of Surrey Parks Division. In general,
+       screen trees are those trees that are intended to serve as a visual and/or physical barrier between park land and private land.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#prkShelters"><hr color="#000066"></a>
+       <span class="txtBodyBold">Park Shelters and Tables</span>
+
+       <p>Maintained by: Parks Division</p>
+
+       <p>Description: This layer displays tables and shelters that are maintained and/or operated by the City of Surrey Parks Division.
+       Feature types that are included in this layer are Permanent Tables, Portable Tables, Permanent Shelters, Portable Shelters, and
+       Cooking Shelters.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#prkSpecimenTrees"><hr color="#000066"></a>
+       <span class="txtBodyBold">Park Specimen Trees</span>
+
+       <p>Maintained by: Parks Division</p>
+
+       <p>Description: This layer displays street trees and park trees that are maintained and/or operated by the Urban
+       Forestry Section of the City of Surrey Parks Division. The majority of trees that are represented in this layer
+       are located within Parks, along major roads, or in front of townhouse/commercial/industrial properties. The trees
+       that are included in this layer are only a partial inventory of all specimen trees that are managed by the Urban
+       Forestry Section.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#prkSportsFields"><hr color="#000066"></a>
+       <span class="txtBodyBold">Park Sports Fields</span>
+
+       <p>Maintained by: Parks Division</p>
+
+       <p>Description: This layer displays grass and synthetic sports fields that are maintained and/or
+       operated by the Athletic Field Operations Section of the City of Surrey Parks Division.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#prkRecreationCentres"><hr color="#000066"></a>
+       <span class="txtBodyBold">Recreation Centres</span>
+
+       <p>Maintained by: Facilities</p>
+
+       <p>Description: Facilities that used for recreational use such as sporting activities or viewing entertainment.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#prkSkateParks"><hr color="#000066"></a>
+       <span class="txtBodyBold">Skate Parks</span>
+
+       <p>Maintained by: Parks Division</p>
+
+       <p>Description: Recreational environment for skateboarders, rollerbladers and BMX riders to ride and further develop their technique.
+       Skate Parks often contain half and quarter pipes, handrails and ramps.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#prkSwimmingPools"><hr color="#000066"></a>
+       <span class="txtBodyBold">Swimming Pools</span>
+
+       <p>Maintained by: Facilities</p>
+
+       <p>Description: A structure, often a concrete-lined excavation, that is filled with water and used for swimming.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#prkTennisCourts"><hr color="#000066"></a>
+       <span class="txtBodyBold">Tennis Courts</span>
+
+       <p>Maintained by: GIS Section and Parks Division</p>
+
+       <p>Description: Location at which the game of Tennis is played. It is a rectangular surface where a low net is stretched accross the center.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#prkTrailsInNaturalAreas"><hr color="#000066"></a>
+       <span class="txtBodyBold">Park Trails and Paths</span>
+
+       <p>Maintained by: Parks Division</p>
+
+       <p>Description: This layer displays trails and paths that are maintained and/or operated by the City of Surrey Parks Division.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#prkTransCanadaTrail"><hr color="#000066"></a>
+       <span class="txtBodyBold">Trans Canada Trail</span>
+
+       <p>Maintained by: Parks Division</p>
+
+       <p>Description: The Trans Canada Trail is a shared-use (walking, cycling, horseback riding, cross
+       country skiing, and snowmobiling) recreational trail that traversing every Province and Territory in Canada.
+       This layer is a line representation of the portion passing through the City of Surrey.
+       See <a href="http://www.tctrail.ca/" target="_blank">http://www.tctrail.ca/</a></p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#prkUnimprovedParkland"><hr color="#000066"></a>
+       <span class="txtBodyBold">Park Unimproved Parkland</span>
+
+       <p>Maintained by: Parks Division</p>
+
+       <p>Description: This layer displays areas of unimproved parkland that are maintained and/or operated by
+       the Park Development Services Section of the City of Surrey Parks Division.</a></p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#prkWaterParks"><hr color="#000066"></a>
+       <span class="txtBodyBold">Water Parks</span>
+
+       <p>Maintained by: Parks Division</p>
+
+       <p>Description: An amusement park that includes slides, fountains and other recreational devices that involve water.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+
+<!--   TOPOGRAPHY  -->
+<!--   NEW LAYER  -->
+       <a name="#topContours"><hr color="#000066"></a>
+       <span class="txtBodyBold">Contours</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Lines connecting points of equal elevation on a terrain surface. These lines help display
+       changes in elevation by representing the locations of equal elevation. Contour lines are available for every
+       metre of elevation. The 'Contours - 5 metre' layer displays every fifth line (every 5 metres of elevation change)
+       with labelling. The 'Contours - Intermediate (1m)' layer provides all the other metres of elevation between the
+       5 metre intervals.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#trnSignalsPhotos"><hr color="#000066"></a>
+       <span class="txtBodyBold">Signal Photos </span>
+
+       <p>Maintained by: Traffic Ops and GIS Section </p>
+
+       <p>Description: Locations where intersection photographs have been taken and are available for viewing.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#trnBarriers"><hr color="#000066"></a>
+       <span class="txtBodyBold">Barriers</span>
+
+       <p>Maintained by: GIS Section and Traffic Operations</p>
+
+       <p>Description: Linear representations of no-post guardrails, guardrails, safety barriers, handrails and fencing located on transportation assets.</p>
+
+       <p>The subtypes are defined as:</p>
+
+       <p>No Post Guardrails- May be bull nose, transition, or barrier</p>
+
+       <p>Crash Attenuator - Devices to reduce the impact of a crash such as barrels or accordion style metal</p>
+
+       <p>Fencing - Any City of Surrey maintained fencing.  Could be chain link, log rail, post and chain or ornamental</p>
+
+       <p>Highway No Post Guardrails - No-post guardrails located on a Highway</p>
+       </font></a></p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#trnBeaconSignals"><hr color="#000066"></a>
+       <span class="txtBodyBold">Beacon Signals</span>
+
+       <p>Maintained by: Traffic Operations and GIS Section </p>
+
+       <p>Description: A flashing signal used to draw attention to a traffic control measure. Beacons can be either amber
+       flashing which is a warning to proceed with caution or red which means stop. Often a beacon is used in conjunction
+       with another traffic control measure such as a two-way or an all-way stop.  </font></a></p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#trnBikeRoutes"><hr color="#000066"></a>
+       <span class="txtBodyBold">Bike Routes</span>
+
+       <p>Maintained by: GIS Section and Transportation - Roads Planning Section</p>
+
+       <p>Description: Officially designated commuter and recreational bike routes.
+       </font></a></p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#trnCurbs"><hr color="#000066"></a>
+       <span class="txtBodyBold">Curbs</span>
+
+       <p>Maintained by: GIS Section </p>
+
+       <p>Description: A representation of curb types at road edges.  Curb types are defined in the Master Municipal Construction Documents.
+       </font></a></p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#trnExistingRoadClassifications"><hr color="#000066"></a>
+       <span class="txtBodyBold">Road Classifications - Existing</span>
+
+       <p>Maintained by: Transportation - Roads Planning Section</p>
+
+       <p>Description: Existing road hierarchy according to function: i.e. Local, Collector, Arterial and Provincial Highway.  It is the responsibility of the user to confirm the information provided with the Transportation Planning Section.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#trnFutureRoadClassifications"><hr color="#000066"></a>
+       <span class="txtBodyBold">Road Classifications - Future</span>
+
+       <p>Maintained by: Transportation - Roads Planning Section</p>
+
+       <p>Description: Future road hierarchy according to function: i.e. Local, Collector, Arterial and Provincial Highway.  It is the responsibility of the user to confirm the information provided with the Transportation Planning Section.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#trnFireSignals"><hr color="#000066"></a>
+       <span class="txtBodyBold">Fire Signals</span>
+
+       <p>Maintained by: Traffic Operations and GIS Section</p>
+
+       <p>Description: A flashing signal used to inform oncoming traffic that a fire vehicle will be exiting the fire station to respond to
+       an emergency.</font></a></p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#trnFraserRiverCrossing"><hr color="#000066"></a>
+       <span class="txtBodyBold">Fraser River Crossing - Proposed</span>
+
+       <p>Maintained by: Transportation - Roads Planning Section</p>
+
+       <p>Description: Proposed Translink connection to Golden Ears Bridge, see
+       <a href="http://www.translink.bc.ca/Plans_projects/GoldenEarsBridge/" target="_blank"><font style="color:#0000ff;text-decoration:none">
+       http://www.translink.bc.ca/Plans_projects/GoldenEarsBridge/</font></a></p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+
+<!--   NEW LAYER  -->
+       <a name="#trnGreenways"><hr color="#000066"></a>
+       <span class="txtBodyBold">Greenways</span>
+
+       <p>Maintained by: Transportation - Roads Planning Section and Parks Planning and Design</p>
+
+       <p>Description: The Greenways Plan is a City wide network of off-street pedestrian/bicycle connections.
+       It provides recreational opportunities and peaceful connections between town centres and major parks by
+       taking advantage of natural ravines, utility corridors, forested ridges and "rails to trails" conversions.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#trnHistoricRoads"><hr color="#000066"></a>
+       <span class="txtBodyBold">Historic Roads</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Roads that have been around since the early days of Surrey along with their original names.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#trnLitterContainers"><hr color="#000066"></a>
+       <span class="txtBodyBold">Litter Containers</span>
+
+       <p>Maintained by: Engineering Operations</p>
+
+       <p>Description: A point feature representing the approximate location of litter bins.</p>
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#trnMedians"><hr color="#000066"></a>
+       <span class="txtBodyBold">Medians</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Linear representations of raised medians within Surrey.  This does not include painted medians maintained as pavement markings.</p>
+
+	   <p>Central - A raised concrete median dividing a road </p>
+
+	   <p>Island - Includes all raised medians not dividing the centre of a road.  This includes  turning lane islands, cul-de-sac islands and pork chop medians  </p>
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#trnMiscellaneousAssets"><hr color="#000066"></a>
+       <span class="txtBodyBold">Miscellaneous Assets</span>
+
+       <p>Maintained by: Engineering Operations and GIS Section</p>
+
+       <p>Description: Miscellaneous feature types that require spatial representation for operational purposes, such as the maintenance of
+       subdivision signs by the City, determining responsibility of a railway crossing, or maintenance of a retaining wall stabilizing steep
+       ground at a road edge.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#trnMOTJurisdictionCorridor"><hr color="#000066"></a>
+       <span class="txtBodyBold">MOT Jurisdiction Corridor</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: An 800m wide corridor along Provincial Highways where any developments or changes in land-use requires approval from
+       the Ministry of Transportation.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#trnNonMotorizedRoutes"><hr color="#000066"></a>
+       <span class="txtBodyBold">Non Motorized Routes</span>
+
+       <p>Maintained by: Transportation - Roads Planning Section and Parks Planning and Design</p>
+
+       <p>Description: These routes comprise all linear features that are not part of the road network and facilitate transport.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#trnPedestrianSignals"><hr color="#000066"></a>
+       <span class="txtBodyBold">Pedestrian Signals</span>
+
+       <p>Maintained by: Traffic Operations and GIS Section</p>
+
+       <p>Description: A flashing green light that can be turned red by a pedestrian to stop the flow of traffic. </p>
+
+<!--   NEW LAYER  -->
+       <a name="#trnPoles"><hr color="#000066"></a>
+       <span class="txtBodyBold">Poles</span>
+
+       <p>Maintained by: Transportation - Traffic Operations Section</p>
+
+       <p>Description: Light, Signal and Utility Poles.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#trnRoadCentrelines"><hr color="#000066"></a>
+       <span class="txtBodyBold">Road Centrelines</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Centre of ultimate road allowance; typically matches centre of pavement.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#trnRoadCodeLabels"><hr color="#000066"></a>
+       <span class="txtBodyBold">Road Code Labels</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Labels indicating the numeric code system that is applied to every numbered and named roadway in the City.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#trnRoadEdges"><hr color="#000066"></a>
+       <span class="txtBodyBold">Road Edges</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Pavement edges, curbed or uncurbed.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#trnRoadROWRequirements"><hr color="#000066"></a>
+       <span class="txtBodyBold">Road ROW Requirements</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Indicates the property needs for future road widening purposes along specific Arterial and Collector Roads which differ from the City's typical requirements of a 30 m road allowance for arterials and 24 m road allowance for collectors.  It is the responsibility of the user to confirm the information provided with the Transportation Planning Section.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#trnRoadROWRequirementsDowntown"><hr color="#000066"></a>
+       <span class="txtBodyBold">Road ROW Requirements Downtown</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Indicates the property needs for future road widening purposes along all Roads within the core City Centre area.  It is the responsibility of the user to confirm the information provided with the Transportation Planning Section.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#trnSFPR"><hr color="#000066"></a>
+       <span class="txtBodyBold">S.F.P.R. - Proposed - CONFIDENTIAL</span>
+
+       <p>Maintained by: Transportation Planning on behalf of Ministry of Transportation (Gateway)</p>
+
+       <p>Description: South Fraser Perimeter Road - July 2004 alignment proposal. This information is confidential
+       and for internal reference use only. Members of the public can view this information (e.g. at the Engineering Front Counter)
+       but are NOT permitted to take the information with them. As such, print-outs containing this information are not to be
+       released to the public. For further information, members of the public may contact the Gateway Information Line at 604-456-2420.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+ <!--   NEW LAYER  -->
+       <a name="#trnSnowPloughZones"><hr color="#000066"></a>
+       <span class="txtBodyBold">Snow Plough Zones  </span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Zones at which a snow plough vechicle is used to remove snow from roads and railroad tracks.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#trnSidewalks"><hr color="#000066"></a>
+       <span class="txtBodyBold">Sidewalks</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Typically, 1.5m wide concrete or asphalt sidewalks reprsented by sidewalk centrelines.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#trnSigns"><hr color="#000066"></a>
+       <span class="txtBodyBold">Signs</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Sign database inventory, including signs indicating the historic name of a given road.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+      <a name="#trnSkytrainGuideways"><hr color="#000066"></a>
+      <span class="txtBodyBold">Skytrain Guideways</span>
+
+      <p>Maintained by: Not Maintained; Static Layer</p>
+
+       <p>Description: This layer depicts skytrain guideways digitized from an aerial photograph. These are NOT legal Rights of Ways (ROW). Please see the Utility Right of Way layer in Cadastre for legal ROW's.</p>
+
+      <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#trnSpecialCrosswalks"><hr color="#000066"></a>
+       <span class="txtBodyBold">Special Crosswalks</span>
+
+       <p>Maintained by: Traffic Operations and GIS Section</p>
+
+       <p>Description: A crosswalk with enhanced visibility by use of a flashing amber light activated by pedestrians.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#trnTrafficControlDevices"><hr color="#000066"></a>
+       <span class="txtBodyBold">Traffic Calming</span>
+
+       <p>Maintained by: Engineering Transportation Planning and GIS Section </p>
+
+       <p>Description: Representation of devices used to control the flow of traffic.
+
+       <p>Speed humps are rounded raised areas of asphalt on the roadway that are usually 80mm in height. They are placed lengthwise across
+        the roadway, so that drivers cannot avoid traversing them.<p>
+
+       <p>Speed Tables, like speed humps, are also raised areas of asphalt on the roadway that are usually 80mm in height, but are flattened
+        at the top. Speed tables are typically wide enough for the wheelbase of a car, and have ramps provided at the approaches.<p>
+
+       <p>Raised intersections are the elevated areas where an entire intersection including crosswalks is raised by using ramps on all approaches.<p>
+
+       <p>Raised crosswalks are speed tables placed at crosswalk locations with appropriate signage and pavement marking.<p>
+
+       <p>Traffic circles are raised centre islands located in intersections that provide for right of way control. They require vehicles
+        to circulate counter-clockwise around the island at lower speeds. The centre island can be landscaped or painted to increase visibility
+        and attractiveness.<p>
+
+       <p>Curb extensions are horizontal intrusion of the curb into the roadway resulting in a narrower section of roadway. The curb is extended
+        on one or both sides of the roadway.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#trnTrafficSignals"><hr color="#000066"></a>
+       <span class="txtBodyBold">Traffic Signals</span>
+
+       <p>Maintained by: Traffic Operations and GIS Section</p>
+
+       <p>Description: An electronic signal at the corner of an interesection to control the right of way for different
+       approaches. The point feature represents the entire traffic signal intersection rather than the individual signal
+       at each corner of the intersection.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#trnTransitRoutes"><hr color="#000066"></a>
+       <span class="txtBodyBold">Transit Routes</span>
+
+      <p>Maintained by: Transportation - Roads Planning Section</p>
+
+       <p>Description: Coast Mountain Bus Company designated routes. While data is updated daily by CMBC, the GIS Section is given the data quarterly to update in the City's GIS. For more information see
+       <a href="http://tripplanning.translink.bc.ca" target="_blank"><font style="color:#0000ff;text-decoration:none">
+       http://tripplanning.translink.bc.ca</font></a></p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#trnTransitStops"><hr color="#000066"></a>
+       <span class="txtBodyBold">Transit Stops</span>
+
+       <p>Maintained by: Transportation - Roads Planning Section</p>
+
+       <p>Description: Coast Mountain Bus Company designated stops. While data is updated daily by CMBC, the GIS Section is given the data quarterly to update in the City's GIS. For more information see
+       <a href="http://tripplanning.translink.bc.ca" target="_blank"><font style="color:#0000ff;text-decoration:none">
+       http://tripplanning.translink.bc.ca</font></a> Bus stops provided have the status of ACTIVE and OTHER only.
+	   ACTIVE: bus stops that are currently in service as of delivery date.
+	   OTHER: bus stops that are in West Vancouver, Lions Bay, and Bowen Island.  This also includes bus stops that are classified as skytrain stations, seabus terminals, West Coast Express train stations, and flagstops.
+	   </p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#trnTruckRoutes"><hr color="#000066"></a>
+       <span class="txtBodyBold">Truck Routes</span>
+
+       <p>Maintained by: Engineering Transportation Planning and GIS Section</p>
+
+       <p>Description: City designated truck routes with some restrictions.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#trnVehicularBridges"><hr color="#000066"></a>
+       <span class="txtBodyBold">Vehicular Bridges</span>
+
+       <p>Maintained by: Engineering Operations</p>
+
+       <p>Description: Representation of all vehicular bridges in the City of Surrey. Attributes are derived from the Engineering Operations Bridge Inventory.  Notable attributes include construction type and the presence and material of sidewalks and tire railings on either side of the bridge.  Bridge sidewalks are treated as part of the bridge structure for maintenance purposes and are therefore excluded from the Sidewalks feature class.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#trnWinterMaintenanceRoutes"><hr color="#000066"></a>
+       <span class="txtBodyBold">Winter Maintenance Routes</span>
+
+       <p>Maintained by: Engineering Operations</p>
+
+       <p>Description: Type of salt, sand, brine or plough vehicle that operates on a road as part of first or second priority winter maintenance.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+
+<!--   UTILITIES  -->
+<!--   NEW LAYER  -->
+       <a name="#drn200YrFloodPlain"><hr color="#000066"></a>
+       <span class="txtBodyBold">200 Year Flood Plain</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: The area that can be expected to flood, on average, once every 200 years. This is called
+       the 200-year flood and can occur at any time in any given year. The indicated flood limit may be exceeded
+       and portions of the floodplain can flood more frequently. The delineation of the flood plain is estimated
+       by the BC Ministry of Sustainable Resource Management.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#drnBasins"><hr color="#000066"></a>
+       <span class="txtBodyBold">Drainage Basins</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Grated openings to collect surface runoff.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#drnCasingsAndSleeves"><hr color="#000066"></a>
+       <span class="txtBodyBold">Drainage Casings and Sleeves</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Protective metal casing around a main.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#drnDetentionPonds"><hr color="#000066"></a>
+       <span class="txtBodyBold">Drainage Detention Ponds</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: A man-made pond providing storage of stormwater drainage in order to control the rate of outflow
+       or discharge.  The pond can be "wet" where a minimum depth of water is maintained year round or "dry" where the
+       pond is empty between rainstorms and can function as open spaces for other uses.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#drnDevices"><hr color="#000066"></a>
+       <span class="txtBodyBold">Drainage Devices</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Drainage elements that are along a main or open channel that regulate, control or facilitate flow of storm water. Some devices, such as Caps and Cleanouts, are for access/cleaning/investigative purposes only.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#drnDitches"><hr color="#000066"></a>
+       <span class="txtBodyBold">Drainage Ditches</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Small to moderate depressions created to channel drainage water.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#drnDrivewayCulverts"><hr color="#000066"></a>
+       <span class="txtBodyBold">Drainage Driveway Culverts</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Pipe crossing in a ditch to allow driveway access onto a property.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#drnErosionProtectionWorks"><hr color="#000066"></a>
+       <span class="txtBodyBold">Drainage Erosion Protection Works</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description:  Locations where various captial works projects have taken place to prevent erosion of stream banks. This layers also indicates where erosion sites have been identified where future works may occur. Erosion protection can occur on a bank  or stream bed. </p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#drnFishClassifications"><hr color="#000066"></a>
+       <span class="txtBodyBold">Fish Classifications</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Classification of an open water course indicating its value as fish habitat.
+       <br>Classes A and A(O) denote year round presence of salmonid species and healthy creek habitat.
+       <br>Class B indicates streams and creeks that provide food and nutrients to downstream watercourses,
+       but do not support fish.
+       <br>Class C are typically ditches with insignificant food and nutrient input where fish are not present.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#drnFloodControl"><hr color="#000066"></a>
+       <span class="txtBodyBold">Drainage Flood Control</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description:  Features that control the flow of stormwater during peak rain periods.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#drnFlowArrows"><hr color="#000066"></a>
+       <span class="txtBodyBold">Drainage Flow Arrows</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Direction of storm water flow in the storm sewer system.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#drnGrillages"><hr color="#000066"></a>
+       <span class="txtBodyBold">Drainage Grillages</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: A protective device on a headwall in order to stop debris from entering the drainage system via a pipe.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#drnLaterals"><hr color="#000066"></a>
+       <span class="txtBodyBold">Drainage Laterals</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Pipes connecting the City storm sewer main to an inlet device, such as a Catch or Lawn Basin.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#drnMains"><hr color="#000066"></a>
+       <span class="txtBodyBold">Drainage Mains</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Underground storm sewer pipes including roadway culvert crossings. (Offset markings are in metres)</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#drnMajorCatchments"><hr color="#000066"></a>
+       <span class="txtBodyBold">Drainage Major Catchments</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Tributary drainage boundaries for major creeks and watersheds. These boundaries are based on ground
+       topography and the service areas of the storm sewer pipe system.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#drnManholes"><hr color="#000066"></a>
+       <span class="txtBodyBold">Drainage Manholes</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Ground surface access hatch to inspect and maintain storm sewer pipes.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#drnMonitoringStations"><hr color="#000066"></a>
+       <span class="txtBodyBold">Drainage Monitoring Stations</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Devices used for the measurement of rainfall, water quality, water depth and water flow. </p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="drnMainOffsets"><hr color="#000066"></a>
+       <span class="txtBodyBold">Drainage Main Offsets</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Distance (in metres) between the drainage main and some legal lines, commonly the property line.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#drnPumpStations"><hr color="#000066"></a>
+       <span class="txtBodyBold">Drainage Pump Stations</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Facilities that pump collected stormwater back into the hydrologic system.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#drnServiceConnections"><hr color="#000066"></a>
+       <span class="txtBodyBold">Drainage Service Connections</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Service pipes connecting the City storm sewer main to a private property.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#drnSHIMCrossSections"><hr color="#000066"></a>
+       <span class="txtBodyBold">SHIM - Cross Sections</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Indicates location of channel cross sections collected from Sensitive Habitat Inventory Mapping (SHIM). </p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#drnSHIMPoints"><hr color="#000066"></a>
+       <span class="txtBodyBold">SHIM - Points</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Areas of interest and data collection points for Sensitive Habitat Inventory Mapping (SHIM). </p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#drnSHIMStreams"><hr color="#000066"></a>
+       <span class="txtBodyBold">SHIM - Streams</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Waterways included in Sensitive Habitat Inventory Mapping (SHIM). </p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#drnSubCatchments"><hr color="#000066"></a>
+       <span class="txtBodyBold">Drainage Sub Catchments</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Defined geographic limits of the sub-drainage areas which form the Major Drainage Catchments.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#drnWaterBodies"><hr color="#000066"></a>
+       <span class="txtBodyBold">Drainage Water Bodies</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Features depicting water bodies associated with Drainage activities, such as small Lakes, Wetlands and Forebays (for Pump Stations), excluding Detention Ponds.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+ <!--   NEW LAYER  -->
+       <a name="#drnWatercourses"><hr color="#000066"></a>
+       <span class="txtBodyBold">Drainage Watercourses</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Open drainage channels which include creeks and rivers.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+ <!--   NEW LAYER  -->
+       <a name="#drnWhiteRockLines"><hr color="#000066"></a>
+       <span class="txtBodyBold">Drainage White Rock Lines</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Underground storm sewer pipes belonging to the City of White Rock. </p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#drnWhiteRockNodes"><hr color="#000066"></a>
+       <span class="txtBodyBold">Drainage White Rock Nodes</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Ground surface access hatch to inspect and maintain storm sewer pipes belonging to the City of White Rock.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#sanCasingsAndSleeves"><hr color="#000066"></a>
+       <span class="txtBodyBold">Sanitary Casings and Sleeves</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Protective metal casing around a main.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#sanCatchments"><hr color="#000066"></a>
+       <span class="txtBodyBold">Sanitary Catchments</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Areas serviced by a sewer main or a system of sewer mains or a sanitary lift station.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#sanChambers"><hr color="#000066"></a>
+       <span class="txtBodyBold">Sanitary Chambers</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: End point of a lateral connection at the property line for the purpose of inspection.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#sanFlowArrows"><hr color="#000066"></a>
+       <span class="txtBodyBold">Sanitary Flow Arrows</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Direction of the sewage flow in the sewer.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#sanFlowSystemNodes"><hr color="#000066"></a>
+       <span class="txtBodyBold">Sanitary Flow System Nodes</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: N/A</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#sanGVRDFraserSewerArea"><hr color="#000066"></a>
+       <span class="txtBodyBold">GVRD Fraser Sewer Area</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: The servicing boundary in which the GVRD will accept sanitary sewerage to GVRD Waste Water Treatment Plants.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#sanLaterals"><hr color="#000066"></a>
+       <span class="txtBodyBold">Sanitary Laterals</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Service pipes from the City sewer main to the property line of the property being served.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#sanLiftStations"><hr color="#000066"></a>
+       <span class="txtBodyBold">Sanitary Lift Stations</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Lift Stations pump sewage collected at a lower elevation to a higher elevation.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#sanMains"><hr color="#000066"></a>
+       <span class="txtBodyBold">Sanitary Mains</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Underground sanitary sewer pipes. City sewer mains carry sewage flow from individual property
+       connections to a general collection area, such as a treatment plant.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#sanManholes"><hr color="#000066"></a>
+       <span class="txtBodyBold">Sanitary Manholes</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Manholes are underground access structures along sanitary mains for the purpose of accessing
+       and maintaining the sanitary mains.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#sanNorthGrandviewInterceptor"><hr color="#000066"></a>
+       <span class="txtBodyBold">N.G.I. Phase 1 and 2 - Proposed - CONFIDENTIAL</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: CONFIDENTIAL Proposed interceptor main.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#sanNodes"><hr color="#000066"></a>
+       <span class="txtBodyBold">Sanitary Nodes</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: N/A</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#sanMainOffsets"><hr color="#000066"></a>
+       <span class="txtBodyBold">Sanitary Main Offsets</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Distance (in metres) between the sanitary main and some legal lines, commonly the property line.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#sanProjectLabels"><hr color="#000066"></a>
+       <span class="txtBodyBold">Sanitary Project Labels</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: </p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#sanValves"><hr color="#000066"></a>
+       <span class="txtBodyBold">Sanitary Valves</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Points that control sewage flow.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#utiBCHydroLines"><hr color="#000066"></a>
+       <span class="txtBodyBold">BC Hydro Lines</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: High voltage tranmission wires transporting electricity (three types: duct bank lines, underground primary and underground secondary), which are owned by BC Hydro.  This information was shared by BC Hydro through the Integrated Cadastral Information Society (ICIS) and is imported once a year in May.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#utiCapitalConstruction"><hr color="#000066"></a>
+       <span class="txtBodyBold">Capital Construction (year)</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Areas of major infrastructure projects being completed by the City of Surrey in the indicated year</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#utiMethaneLines"><hr color="#000066"></a>
+       <span class="txtBodyBold">Sanitary Methane Lines</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Gas lines connected to Port Mann Landfill to remove methane build up. </p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#utiOilPipelines"><hr color="#000066"></a>
+       <span class="txtBodyBold">Oil Pipelines</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: General location of the Trans Mountain Pipeline.  Owned and operated by Kinder Morgan Canada. This information was shared by Kinder Morgan through the Integrated Cadastral Information Society (ICIS) and is imported once a year in May.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#utiTelecomDistributionLines"><hr color="#000066"></a>
+       <span class="txtBodyBold">Telecom Distribution Lines</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Underground lines to convey cable signals, owned and operated by Telus or Shaw. This information was shared by both Telus and Shaw through the Integrated Cadastral Information Society (ICIS) and is imported once a year in May.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#utiTenYearPlan"><hr color="#000066"></a>
+       <span class="txtBodyBold">Ten Year Plan</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: The Ten Year Plan identifies all of the Municipal Engineering works (Road, Drainage, Water and Sewer)
+       required to service the current population and the projected growth in population within the next ten years.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#utiTerasenGasMains"><hr color="#000066"></a>
+       <span class="txtBodyBold">Terasen Gas Mains</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Gas mains used to convey natural gas, which are owned and operated by Terasen Inc. This information was shared by Terasen Gas through the Integrated Cadastral Information Society (ICIS) and is imported once a year in May.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#utiWorksyardAreaBoundaries"><hr color="#000066"></a>
+       <span class="txtBodyBold">Worksyard Area Boundaries</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Areas of Surrey maintained/serviced by different sections of the City's works yard crews.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#wtrAssemblies"><hr color="#000066"></a>
+       <span class="txtBodyBold">Water Assemblies</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: A complex device containing many components, such as an Air Valve, Blow Down and Blow Off, used to release air and drain down water mains.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#wtrChambers"><hr color="#000066"></a>
+       <span class="txtBodyBold">Water Chambers</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: A chamber structure containing objects such as a Valve Chamber, Zone Meter, Pressure Reducing or Pressure Sustaining.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+
+<!--   NEW LAYER  -->
+       <a name="#wtrFittings"><hr color="#000066"></a>
+       <span class="txtBodyBold">Water Fittings</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: A device used for the connection of several water mains and may be used to reduce a water main pipe size to a smaller diameter.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#wtrHydrants"><hr color="#000066"></a>
+       <span class="txtBodyBold">Water Hydrants</span>
+
+       <p>Maintained by: GIS Section, OPERATING_STATUS attribute maintained by Engineering Operations</p>
+
+       <p>Description: An outlet from a water main in which a hose can be attached for fire-fighting purposes.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#wtrHydrantConnections"><hr color="#000066"></a>
+       <span class="txtBodyBold">Water Hydrant Connections</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: A service connection from main to hydrant, typically 150mm in diameter.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#wtrIntersectionDetails"><hr color="#000066"></a>
+       <span class="txtBodyBold">Water Intersection Details</span>
+
+       <p>Maintained by: Legacy Data; Reference Only</p>
+
+       <p>Description: Reference numbers to hard copy sketches of the water distribution at selected intersections available at
+       the GIS Section, Engineering Planning and Engineering Operations. Data are no longer maintained in this manner and may now
+       be found through links to As Built drawings on COSMOS, as well as attribute information of geographic features, such as Chambers.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#wtrMains"><hr color="#000066"></a>
+       <span class="txtBodyBold">Water Mains</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: A pipe (underground) used to convey potable water.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#wtrMainOffsets"><hr color="#000066"></a>
+       <span class="txtBodyBold">Water Main Offsets</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Distance (in metres) between the water main and some legal lines, commonly the property line.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#wtrMeters"><hr color="#000066"></a>
+       <span class="txtBodyBold">Water Meters</span>
+
+       <p>Maintained by: GIS Section, Engineering Planning and Taxes</p>
+
+       <p>Description: Devices used to measure the amount of water that flows through water connections.  This layer is a spatial representation of data stored in the City's taxation system.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#wtrMetersProposed"><hr color="#000066"></a>
+       <span class="txtBodyBold">Water Meters - Proposed</span>
+
+       <p>Maintained by: GIS Section, Engineering Planning and Taxes</p>
+
+       <p>Description: A spatial representation of Single Family Dwellngs that have final plumbing complete and have been sent to a
+       contractor for a new water meter install.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+
+<!--   NEW LAYER  -->
+       <a name="#wtrPipeBridges"><hr color="#000066"></a>
+       <span class="txtBodyBold">Water Pipe Bridges</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description:  Point layer to indicate where a main pipe travels above ground over another feature, such as a road or creek. </p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#wtrPipeProtection"><hr color="#000066"></a>
+       <span class="txtBodyBold">Water Pipe Protection</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Protective casing, encasement, cover or sleeve around a main. </p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#wtrPressureZones"><hr color="#000066"></a>
+       <span class="txtBodyBold">Water Pressure Zones</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: Areas of the water distribution system grouped by the pressure setting of the system.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#wtrPRVDetails"><hr color="#000066"></a>
+       <span class="txtBodyBold">Water PRV Details</span>
+
+       <p>Maintained by: Legacy Data; Reference Only</p>
+
+       <p>Description: Reference numbers to hard copy sketches of the water distribution at Pressure Reducing Valve
+       locations available at the GIS Section, Engineering Planning and Engineering Operations. Data are no longer
+       maintained in this manner and may now be found through links to As Built drawings on COSMOS, as well as attribute
+       information of geographic features, such as Chambers.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#wtrSamplingStations"><hr color="#000066"></a>
+       <span class="txtBodyBold">Water Sampling Stations</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: A device used to measure water quality as it traverses a water main.
+</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#wtrServiceConnections"><hr color="#000066"></a>
+       <span class="txtBodyBold">Water Service Connections</span>
+
+       <p>Maintained by: GIS Section, OPERATING_STATUS attribute maintained by Engineering Operations</p>
+
+       <p>Description: A service pipe used to deliver potable water from the water main to the property line of the property
+       being serviced.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#wtrServiceConnectionOffsets"><hr color="#000066"></a>
+       <span class="txtBodyBold">Water Service Connection Offsets</span>
+
+       <p>Maintained by: GIS Section</p>
+
+       <p>Description: The distance (in metres) between the water connection and a legal boundary line, typically, a property line.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+ 	    <a name="#wtrUtilityFacilities"><hr color="#000066"></a>
+        <span class="txtBodyBold">Water Utility Facilities</span>
+
+        <p>Maintained by: GIS Section, OPERATING_STATUS attribute maintained by Engineering Operations</p>
+
+        <p>Description: Various facilities to withdraw potable water from groundwater sources (Wells), to temporarily store potable water (Reservoirs and Tanks), to pump potable water to a higher pressure (Pump Stations) and to allow water to be distributed (Filling Station).</p>
+
+        <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+        <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#wtrValves"><hr color="#000066"></a>
+       <span class="txtBodyBold">Water Valves</span>
+
+       <p>Maintained by: GIS Section, OPERATING_STATUS attribute maintained by Engineering Operations</p>
+
+       <p>Description: A device for controlling the flow of potable water through a water main.</p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+<!--   NEW LAYER  -->
+       <a name="#wtrValveChamberDetails"><hr color="#000066"></a>
+       <span class="txtBodyBold">Water Valve Chamber Details</span>
+
+       <p>Maintained by: Legacy Data; Reference Only</p>
+
+       <p>Description: Description: Description: Reference numbers to hard copy sketches of the water distribution at Valve Chamber locations available at the GIS Section, Engineering Planning and Engineering Operations. Data are no longer maintained in this manner and may now be found through links to As Built drawings on COSMOS, as well as attribute information of geographic features, such as Chambers. </p>
+
+       <p><a href="JavaScript:openFeedback();"><font style="color:#0000ff;text-decoration:none"></font></a></p>
+
+       <center><a href="#TOC"><font style="color:#0000ff;text-decoration:none">Move up to Index</font></a></center>
+
+    </td>
+  </tr>
+</table>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a66d93e9796b391c',t:'MTc5Njc1MTg2Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a66d93e9796b391c',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

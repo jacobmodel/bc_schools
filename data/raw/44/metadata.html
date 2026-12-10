@@ -1,0 +1,587 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="GEOweb is the North Vancouver District's GIS Website; Spatial Applications and Open Data">
+    <meta name="author" content="Andrew Durnin">
+    <link rel="shortcut icon" href="../assets/ico/favicon.ico">
+
+    <title>GEOweb Open Data | Metadata | North Vancouver District's GIS Website</title>
+
+    <!-- Bootstrap core CSS -->
+    <link href="../css/bootstrap-min.css" rel="stylesheet">
+
+    <!-- Custom styles for this template -->
+    <link href="../css/screen.css" rel="stylesheet">
+
+    <!-- Custom styles for this template -->
+    <link href="../css/custom.css" rel="stylesheet">
+
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+      <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+      <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+
+	    <script type="text/javascript" src="//fast.fonts.net/jsapi/b93d38e4-e6ea-4521-adda-16b0df85e3e9.js"></script>
+</head>
+
+<body class="page-filedownloads">
+    <nav class="navbar navbar-default navbar-static-top" role="navigation">
+        <div class="nav-gw">
+            <div class="container">
+                <div class="navbar-header">
+                  <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                  </button>
+                  <a class="logo logo_small pull-left" title="DNV.org" href="http://www.dnv.org">DNV.org</a>
+                  <a class="navbar-brand" href="../index.html">GEO<span>web</span></a>
+                </div>
+                <div class="navbar-collapse collapse">
+                  <ul class="nav navbar-nav navbar-right">
+                    <!--<li><a href="#" data-toggle="modal" data-target="#feedbackModal">Feedback</a></li>-->
+                    <li><a href="#" data-toggle="modal" data-target="#aboutModal">About</a></li>
+                    <li><a href="#" data-toggle="modal" data-target="#legalModal">Legal</a></li>
+                  </ul>
+                </div><!--/.navbar-collapse -->
+            </div>
+        </div><!--/.nav-gw -->
+    </nav>
+
+    <!-- FEEDBACK MODAL -->
+	<div class="modal fade" id="feedbackModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+
+	  <div class="modal-dialog modal-lg">
+	    <div class="modal-content">
+	      <div class="modal-header">
+	        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+	        <h3 class="modal-title" id="myModalLabel">FEEDBACK</h3>
+	      </div>
+	      <div class="modal-body">
+                <div id="feedback_form_container">
+
+	                <form class="form-horizontal" id="form-feedback" role="form" method="post"> <!-- Submit action is handled by the validation javascript above -->
+
+                        <legend><h4>Contact Information</h4></legend>
+                        <div class="form-group">
+	                        <label for="frm-email" class="control-label col-sm-2">Email:</label>
+	                    	<div class="col-sm-10">
+	                    		<input type="email" id="frm-email" name="user-email" class="required email form-control"><span id="error_email"></span>
+	                    	</div>
+	                    </div>
+	                    <div class="form-group">
+	                        <label for="frm-name" class="control-label col-sm-2">Name:</label>
+	                    	<div class="col-sm-10">
+	                    		<input type="text" id="frm-name" name="user-name" class="required form-control"><span id="error_name"></span>
+	                    	</div>
+	                    </div>
+
+		                <legend><h4>Feedback Topic</h4><span id="error_topic"></span></legend>
+                        <label class="required radio-inline"><input type="radio" value="Comment" name="feedback-reason" checked="checked">Comment</label>
+                        <label class="required radio-inline"><input type="radio" value="Question" name="feedback-reason">Question</label>
+                        <label class="required radio-inline"><input type="radio" value="Help" name="feedback-reason">Help</label>
+                        <label class="required radio-inline"><input type="radio" value="Bug" name="feedback-reason">Bug</label>
+
+		                <legend><h4>Comments</h4><span id="error_comments"></span></legend>
+	                	<div class="form-group">
+		                    <textarea rows="10" name="user-comments" class="required form-control" id="user-comments" type="textarea" placeholder="We look forward to hearing from you..."></textarea>
+    					</div>
+
+	                    <button type="submit" class="btn btn-success btn-lg center-block" id="submit_button">Submit Feedback</button>
+
+	                </form>
+
+                </div> <!-- end feedback_form_container, which is replaced via jquery -->
+	      </div>
+	      <div class="modal-footer">
+	        <button type="button" class="btn btn-primary" data-dismiss="modal">Close</button>
+	        <!--<button type="button" class="btn btn-primary">Save changes</button>-->
+	      </div>
+	    </div>
+	  </div>
+	</div>
+
+    <!-- ABOUT MODAL -->
+	<div class="modal fade" id="aboutModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+	  <div class="modal-dialog modal-lg">
+	    <div class="modal-content">
+	      <div class="modal-header">
+	        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+	        <h3 class="modal-title" id="myModalLabel">ABOUT <span class="brand-gw">GEOweb</span></h3>
+	      </div>
+	      <div class="modal-body">
+	        <h4>Welcome</h4>
+	        <p>Welcome to GEOweb, the District of North Vancouver’s GIS website.</p>
+	        <p>
+	        	This website was made specifically for the public to provide access to mapping, land, environmental, zoning, building and other
+	        	valuable information that is stored in the District’s geographic information system, or GIS.
+	        </p>
+	        <p>Our mission is to provide as much information where possible to our community through an intuitive interface meant to empower, educate, and inform our users.</p>
+	        <p>
+	        	This website and its applications were designed and developed internally by the GIS and IT Departments at the District of North Vancouver, B.C. We’ve incorporated the latest
+	        	in GIS and web technologies and made every attempt to improve the way our citizens access information. We will endeavour to improve and enhance the applications, tools,
+	        	and information available on GEOweb.
+	        </p>
+	        <h4>Content</h4>
+	        <p>
+	        	The District of North Vancouver’s geographic information system (GIS) holds a wide variety of valuable information. GEOweb provides public access to the
+	        	District’s GIS. Through this website you can access a wealth or maps, data, and other information pertaining to your property, your neighbourhood,
+	        	and your community.
+	        </p>
+	        <p>
+	        	Using GEOweb you can:
+	        	<ul>
+	        		<li>View hundreds of maps</li>
+                    <li>Download over 170 free data sets in many formats, all under our Open Data license</li>
+                    <li>Use special applications to extract information on your property and community</li>
+                    <li>Access aerial photos dating back to 1992</li>
+                    <li>View over 25,000 engineering drawings and legal plans</li>
+                    <li>...and more</li>
+	        	</ul>
+	        </p>
+	        <p>The GIS Department will continually enhance GEOweb by adding new information when it becomes available.</p>
+	        <h4>Technology</h4>
+	        <p>
+            	The District of North Vancouver’s geographic information system (GIS) is primarily built using the latest version of Esri’s
+                ArcGIS software. The system is highly centralized and resides on six servers.
+            </p>
+			<p>
+				GEOweb was built using a variety of evolving technologies, including a combination of HTML, Flash, and Javascript, plus frameworks such as
+				Bootstrap, AngularJS, and Leaflet. The mapping applications were originally developed using Esri's Flex API, however we're in the process
+				of moving them to HTML5 to provide an improved user experience and device independence.
+            </p>
+            <p>Information is maintained as required and all products are refreshed each week using automated routines.</p>
+            <p>
+            	Version 1.0 of GEOweb was originally launched in June 2001; Version 2.0 in December 2009. This, version 3.0, was launched in July 2014 and marks
+            	the beginning of our transition to device independent, standards-based online services.
+            </p>
+	      </div>
+	      <div class="modal-footer">
+	        <button type="button" class="btn btn-primary" data-dismiss="modal">Close</button>
+	      </div>
+	    </div>
+	  </div>
+	</div>
+
+	<!-- LEGAL MODAL -->
+	<div class="modal fade" id="legalModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+	  <div class="modal-dialog modal-lg">
+	    <div class="modal-content">
+	      <div class="modal-header">
+	        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+	        <h3 class="modal-title" id="myModalLabel">TERMS AND CONDITIONS OF USE</h3>
+	      </div>
+	      <div class="modal-body">
+	        <h4>Open Government License</h4>
+	        <p>
+	        	<em>
+	        		This licence is based on <a href="http://www.data.gov.bc.ca/local/dbc/docs/license/OGL-vbc2.0.pdf" target="_blank">Version 2 of the Open Government License - British Columbia</a>,
+	        		which was developed through public consultation and a collaborative effort by provincial and federal government. The only substantive changes in this licence
+	        		are to replace direct references to the Province of British Columbia with the District of North Vancouver.
+	        	</em>
+	        </p>
+	        <p>
+	        	The District of North Vancouver publishes open data under the terms of the Open Government Licence - North Vancouver. You are
+	        	encouraged to use the Information that is available under this licence with only a few conditions.
+	        </p>
+	        <h5>Using Information under this licence</h5>
+	        <ol>
+	        	<li>Use of any Information indicates your acceptance of the terms below.</li>
+	        	<li>The Information Provider grants you a worldwide, royalty-free, perpetual, non-exclusive licence to use the Information,
+	        		including for commercial purposes, subject to the terms below.</li>
+	        	<h6>You are free to:</h6>
+	        	<li>Copy, modify, publish, translate, adapt, distribute or otherwise use the Information in any medium, mode or format for any lawful purpose.</li>
+	        	<h6>You must, where you do any of the above:</h6>
+	        	<li>
+	        		<p>Acknowledge the source of the Information by including any attribution statement specified by the Information Provider(s) and, where possible, provide a link to this licence.</p>
+	        		<p>If the Information Provider does not provide a specific attribution statement, or if you are using Information from several Information Providers and multiple attributions are not practical for your product or application, you must use the following attribution statement:</p>
+	        		<p>“Contains information licensed under the Open Government Licence - North Vancouver.”</p>
+	        	</li>
+	        	<li>
+	        		The terms of this licence are important, and if you fail to comply with any of them, the rights granted to you under this licence,
+	        		or any similar licence granted by the Information Provider, will end automatically.
+	        	</li>
+	        	<h6>Exemptions</h6>
+	        	<li>This licence does not grant you any right to use:
+	        		<ol class="list-alpha">
+	        			<li>Personal Information;</li>
+	        			<li>Information or Records not accessible under the Freedom of Information and Protection of Privacy Act (B.C.);</li>
+	        			<li>third party rights the Information Provider is not authorized to licence; </li>
+	        			<li>the names, crests, logos, or other official marks of the Information Provider; and</li>
+	        			<li>Information subject to other intellectual property rights, including patents, trade-marks and official marks.</li>
+	        		</ol>
+	        	</li>
+	        	<h6>Non-endorsement</h6>
+	        	<li>This licence does not grant you any right to use the Information in a way that suggests any official status or that the Information Provider endorses
+	        		you or your use of the Information.</li>
+	        	<h6>No warranty</h6>
+	        	<li>The Information is licensed "as is", and the Information Provider excludes all representations, warranties, obligations, and liabilities, whether
+	        		express or implied, to the maximum extent permitted by law.</li>
+	        	<li>The Information Provider is not liable for any errors or omissions in the Information, and will not under any circumstances be liable for any direct,
+	        		indirect, special, incidental, consequential, or other loss, injury or damage caused by its use or otherwise arising in connection with this licence
+	        		or the Information, even if specifically advised of the possibility of such loss, injury or damage.
+				</li>
+				<h6>Governing Law</h6>
+				<li>This licence is governed by the laws of the province of British Columbia and the applicable laws of Canada.</li>
+				<li>Legal proceedings related to this licence may only be brought in the courts of British Columbia.</li>
+				<h6>Definitions</h6>
+				<li>In this licence, the terms below have the following meanings:
+					<dl class="dl-horizontal">
+						<dt>Information</dt>
+						<dd>means information resources or Records protected by copyright or other information or Records that is are offered for use under the terms of this licence.</dd>
+						<dt>Information Provider</dt>
+						<dd>means The District of North Vancouver.</dd>
+						<dt>Personal Information</dt>
+						<dd>has the meaning set out in Schedule 1 of the Freedom of Information and Protection of Privacy Act (B.C.).</dd>
+						<dt>Records</dt>
+						<dd>has the meaning set out in section 29 of the Interpretation Act (B.C.).</dd>
+						<dt>You</dt>
+						<dd>means the natural or legal person, or body of persons corporate or incorporate, acquiring rights under this licence.</dd>
+					</dl>
+				</li>
+				<h6>Versioning</h6>
+				<li>This is version 2.0 of the Open Government Licence for District of North Vancouver Information. The Information Provider may make changes
+					to the terms of this licence from time to time and issue a new version of the licence. Your use of the Information will be governed by the
+					terms of the licence in force as of the date you accessed the information.</li>
+	        </ol>
+	      </div>
+	      <div class="modal-footer">
+	        <button type="button" class="btn btn-primary" data-dismiss="modal">Close</button>
+	        <!--<button type="button" class="btn btn-primary">Save changes</button>-->
+	      </div>
+	    </div>
+	  </div>
+	</div>
+
+	<div class="nav-crumbs">
+  		<div class="container">
+  			<div class="row">
+	  			<ol class="breadcrumb">
+	  				<li><a href="index.php">Open Data</a></li>
+	  				<li>School Catchment Areas Metadata</li>
+	  			</ol>
+	  		</div>
+  		</div>
+  	</div>
+	<div class="container">
+        <h3>
+        	Metadata for School Catchment Areas        </h3>
+		<div class="row">
+			<div class="col-md-12">
+				<div class="panel panel-default">
+					<div class="panel-heading"><h4>Identification</h4></div>
+					<div class="panel-body">
+						<dl class="dl-horizontal">
+							<dt>File Name</dt>
+							<dd>
+								RegSchoolCatchmentAreas							</dd>
+							<dt>Feature Dataset</dt>
+							<dd>Regulatory Areas</dd>
+							<dt>Ownership</dt>
+							<dd>
+								District of North Vancouver<br />
+	                        	355 West Queens Road, North Vancouver, BC, Canada, V7N 4N5	                        </dd>
+						</dl>
+					</div>
+				</div>
+			</div> <!-- /col-md-12 -->
+		</div> <!-- /row -->
+		<div class="row"> <!-- 6 and 6 -->
+			<div class="col-md-6">
+				<div class="panel panel-default">
+					<div class="panel-heading"><h4>Spatial</h4></div>
+					<div class="panel-body">
+						<dl class="dl-horizontal">
+							<dt>Extents</dt>
+							<dd>
+								<img src='../assets/img/dataextent_dnvcnv.png' alt='Covers the District & City of North Vancouver' class='img-responsive map-extents'>							</dd>
+							<dt>Coverage</dt>
+							<dd>
+								<strong>West:</strong>
+								Not Applicable <br>
+		                    <strong>East:</strong>
+								Not Applicable <br>
+		                    <strong>South:</strong>
+								Not Applicable <br>
+		                    <strong>North:</strong>
+								Not Applicable							</dd>
+							<dt>Coordinate System</dt>
+							<dd>
+								Not Applicable							</dd>
+							<dt>Projection</dt>
+							<dd>
+								Not Applicable							</dd>
+						</dl>
+					</div>
+				</div>
+			</div>
+
+			<div class="col-md-6">
+				<div class="panel panel-default">
+					<div class="panel-heading"><h4>File Properties</h4></div>
+					<div class="panel-body">
+						<dl class="dl-horizontal">
+							<dt>Data Type</dt>
+							<dd>Feature Class</dd>
+							<dt>Data Format</dt>
+							<dd>ESRI Enterprise SDE</dd>
+							<dt>Geometry Type</dt>
+							<dd>
+								Not Applicable							</dd>
+							<!-- 
+							<dt>Number of Records</dt>
+							<dd>
+								Not Applicable							</dd>
+							-->
+							<dt>Topology</dt>
+							<dd>
+								Not Applicable							</dd>
+							<dt>Spatial Index</dt>
+							<dd>
+								Not Applicable							</dd>
+							<dt>Linear Referencing</dt>
+							<dd>
+								Not Applicable							</dd>
+						</dl>
+					</div>
+				</div>
+			</div>
+		</div> <!-- /row -->
+		<div class="row">
+			<div class="col-md-12">
+				<div class="panel panel-default">
+					<div class="panel-heading"><h4>History</h4></div>
+					<div class="panel-body">
+						<dl class="dl-horizontal">
+							<dt>Date Posted to GIS:</dt>
+							<dd>
+								1999							</dd>
+
+							<ul class="list-group">
+								<li class="list-group-item">
+											                                	<strong>1999: </strong>
+		                                	School catchments were digitized from marked-up maps as supplied by North Vancouver School District.  Catchment areas and boundaries are defined by the School District and digitized into the GIS at the parcel level.			                        								</li>
+																	<li class="list-group-item">
+		                                <strong>2012: </strong>
+		                                School catchment updates were provided by the North Vancouver School District.									</li>
+															</ul>
+						</dl>
+					</div>
+				</div>
+			</div>
+		</div> <!-- /row -->
+		<div class="row">
+			<div class="col-md-12">
+				<div class="panel panel-default">
+					<div class="panel-heading"><h4>Quality</h4></div>
+					<div class="panel-body">
+						<dl class="dl-horizontal">
+							<dt>Accuracy</dt>
+							<dd>
+															</dd>
+							<dt>Completeness</dt>
+							<dd>
+																	<div>
+	                                    <ul class="list-unstyled">
+	                                        <li>Spatial information is known to be complete, expected to be complete or very close to complete.</li>
+	                                    		                                                <li>
+	                                                    There are no schools in the alpine region.	                                                </li>
+	                                        	                                   </ul>
+	                                </div>
+														</dd>
+						</dl>
+					</div>
+				</div>
+			</div>
+		</div> <!-- /row -->
+		<div class="row">
+			<div class="col-md-12">
+				<div class="panel panel-default">
+					<div class="panel-heading"><h4>Maintenance</h4></div>
+					<div class="panel-body">
+						<p>The North Vancouver School District submits a marked-up map to the GIS department.  The School Catchment Areas are adjusted in the GIS as required.</p>
+					</div>
+				</div>
+			</div>
+		</div> <!-- /row -->
+		<div class="row">
+			<div class="col-md-12">
+				<div class="panel panel-default">
+					<div class="panel-heading"><h4>Supporting Documentation</h4></div>
+					<div class="panel-body">
+						<dl class="dl-horizontal">
+							<dt>Data Dictionary</dt>
+							<dd>
+								Not Applicable							</dd>
+							<dt>Relationships</dt>
+							<dd>
+								Not Applicable							</dd>
+							<dt>Rights</dt>
+							<!-- <dd><a class="textlink termsofuse" href="../ancillary/site-legal.html?height=555&width=750&modal=true">Terms and Conditions of Use</a></dd> -->
+                            <dd><a href="#" class="textlink termsofuse" data-toggle="modal" data-target="#legalModal">Terms and Conditions of Use</a></dd>
+						</dl>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+   <footer>
+        <div id="footer" class="page-footer">
+            <div class="container">
+                <div class="footer-column first">
+                    <div class="region region-footer-first">
+                        <div id="block-views-footer-neighbourhoods-block" class="block block-views">
+                            <div class="content">
+                                <div class="view view-footer-neighbourhoods view-id-footer_neighbourhoods view-display-id-block view-dom-id-77cbd748094c51e9b70ae382006c87a2">
+                                    <div class="view-header">
+                                        <h2 style="text-transform: none;">In your neighbourhood</h2>
+                                    </div>
+                                    <div class="view-content">
+                                        <ul class="column-list">
+                                            <li class="views-row views-row-1 views-row-odd views-row-first">
+                                                <div class="views-field views-field-title">
+                                                    <span class="field-content"><a href="http://www.dnv.org/programs-and-services/deep-cove">Deep Cove</a></span>
+                                                </div>
+                                            </li>
+                                            <li class="views-row views-row-2 views-row-even">
+                                                <div class="views-field views-field-title">
+                                                    <span class="field-content"><a href="http://www.dnv.org/programs-and-services/delbrook/upper-lonsdale">Delbrook / Upper Lonsdale</a></span>
+                                                </div>
+                                            </li>
+                                            <li class="views-row views-row-3 views-row-odd">
+                                                <div class="views-field views-field-title">
+                                                    <span class="field-content"><a href="http://www.dnv.org/programs-and-services/lower-capilano/marine">Lower Capilano /  Marine</a></span>
+                                                </div>
+                                            </li>
+                                            <li class="views-row views-row-4 views-row-even">
+                                                <div class="views-field views-field-title">
+                                                    <span class="field-content"><a href="http://www.dnv.org/programs-and-services/lower-lynn">Lower Lynn</a></span>
+                                                </div>
+                                            </li>
+                                            <li class="views-row views-row-5 views-row-odd">
+                                                <div class="views-field views-field-title">
+                                                    <span class="field-content"><a href="http://www.dnv.org/programs-and-services/lynn-valley">Lynn Valley</a></span>
+                                                </div>
+                                            </li>
+                                            <li class="views-row views-row-6 views-row-even">
+                                                <div class="views-field views-field-title">
+                                                    <span class="field-content"><a href="http://www.dnv.org/programs-and-services/seymour">Seymour</a></span>
+                                                </div>
+                                            </li>
+                                            <li class="views-row views-row-7 views-row-odd views-row-last">
+                                                <div class="views-field views-field-title">
+                                                    <span class="field-content"><a href="http://www.dnv.org/programs-and-services/upper-capilano">Upper Capilano</a></span>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-column second">
+                    <div class="footer-contact">
+                        <h2 style="text-transform: none;">Contact us</h2>
+                        <p>
+                            <span class="text-uppercase">General Information:</span><br>
+                            604-990-2311<br>
+                            <a href="infoweb@dnv.org">infoweb@dnv.org</a><br>
+                        </p>
+                        <p>
+                            <span class="address-line">355 West Queens Road</span>
+                            <span class="address-line">North Vancouver, BC</span>
+                            <span class="address-line">V7N 4N5</span>
+                        </p>
+                        <a class="more-link footer-directory-link" href="http://www.dnv.org/contact-us">Full directory</a>
+                    </div>
+
+                    <div class="footer-social">
+                        <h2 style="text-transform: none;">Follow us</h2>
+                        <ul class="footer-social-links inline-list">
+                            <li><a href="https://twitter.com/nvandistrict" class="icon icon-twitter"><span class="screen-reader">Follow us on Twitter</span></a></li>
+                            <li><a href="https://www.youtube.com/user/NorthVanDistrict" class="icon icon-youtube"><span class="screen-reader">Follow us on Youtube</span></a></li>
+                            <li><a href="https://www.facebook.com/NVanDistrict" class="icon icon-facebook"><span class="screen-reader">Follow us on Facebook</span></a></li>
+                        </ul>
+                        <a class="footer-social-directory more-link footer-directory-link" href="http://www.dnv.org/contact-us/connect-through-social-media">Social Media directory</a>
+                    </div>
+                </div>
+                <div class="footer-column third">
+                    <a href="http://www.dnv.org" class="footer-logo logo stacked">District of North Vancouver</a>
+                    <p class="footer-copyright">&copy; 2015 Corporation of the District of North Vancouver</p>
+                    <ul class="inline-list">
+                        <li><a href="http://www.dnv.org/our-government/our-privacy-statement">Privacy Policy</a></li>
+                        <li><a href="http://www.dnv.org/terms-use">Terms of use</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <!-- /.container, /#footer -->
+    </footer>
+    <!-- Bootstrap core JavaScript
+    ================================================== -->
+    <!-- Placed at the end of the document so the pages load faster -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js"></script>
+	<script type="text/javascript" src="https://ajax.aspnetcdn.com/ajax/jquery.validate/1.9/jquery.validate.min.js"></script>
+
+	<script type="text/javascript">
+
+		//form processing - fires on the click event of the submit button
+		$(function(){
+			//form processing - fires on the click event of the submit button
+			$('#submit_button').click(function(e) {
+				//validate the form
+				$("#form-feedback").validate({
+					//custom placement for the error messages
+					errorPlacement: function(error, element) {
+						if (element.attr("id") == "frm-email") {
+							error.appendTo("#error_email");
+						}
+/*						else if (element.attr("id") == "frm-name") {
+							error.appendTo("#error_name");
+						}
+						else if (element.attr("id") == "frm-dept") {
+							error.appendTo("#error_dept");
+						}
+						else if (element.is(".radio")) {
+							error.appendTo("#error_topic");
+						}
+						else if (element.attr("id") == "user-comments") {
+							error.appendTo("#error_comments");
+						}
+*/						else
+							error.insertAfter(element);
+					},
+					//if everything checks out, process the form
+					submitHandler: function(form) {
+						//read form contents, serialize into a string
+						var data = $("form").serialize();
+						//alert(data);
+						$.post("../assets/scripts/feedback-email.php", data);
+						$('#feedback_form_container').html("<div id='message'></div>");
+						$('#message').html("<h4>Feedback Form Submitted Successfully</h4><p>The GIS department has received your feedback. We will make every effort to reply to you in a timely manner.</p>");
+					}
+				}); //End form validation
+			}); //End click function
+		});
+	</script>
+    <script src="../js/bootstrap.min.js"></script>
+    <!-- Analytics -->
+    <script>
+	  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+	  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+	  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+	  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+	  ga('create', 'UA-3454621-1', 'auto');
+	  ga('send', 'pageview');
+	</script>
+</body>
+</html>

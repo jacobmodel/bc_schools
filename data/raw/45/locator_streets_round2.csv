@@ -1,0 +1,96 @@
+street,score,near_disagreements,untested_m,crossings,lines
+Palmerston Ave,3600,9,0,0,Chartwell / Ridgeview; Chartwell / Westcot; Irwin Park / Chartwell; Irwin Park / Ridgeview; Ridgeview / Westcot; West Bay / Irwin Park
+Ottaburn Rd,3600,9,0,0,Chartwell / Ridgeview; Chartwell / Westcot; Ridgeview / Westcot
+Ottawa Ave,3200,8,0,0,Chartwell / Ridgeview; Chartwell / Westcot; Irwin Park / Chartwell; Irwin Park / Ridgeview; Ridgeview / Westcot; West Bay / Irwin Park
+Bellevue Ave,2400,6,0,0,Irwin Park / Hollyburn; West Bay / Irwin Park
+12th St,2400,6,0,0,Chartwell / Ridgeview; Chartwell / Westcot; Ridgeview / Hollyburn; Ridgeview / Westcot
+Mathers Ave,2400,6,0,0,Irwin Park / Ridgeview; Ridgeview / Westcot; West Bay / Irwin Park
+Renton Pl,2400,6,0,0,Chartwell / Ridgeview; Chartwell / Westcot; Ridgeview / Westcot
+11th Pl,2400,6,0,0,Chartwell / Ridgeview; Chartwell / Westcot; Ridgeview / Westcot
+Rose Cres,2189,5,189,0,Cypress Park / West Bay
+Park Lane,2000,5,0,0,West Bay / Irwin Park
+Sutton Pl,2000,5,0,0,Chartwell / Ridgeview; Chartwell / Westcot; Ridgeview / Westcot
+Renton Rd,2000,5,0,0,Chartwell / Ridgeview; Chartwell / Westcot; Ridgeview / Westcot
+Bayridge Ave,2000,5,0,0,Caulfeild / West Bay; Cypress Park / West Bay
+Sharon Dr,2000,5,0,0,Cypress Park / West Bay
+The Great Trail,1950,0,1200,5,Gleneagles / Eagle Harbour
+Cross Creek Rd,1607,3,257,1,Chartwell / Ridgeview; Chartwell / Westcot
+Lawson Ave,1600,4,0,0,Irwin Park / Ridgeview; Ridgeview / Westcot; West Bay / Irwin Park
+Nepal Cres,1600,4,0,0,Ridgeview / Westcot
+Nepal Pl,1600,4,0,0,Ridgeview / Westcot
+Sharon Pl,1600,4,0,0,Cypress Park / West Bay
+Tyrol Rd,1418,2,618,0,Chartwell / Ridgeview
+Haywood Ave,1200,3,0,0,Irwin Park / Hollyburn; Irwin Park / Ridgeview; Ridgeview / Hollyburn; West Bay / Irwin Park
+28th St,1200,3,0,0,West Bay / Irwin Park
+Mariner Close,1200,3,0,0,Caulfeild / Cypress Park
+The Byway,1200,3,0,0,Caulfeild / Cypress Park
+Water Lane,1200,3,0,0,Caulfeild / Cypress Park
+Clovelly Walk,986,2,186,0,Caulfeild / Cypress Park
+McKenzie Dr,837,2,37,0,Caulfeild / Cypress Park
+Burkehill Rd,801,1,251,1,Caulfeild / Cypress Park; Caulfeild / West Bay; Cypress Park / West Bay
+6th St,800,2,0,0,Westcot / Hollyburn
+mall access,800,2,0,0,Westcot / Hollyburn
+Eden Pl,800,2,0,0,Westcot / Hollyburn
+Duchess Ave,800,2,0,0,Westcot / Hollyburn
+Esquimalt Ave,800,2,0,0,Irwin Park / Hollyburn; Westcot / Hollyburn
+27th St,800,2,0,0,West Bay / Irwin Park
+Taylorwood Pl,800,2,0,0,Westcot / Hollyburn
+Meadfeild Rd,800,2,0,0,Caulfeild / Cypress Park; Eagle Harbour / Caulfeild
+Headland Dr,800,2,0,0,Caulfeild / Cypress Park
+Pitcairn Pl,800,2,0,0,Caulfeild / Cypress Park; Eagle Harbour / Caulfeild; Eagle Harbour / Cypress Park
+The Dale,800,2,0,0,Caulfeild / Cypress Park
+Crossway,800,2,0,0,Caulfeild / Cypress Park
+Decourcy Crt,800,2,0,0,Caulfeild / Cypress Park
+Arthur Erickson Pl,800,2,0,0,Westcot / Hollyburn
+Evelyn Dr,800,2,0,0,Westcot / Hollyburn
+Vista Mews,800,2,0,0,Westcot / Hollyburn
+Falcon Rd,774,0,624,1,Gleneagles / Eagle Harbour
+Westhill Way,662,0,362,2,Irwin Park / Chartwell
+Craigmohr Dr,601,0,301,2,Chartwell / Westcot
+Chippendale Rd,540,0,240,2,Irwin Park / Chartwell; West Bay / Irwin Park
+Greenwood Rd,522,0,372,1,Chartwell / Westcot
+Eyremount Dr,498,0,348,1,Chartwell / Westcot
+Burkeridge Pl,463,1,63,0,Caulfeild / Cypress Park; Caulfeild / West Bay; Cypress Park / West Bay
+St. Andrews Rd,454,0,454,0,Chartwell / Westcot
+Margaree Pl,400,1,0,0,Westcot / Hollyburn
+Netley Pl,400,1,0,0,Ridgeview / Westcot
+Burley Dr,400,1,0,0,Ridgeview / Hollyburn; Ridgeview / Westcot; Westcot / Hollyburn
+Happy Valley Lane,400,1,0,0,Caulfeild / Cypress Park
+The Terrace,400,1,0,0,Eagle Harbour / Caulfeild
+Headland Pl,400,1,0,0,Caulfeild / Cypress Park
+Howe Sound Lane,400,1,0,0,Caulfeild / Cypress Park
+Gulf Pl,400,1,0,0,Caulfeild / Cypress Park; Eagle Harbour / Caulfeild; Eagle Harbour / Cypress Park
+Greentree Rd,400,1,0,0,Eagle Harbour / Caulfeild
+Greenleaf Rd,400,1,0,0,Eagle Harbour / Caulfeild
+Bear Lane,400,1,0,0,Caulfeild / Cypress Park
+Morgan Cres,400,1,0,0,Caulfeild / Cypress Park; Caulfeild / West Bay; Cypress Park / West Bay
+Stone Cres,400,1,0,0,Caulfeild / Cypress Park
+Beacon Lane,400,1,0,0,Caulfeild / Cypress Park
+Willow Creek Rd,400,1,0,0,Caulfeild / Cypress Park
+Burkehill Pl,400,1,0,0,Caulfeild / Cypress Park; Caulfeild / West Bay; Cypress Park / West Bay
+Stone Crt,400,1,0,0,Caulfeild / Cypress Park
+Regency Pl,400,1,0,0,Caulfeild / Cypress Park
+Montiverdi Pl,400,1,0,0,Eagle Harbour / Caulfeild
+Greenleaf Lane,400,1,0,0,Eagle Harbour / Caulfeild
+Groveland Rd,378,0,228,1,Chartwell / Westcot
+Elveden Row,365,0,215,1,Chartwell / Westcot
+Altamont Cres,324,0,174,1,West Bay / Irwin Park
+Condor Pl,314,0,164,1,Gleneagles / Eagle Harbour
+Ballantree Rd,305,0,155,1,Chartwell / Westcot
+Almondel Rd,301,0,151,1,Caulfeild / West Bay
+Fairmile Rd,298,0,148,1,Chartwell / Westcot
+Highland Dr,285,0,135,1,Chartwell / Westcot
+Pyrford Rd,276,0,126,1,Chartwell / Westcot
+King Georges Way,273,0,123,1,Chartwell / Westcot
+Westport Rd,271,0,121,1,Eagle Harbour / Caulfeild
+Boulder Crt,262,0,112,1,Irwin Park / Chartwell
+Skilift Rd,254,0,104,1,Irwin Park / Chartwell
+Tyrol Lane,243,0,93,1,Chartwell / Ridgeview
+Altamont Pl,242,0,92,1,West Bay / Irwin Park
+Craigmohr Pl,229,0,79,1,Chartwell / Westcot
+Cranley Dr,179,0,179,0,Gleneagles / Eagle Harbour
+Nelson Ave,116,0,116,0,Irwin Park / Ridgeview
+Ballantree Pl,100,0,100,0,Chartwell / Westcot
+Tyrol Pl,90,0,90,0,Chartwell / Ridgeview
+Piccadilly North,84,0,84,0,Caulfeild / Cypress Park
+Union Crt,75,0,75,0,Irwin Park / Chartwell
