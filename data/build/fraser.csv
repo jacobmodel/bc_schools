@@ -1,0 +1,1033 @@
+name,city,rank,rank5,trend,rating,rating5,source
+Corpus Christi,Vancouver,1,1,up,10.0,10.0,pdf
+Crofton House,Vancouver,1,1,up,10.0,10.0,pdf
+Our Lady of Mercy,Burnaby,1,1,,10.0,10.0,pdf
+Southpointe Academy,Delta,1,1,,10.0,10.0,pdf
+St Jude's,Vancouver,1,1,,10.0,10.0,pdf
+St. George's,Vancouver,1,1,,10.0,10.0,pdf
+St. Michaels,Burnaby,1,1,down,10.0,10.0,pdf
+Vancouver College,Vancouver,1,1,,10.0,10.0,pdf
+York House,Vancouver,1,1,,10.0,10.0,pdf
+St. Michaels University,Victoria,1,10,,10.0,10.0,pdf
+Southridge,Surrey,1,11,up,10.0,9.9,pdf
+West Point Grey Academy,Vancouver,1,11,,10.0,9.9,pdf
+Westcot,West Vancouver,1,13,,10.0,9.9,pdf
+Holy Cross,Burnaby,1,14,up,10.0,9.9,pdf
+Khalsa Old Yale Road,Surrey,1,15,,10.0,9.8,pdf
+Khalsa Newton,Surrey,1,16,,10.0,9.8,pdf
+Cornerstone Christian Academy,Richmond,1,19,,10.0,9.7,pdf
+Meadowridge,Maple Ridge,1,22,,10.0,9.6,pdf
+Our Lady Of Sorrows,Vancouver,1,22,,10.0,9.6,pdf
+St Catherines,Langley,1,26,up,10.0,9.5,pdf
+John Knox Christian,Burnaby,1,27,up,10.0,9.4,pdf
+St Francis Xavier,Vancouver,1,27,,10.0,9.4,pdf
+Iqra,Surrey,1,29,,10.0,9.4,pdf
+St Anthony of Padua,Vancouver,1,31,up,10.0,9.3,pdf
+Cousteau L'école Francaise Interna'le,North Vancouver,1,38,up,10.0,9.2,pdf
+Immaculate Conception,Vancouver,1,47,up,10.0,9.1,pdf
+Cornerstone Montessori,Surrey,1,,,10.0,,pdf
+Crescent Heights Academy,Surrey,1,,,10.0,,pdf
+Collingwood,West Vancouver,29,17,,9.8,9.8,pdf
+St. John's,Vancouver,29,50,up,9.8,9.0,pdf
+St. Margaret's,Victoria,29,53,,9.8,9.0,pdf
+St. Edmund's,North Vancouver,29,62,up,9.8,8.9,pdf
+St. Pius X,North Vancouver,33,18,,9.7,9.7,pdf
+École Cedardale,West Vancouver,33,21,,9.7,9.7,pdf
+White Rock Christian Academy,Surrey,33,38,,9.7,9.2,pdf
+Cloverdale Catholic,Surrey,33,67,,9.7,8.7,pdf
+Vancouver Christian,Vancouver,37,25,,9.6,9.5,pdf
+St Francis of Assisi,Vancouver,37,32,,9.6,9.3,pdf
+Queen of All Saints,Coquitlam,37,79,,9.6,8.5,pdf
+École Pauline Johnson,West Vancouver,40,30,,9.4,9.4,pdf
+Caulfeild,West Vancouver,40,37,,9.4,9.3,pdf
+Our Lady of Fatima,Coquitlam,40,45,,9.4,9.2,pdf
+Brockton Preparatory,North Vancouver,40,58,up,9.4,8.9,pdf
+Mulgrave,West Vancouver,44,24,,9.3,9.6,pdf
+Our Lady of the Assumption,Port Coquitlam,44,33,,9.3,9.3,pdf
+Richmond Christian,Richmond,44,36,,9.3,9.3,pdf
+St Mary's,Vancouver,44,43,,9.3,9.2,pdf
+Glenlyon Norfolk,Victoria,44,49,up,9.3,9.0,pdf
+West Bay,West Vancouver,44,53,up,9.3,9.0,pdf
+Selkirk Montessori,Victoria,50,19,,9.2,9.7,pdf
+Deer Lake SDA,Burnaby,50,34,,9.2,9.3,pdf
+St Augustine's,Vancouver,50,34,,9.2,9.3,pdf
+Star of the Sea,Surrey,50,51,,9.2,9.0,pdf
+Credo Christian,Langley,50,80,,9.2,8.5,pdf
+Vancouver Waldorf,North Vancouver,50,,,9.2,,pdf
+St. Helen's,Burnaby,56,38,,9.1,9.2,pdf
+Urban Academy Junior,New Westminster,56,44,,9.1,9.2,pdf
+St. Francis de Sales,Burnaby,56,57,,9.1,9.0,pdf
+Aspengrove,Lantzville,56,61,,9.1,8.9,pdf
+Our Lady of Good Counsel,Surrey,56,63,,9.1,8.8,pdf
+Chartwell,West Vancouver,56,74,,9.1,8.6,pdf
+Maria Montessori Academy,Victoria,56,85,,9.1,8.3,pdf
+Irwin Park,West Vancouver,63,58,,9.0,8.9,pdf
+Holy Trinity,North Vancouver,63,70,,9.0,8.6,pdf
+Spul'u'kwuks,Richmond,63,83,up,9.0,8.4,pdf
+St James,Abbotsford,63,86,,9.0,8.3,pdf
+The Fernie Academy,Fernie,67,60,,8.9,8.9,pdf
+Traditional Learning Academy,Coquitlam,67,84,,8.9,8.4,pdf
+Our Lady of Lourdes,West Kelowna,67,89,,8.9,8.3,pdf
+St Paul,Richmond,70,55,,8.8,9.0,pdf
+St Mary's,Chilliwack,70,82,,8.8,8.4,pdf
+Vancouver Talmud Torah,Vancouver,70,93,up,8.8,8.2,pdf
+Delta Christian,Delta,73,42,,8.7,9.2,pdf
+Stratford Hall,Vancouver,73,45,,8.7,9.2,pdf
+Christ Church Cathedral,Victoria,73,71,,8.7,8.6,pdf
+Ridgeview,West Vancouver,73,72,,8.7,8.6,pdf
+Aberdeen Hall Preparatory,Kelowna,73,76,,8.7,8.5,pdf
+G.A.D.,Surrey,73,77,,8.7,8.5,pdf
+Kelowna Christian,Kelowna,73,88,,8.7,8.3,pdf
+Hudson's Hope,Hudsons Hope,73,,,8.7,,pdf
+St Patrick's,Victoria,81,66,,8.6,8.7,pdf
+St Joseph's,Smithers,81,93,up,8.6,8.2,pdf
+Annunciation,Prince Rupert,81,123,up,8.6,7.7,pdf
+Nelson Waldorf,Nelson,84,48,,8.5,9.1,pdf
+St Bernadette,Surrey,84,64,,8.5,8.8,pdf
+Gleneagles,West Vancouver,84,65,down,8.5,8.7,pdf
+Archibald Blair,Richmond,84,69,,8.5,8.6,pdf
+Bayridge,Surrey,84,110,,8.5,7.9,pdf
+Freedom Thinkers Education,Baldonnel,84,,,8.5,,pdf
+Hope Lutheran Christian,Port Coquitlam,84,,,8.5,,pdf
+Timothy Christian,Chilliwack,91,41,,8.4,9.2,pdf
+Arrow Heights,Revelstoke,91,75,,8.4,8.5,pdf
+St Andrew's,Vancouver,91,77,,8.4,8.5,pdf
+Dr Annie B Jamieson,Vancouver,91,90,,8.4,8.2,pdf
+Maple Ridge Christian,Maple Ridge,91,95,,8.4,8.1,pdf
+Highlands,North Vancouver,91,97,,8.4,8.1,pdf
+John G Diefenbaker,Richmond,91,105,,8.4,8.0,pdf
+Laronde,Surrey,91,117,,8.4,7.8,pdf
+Queen Mary,Vancouver,91,123,,8.4,7.7,pdf
+Bowen Island Community,Bowen Island,91,143,,8.4,7.5,pdf
+Westmont,Victoria,91,,,8.4,,pdf
+Lions Gate Christian Academy,North Vancouver,102,68,,8.3,8.6,pdf
+Our Lady of Perpetual Help,Vancouver,102,72,,8.3,8.6,pdf
+Jessie Wowk,Richmond,102,81,,8.3,8.4,pdf
+John T Errington,Richmond,102,92,,8.3,8.2,pdf
+Chantrell Creek,Surrey,102,153,up,8.3,7.3,pdf
+St. Ann's Academy,Kamloops,107,87,,8.2,8.3,pdf
+Maple Lane,Richmond,107,95,,8.2,8.1,pdf
+G W Carlson,Fort Nelson,107,97,,8.2,8.1,pdf
+James McKinney,Richmond,107,110,,8.2,7.9,pdf
+McLeod Road Traditional,Surrey,107,291,,8.2,6.6,pdf
+St Joseph,Nelson,107,,,8.2,,pdf
+St. Anthony's,West Vancouver,113,51,down,8.1,9.0,pdf
+Garden City,Richmond,113,109,,8.1,7.9,pdf
+École Seaforth,Burnaby,113,120,up,8.1,7.8,pdf
+Queensbury,North Vancouver,113,250,,8.1,6.8,pdf
+Beausoleil,Victoria,113,,,8.1,,pdf
+Phil & Jennie Gaglardi Academy,Comox,113,,,8.1,,pdf
+Blessed Sacrament,Vancouver,119,102,,8.0,8.1,pdf
+Sacred Heart,Delta,119,113,,8.0,7.9,pdf
+Carisbrooke,North Vancouver,119,128,,8.0,7.7,pdf
+Campbell River Christian,Campbell River,119,132,,8.0,7.6,pdf
+St Joseph's Catholic,Victoria,119,143,up,8.0,7.5,pdf
+Henry Anderson,Richmond,119,152,up,8.0,7.4,pdf
+École Lloyd George,Kamloops,119,173,,8.0,7.2,pdf
+J.W. Sexsmith Community,Vancouver,119,181,,8.0,7.2,pdf
+Muheim Memorial,Smithers,119,192,,8.0,7.1,pdf
+Howard De Beck,Richmond,119,227,up,8.0,7.0,pdf
+Nicola Canford,Lower Nicola,119,447,,8.0,5.7,pdf
+St Joseph the Worker,Richmond,130,55,,7.9,9.0,pdf
+Pacific Academy,Surrey,130,102,,7.9,8.1,pdf
+Alex Hope,Langley,130,105,,7.9,8.0,pdf
+Mennonite Educational Institute,Abbotsford,130,107,,7.9,8.0,pdf
+St Joseph's,Vancouver,130,115,,7.9,7.8,pdf
+Surrey Christian,Surrey,130,131,up,7.9,7.6,pdf
+Cedars Christian,Prince George,130,137,,7.9,7.6,pdf
+Lord Tennyson,Vancouver,130,146,,7.9,7.5,pdf
+Buckingham,Burnaby,130,149,,7.9,7.4,pdf
+Cascade Christian,Chilliwack,130,206,,7.9,7.0,pdf
+des Pionniers-de-Maillardville,Port Coquitlam,130,309,,7.9,6.5,pdf
+Sir William Osler,Vancouver,130,,,7.9,,pdf
+Vernon Christian,Vernon,130,,,7.9,,pdf
+Immaculate Conception,Delta,143,97,,7.8,8.1,pdf
+Dasmesh Punjabi,Abbotsford,143,122,,7.8,7.7,pdf
+Frank Hobbs,Victoria,143,188,,7.8,7.1,pdf
+Begbie View,Revelstoke,143,196,up,7.8,7.1,pdf
+Waverley,Vancouver,143,223,,7.8,7.0,pdf
+Nanaimo Christian,Nanaimo,143,250,,7.8,6.8,pdf
+Coldstream,Coldstream,143,260,,7.8,6.7,pdf
+Oceanside,Parksville,143,305,up,7.8,6.5,pdf
+Kootenay Christian Academy,Cranbrook,151,102,,7.7,8.1,pdf
+Upper Lynn,North Vancouver,151,117,,7.7,7.8,pdf
+St Patrick's,Maple Ridge,151,127,,7.7,7.7,pdf
+Braemar,North Vancouver,151,151,,7.7,7.4,pdf
+Anne-Hebert,Vancouver,151,296,up,7.7,6.5,pdf
+North Cariboo Christian,Quesnel,151,,,7.7,,pdf
+Pacific Christian,Victoria,157,97,,7.6,8.1,pdf
+Lord Kitchener,Vancouver,157,125,,7.6,7.7,pdf
+Norma Rose Point Junior,Vancouver,157,137,,7.6,7.6,pdf
+Maple Grove,Vancouver,157,145,,7.6,7.5,pdf
+James Whiteside,Richmond,157,153,,7.6,7.3,pdf
+Tomekichi Homma,Richmond,157,163,,7.6,7.3,pdf
+Topham,Langley,157,168,,7.6,7.2,pdf
+St Matthew's,Surrey,157,223,,7.6,7.0,pdf
+Lord Byng,Richmond,157,269,,7.6,6.7,pdf
+Assumption,Powell River,157,,,7.6,,pdf
+James Thompson,Richmond,157,,,7.6,,pdf
+Our Lady of Perpetual Help,Kamloops,168,117,,7.5,7.8,pdf
+Unity Christian,Chilliwack,168,142,,7.5,7.6,pdf
+Khalsa Fraser Valley,Langley,168,157,,7.5,7.3,pdf
+Donald E McKay,Richmond,168,163,,7.5,7.3,pdf
+William Bridge,Richmond,168,166,up,7.5,7.2,pdf
+Alfred B Dixon,Richmond,168,168,,7.5,7.2,pdf
+Trafalgar,Vancouver,168,173,up,7.5,7.2,pdf
+Greendale,Chilliwack,168,177,,7.5,7.2,pdf
+Myrtle Philip Community,Whistler,168,181,,7.5,7.2,pdf
+Highroad Academy,Chilliwack,168,196,,7.5,7.1,pdf
+James Gilmore,Richmond,168,198,up,7.5,7.1,pdf
+L'École Bilingue,Vancouver,168,216,,7.5,7.0,pdf
+Semiahmoo Trail,Surrey,168,223,,7.5,7.0,pdf
+Rose-des-vents,Vancouver,168,237,,7.5,6.9,pdf
+Ross Road,North Vancouver,168,241,,7.5,6.9,pdf
+Ridgeway,North Vancouver,168,273,,7.5,6.7,pdf
+Montecito,Burnaby,168,,,7.5,,pdf
+Sunrise Waldorf,Duncan,168,,,7.5,,pdf
+Dr R E McKechnie,Vancouver,186,112,,7.4,7.9,pdf
+Capilano,North Vancouver,186,128,,7.4,7.7,pdf
+Abbotsford Christian,Abbotsford,186,133,down,7.4,7.6,pdf
+Kerrisdale,Vancouver,186,133,,7.4,7.6,pdf
+Aspenwood,Port Moody,186,178,,7.4,7.2,pdf
+Sperling,Burnaby,186,192,,7.4,7.1,pdf
+Halfmoon Bay,Halfmoon Bay,186,221,,7.4,7.0,pdf
+David Livingstone,Vancouver,186,227,,7.4,7.0,pdf
+Hammond Bay,Nanaimo,186,256,,7.4,6.7,pdf
+Harbour View,Coquitlam,186,256,,7.4,6.7,pdf
+Edgewood,Surrey,186,,,7.4,,pdf
+Regent Christian Academy,Surrey,197,116,,7.3,7.8,pdf
+Quilchena,Richmond,197,135,down,7.3,7.6,pdf
+Ebenezer Canadian Reformed,Smithers,197,136,,7.3,7.6,pdf
+Shaughnessy,Vancouver,197,155,,7.3,7.3,pdf
+Riverview Park,Coquitlam,197,157,,7.3,7.3,pdf
+Taylor Park,Burnaby,197,157,,7.3,7.3,pdf
+Parkcrest,Burnaby,197,168,,7.3,7.2,pdf
+Boundary,North Vancouver,197,188,,7.3,7.1,pdf
+Brooksbank,North Vancouver,197,241,,7.3,6.9,pdf
+Peterson Road,Langley,197,424,up,7.3,5.8,pdf
+Airport,Lazo,197,,,7.3,,pdf
+Errington,Errington,197,,,7.3,,pdf
+La Passerelle,Whistler,197,,,7.3,,pdf
+Pinewood,Delta,197,,,7.3,,pdf
+Sun Peaks,Sun Peaks,197,,,7.3,,pdf
+BC Christian Academy,Port Coquitlam,212,91,down,7.2,8.2,pdf
+St Patrick's,Vancouver,212,121,,7.2,7.8,pdf
+Hollyburn,West Vancouver,212,125,,7.2,7.7,pdf
+Langley Christian,Langley,212,161,,7.2,7.3,pdf
+Edith Cavell,Vancouver,212,166,,7.2,7.2,pdf
+Auguston Traditional,Abbotsford,212,178,,7.2,7.2,pdf
+Heritage Mountain,Port Moody,212,181,,7.2,7.2,pdf
+McGowan Park,Kamloops,212,188,,7.2,7.1,pdf
+Rosemary Heights,Surrey,212,198,,7.2,7.1,pdf
+Cove Cliff,North Vancouver,212,202,,7.2,7.1,pdf
+Beaverly,Prince George,212,212,,7.2,7.0,pdf
+Yarrow Community,Chilliwack,212,231,,7.2,6.9,pdf
+Montroyal,North Vancouver,212,233,,7.2,6.9,pdf
+Walton,Coquitlam,212,243,up,7.2,6.9,pdf
+Westwind,Richmond,212,245,,7.2,6.8,pdf
+General Currie,Richmond,212,299,,7.2,6.5,pdf
+École Beairsto,Vernon,212,310,up,7.2,6.5,pdf
+Torquay,Victoria,212,365,up,7.2,6.1,pdf
+Cheam,Chilliwack,212,416,,7.2,5.9,pdf
+Centennial Christian,Terrace,212,,,7.2,,pdf
+Christian Life,Fort St John,212,,,7.2,,pdf
+John Paul II Catholic,Port Alberni,212,,,7.2,,pdf
+Tyee,Vancouver,212,,,7.2,,pdf
+St. Mary's,Prince George,235,107,,7.1,8.0,pdf
+École Marlborough,Burnaby,235,173,down,7.1,7.2,pdf
+Connaught Heights,New Westminster,235,178,,7.1,7.2,pdf
+Eastview,North Vancouver,235,192,,7.1,7.1,pdf
+Carnarvon Community,Vancouver,235,198,,7.1,7.1,pdf
+Sandy Hill,Abbotsford,235,202,,7.1,7.1,pdf
+Kidston,Coldstream,235,214,,7.1,7.0,pdf
+Andre-Piolat,North Vancouver,235,233,,7.1,6.9,pdf
+Kathleen McNeely,Richmond,235,233,,7.1,6.9,pdf
+South Sa-Hali,Kamloops,235,250,,7.1,6.8,pdf
+West Bench,Penticton,235,260,,7.1,6.7,pdf
+Brantford,Burnaby,235,284,,7.1,6.6,pdf
+École Panorama Heights,Coquitlam,235,288,up,7.1,6.6,pdf
+École Robb Road,Comox,235,292,up,7.1,6.6,pdf
+B X,Vernon,235,305,,7.1,6.5,pdf
+Foothills,Prince George,235,524,up,7.1,5.4,pdf
+Boundary Park,Surrey,235,,,7.1,,pdf
+Mount Cheam Christian,Chilliwack,235,,,7.1,,pdf
+Naramata,Naramata,235,,,7.1,,pdf
+Veritas Catholic,Terrace,254,137,,7.0,7.6,pdf
+W D Ferris,Richmond,254,140,,7.0,7.6,pdf
+Walnut Road,Surrey,254,147,,7.0,7.4,pdf
+Campus View,Victoria,254,181,,7.0,7.2,pdf
+Lochside,Victoria,254,206,,7.0,7.0,pdf
+Robert J Tait,Richmond,254,216,,7.0,7.0,pdf
+Pinetree Way,Coquitlam,254,221,,7.0,7.0,pdf
+Anne McClymont,Kelowna,254,239,,7.0,6.9,pdf
+Pacific Way,Kamloops,254,250,,7.0,6.8,pdf
+Elsie Roy,Vancouver,254,269,,7.0,6.7,pdf
+Cougar Canyon,Delta,254,294,,7.0,6.6,pdf
+Margaret Jenkins,Victoria,254,312,up,7.0,6.4,pdf
+Brooklyn,Comox,254,331,,7.0,6.3,pdf
+Dufferin,Kamloops,254,339,,7.0,6.3,pdf
+Osoyoos,Osoyoos,254,352,up,7.0,6.2,pdf
+Ranch Park,Coquitlam,254,411,,7.0,5.9,pdf
+David Thompson,Kamloops,254,415,up,7.0,5.9,pdf
+Okanagan Christian,Kelowna,254,,,7.0,,pdf
+St Mary's Catholic Independent,Cranbrook,254,,,7.0,,pdf
+Queen Margaret's,Duncan,273,128,,6.9,7.7,pdf
+BC Muslim,Richmond,273,157,,6.9,7.3,pdf
+University Highlands,Burnaby,273,161,,6.9,7.3,pdf
+Morgan,Surrey,273,163,down,6.9,7.3,pdf
+R. C. MacDonald,Coquitlam,273,173,,6.9,7.2,pdf
+Blueridge,North Vancouver,273,188,,6.9,7.1,pdf
+Tomsett,Richmond,273,192,,6.9,7.1,pdf
+Quilchena,Vancouver,273,198,,6.9,7.1,pdf
+Brentwood Park,Burnaby,273,202,,6.9,7.1,pdf
+R. C. Talmey,Richmond,273,206,,6.9,7.0,pdf
+Prince Charles,Abbotsford,273,212,,6.9,7.0,pdf
+Clinton,Burnaby,273,216,,6.9,7.0,pdf
+Dorothy Lynas,North Vancouver,273,233,,6.9,6.9,pdf
+Willoughby,Langley,273,246,,6.9,6.8,pdf
+John Norquay,Vancouver,273,260,,6.9,6.7,pdf
+McMillan,Abbotsford,273,260,,6.9,6.7,pdf
+Kamloops Christian,Kamloops,273,266,,6.9,6.7,pdf
+Charles Dickens,Vancouver,273,295,up,6.9,6.5,pdf
+Valley View,Courtenay,273,296,,6.9,6.5,pdf
+Crescent Park,Surrey,273,318,,6.9,6.4,pdf
+Capitol Hill,Burnaby,273,331,,6.9,6.3,pdf
+Polaris Montessori,Prince George,273,365,up,6.9,6.1,pdf
+Dorothy Peacock,Langley,273,370,,6.9,6.1,pdf
+Maple Bay,North Cowichan,273,376,,6.9,6.1,pdf
+Braefoot,Victoria,273,439,,6.9,5.8,pdf
+J S Clark,Fort Nelson,273,,,6.9,,pdf
+Mountainview Montessori,Surrey,273,,,6.9,,pdf
+Skyridge Montessori,Squamish,273,,,6.9,,pdf
+Valley Christian,Mission,273,,,6.9,,pdf
+Holy Cross,Penticton,302,114,,6.8,7.8,pdf
+St Anthony's,Kitimat,302,168,,6.8,7.2,pdf
+Gilpin,Burnaby,302,206,,6.8,7.0,pdf
+Pauline Haarer,Nanaimo,302,216,,6.8,7.0,pdf
+Manoah Steves,Richmond,302,223,,6.8,7.0,pdf
+Gordon Greenwood,Langley,302,227,,6.8,7.0,pdf
+Qualicum Beach,Qualicum Beach,302,260,,6.8,6.7,pdf
+Hamilton,Richmond,302,266,,6.8,6.7,pdf
+Notre Dame,Dawson Creek,302,273,,6.8,6.7,pdf
+Hampton Park,Coquitlam,302,299,,6.8,6.5,pdf
+Richard Bulpitt,Langley,302,299,,6.8,6.5,pdf
+Dr Thomas A Swift,Abbotsford,302,327,,6.8,6.3,pdf
+Sherwood Park,North Vancouver,302,352,up,6.8,6.2,pdf
+Mountain Meadows,Port Moody,302,396,,6.8,6.0,pdf
+Mar Jok,West Kelowna,302,439,up,6.8,5.8,pdf
+Quigley,Kelowna,302,450,up,6.8,5.7,pdf
+Collettville,Merritt,302,,,6.8,,pdf
+Fernwood,Salt Spring Island,302,,,6.8,,pdf
+Pleasantside,Port Moody,302,,,6.8,,pdf
+The King's,Langley,302,,,6.8,,pdf
+Westridge,Burnaby,302,,,6.8,,pdf
+w¿k¿¿an¿¿s t¿ syaq¿¿m,Vancouver,302,,,6.8,,pdf
+Duncan Christian,Duncan,324,140,,6.7,7.6,pdf
+St James,Vernon,324,206,,6.7,7.0,pdf
+Samuel Brighouse,Richmond,324,227,,6.7,7.0,pdf
+South Poplar Traditional,Abbotsford,324,250,,6.7,6.8,pdf
+King Traditional,Abbotsford,324,260,,6.7,6.7,pdf
+Glenmore,Kelowna,324,275,,6.7,6.6,pdf
+Frost Road,Surrey,324,278,,6.7,6.6,pdf
+Kamloops School of the Arts,Kamloops,324,278,,6.7,6.6,pdf
+Randerson Ridge,Nanaimo,324,284,,6.7,6.6,pdf
+Skwo:wech,New Westminster,324,284,,6.7,6.6,pdf
+Mountain,Abbotsford,324,312,,6.7,6.4,pdf
+Trout Creek,Summerland,324,331,,6.7,6.3,pdf
+Sunshine Hills,Delta,324,343,,6.7,6.2,pdf
+H T Thrift,Surrey,324,381,up,6.7,6.0,pdf
+Oaklands,Victoria,324,439,,6.7,5.8,pdf
+Peden Hill,Prince George,324,484,,6.7,5.5,pdf
+College Heights,Prince George,324,564,up,6.7,5.2,pdf
+Devereaux,Dawson Creek,324,,,6.7,,pdf
+General Brock,Vancouver,324,,,6.7,,pdf
+Rayleigh,Kamloops,324,,,6.7,,pdf
+Surrey Traditional,Surrey,324,,,6.7,,pdf
+University Hill,Vancouver,324,,,6.7,,pdf
+Westside Academy,Prince George,324,,,6.7,,pdf
+Immaculate Conception,Prince George,347,148,,6.6,7.4,pdf
+Canyon Heights,North Vancouver,347,149,,6.6,7.4,pdf
+École Cobble Hill,Cobble Hill,347,202,,6.6,7.1,pdf
+Salt Spring,Salt Spring Island,347,206,,6.6,7.0,pdf
+Langley Fundamental,Langley,347,246,,6.6,6.8,pdf
+Dorothea Walker,Kelowna,347,269,,6.6,6.7,pdf
+Aberdeen,Kamloops,347,288,,6.6,6.6,pdf
+Edgewood,Prince George,347,288,,6.6,6.6,pdf
+Walter Lee,Richmond,347,321,,6.6,6.3,pdf
+Hume,Nelson,347,335,,6.6,6.3,pdf
+Robert L Clemitson,Kamloops,347,340,,6.6,6.2,pdf
+Hillcrest,Victoria,347,352,,6.6,6.2,pdf
+Shannon Lake,West Kelowna,347,352,,6.6,6.2,pdf
+Unsworth,Chilliwack,347,352,up,6.6,6.2,pdf
+South Nelson,Nelson,347,360,,6.6,6.2,pdf
+Dallas,Kamloops,347,365,,6.6,6.1,pdf
+East Chilliwack,Chilliwack,347,382,,6.6,6.0,pdf
+Davidson Road,Lake Country,347,403,,6.6,5.9,pdf
+Departure Bay,Nanaimo,347,416,,6.6,5.9,pdf
+John A. Hutton,Grand Forks,347,,,6.6,,pdf
+John Calvin,Chilliwack,347,,,6.6,,pdf
+Rogers,Victoria,347,,,6.6,,pdf
+St Michael's,Trail,369,168,,6.5,7.2,pdf
+St Joseph,Kelowna,369,214,down,6.5,7.0,pdf
+Nelson,Burnaby,369,269,,6.5,6.7,pdf
+Crescent Park,Dawson Creek,369,312,,6.5,6.4,pdf
+École Central of the Arts,Fort St John,369,316,,6.5,6.4,pdf
+Thomas Kidd,Richmond,369,321,,6.5,6.3,pdf
+Queen Elizabeth,New Westminster,369,324,,6.5,6.3,pdf
+Blundell,Richmond,369,340,,6.5,6.2,pdf
+Spring Creek Community,Whistler,369,343,,6.5,6.2,pdf
+École Lac Des Bois,Prince George,369,352,,6.5,6.2,pdf
+École Irvine,Port Coquitlam,369,372,,6.5,6.1,pdf
+Chute Lake,Kelowna,369,389,,6.5,6.0,pdf
+Parkway (Closed),Penticton,369,391,,6.5,6.0,pdf
+Horse Lake,Lone Butte,369,431,,6.5,5.8,pdf
+Marion Schilling,Kamloops,369,473,up,6.5,5.6,pdf
+Harwood,Vernon,369,475,,6.5,5.6,pdf
+Nootka Community,Vancouver,369,484,,6.5,5.5,pdf
+Hillcrest,Surrey,369,489,,6.5,5.5,pdf
+Cleveland,North Vancouver,369,,,6.5,,pdf
+Dr George M Weir,Vancouver,369,,,6.5,,pdf
+Gilmore Community,Burnaby,369,,,6.5,,pdf
+Grindrod,Grindrod,369,,,6.5,,pdf
+Renfrew Community,Vancouver,369,,,6.5,,pdf
+Nakusp,Nakusp,392,231,,6.4,6.9,pdf
+King's Christian,Salmon Arm,392,238,,6.4,6.9,pdf
+Langley Fine Arts,Fort Langley,392,239,down,6.4,6.9,pdf
+Mt Lehman,Abbotsford,392,256,,6.4,6.7,pdf
+Bramblewood,Coquitlam,392,278,,6.4,6.6,pdf
+Southridge,Prince George,392,296,,6.4,6.5,pdf
+Herbert Spencer,New Westminster,392,305,,6.4,6.5,pdf
+Sir Wilfrid Laurier,Vancouver,392,312,,6.4,6.4,pdf
+Hillside Traditional Academy,Mission,392,379,,6.4,6.0,pdf
+Shortreed Community,Aldergrove,392,386,up,6.4,6.0,pdf
+Keating,Victoria,392,391,,6.4,6.0,pdf
+Devon Gardens,Delta,392,403,,6.4,5.9,pdf
+R C Garnett Demonstration,Langley,392,410,,6.4,5.9,pdf
+Malaspina,Prince George,392,411,,6.4,5.9,pdf
+North Glenmore,Kelowna,392,419,up,6.4,5.8,pdf
+Brentwood,Brentwood Bay,392,424,up,6.4,5.8,pdf
+Eagle View,Victoria,392,447,,6.4,5.7,pdf
+Heritage,Prince George,392,459,,6.4,5.7,pdf
+Strawberry Vale,Victoria,392,505,,6.4,5.4,pdf
+Glenmerry,Trail,392,568,,6.4,5.1,pdf
+Anmore,Anmore,392,,,6.4,,pdf
+Bonaccord,Surrey,392,,,6.4,,pdf
+Donna Gabriel Robins,Langley,392,,,6.4,,pdf
+Kildala,Kitimat,392,,,6.4,,pdf
+Neilson Grove,Delta,392,,,6.4,,pdf
+West Boundary,Rock Creek,392,,,6.4,,pdf
+des Voyageurs,Langley,392,,,6.4,,pdf
+Erma Stephenson,Surrey,419,187,,6.3,7.2,pdf
+Rossland Summit,Rossland,419,266,,6.3,6.7,pdf
+Cordova Bay,Victoria,419,275,,6.3,6.6,pdf
+Blakeburn,Port Coquitlam,419,299,,6.3,6.5,pdf
+Mountain Christian,Dawson Creek,419,328,,6.3,6.3,pdf
+Westmount,Kamloops,419,335,,6.3,6.3,pdf
+Miracle Beach,Black Creek,419,348,,6.3,6.2,pdf
+Leigh,Coquitlam,419,352,,6.3,6.2,pdf
+David Oppenheimer,Vancouver,419,365,,6.3,6.1,pdf
+Mundy Road,Coquitlam,419,365,,6.3,6.1,pdf
+École Porter Street,Coquitlam,419,382,,6.3,6.0,pdf
+Frank J. Ney,Nanaimo,419,387,,6.3,6.0,pdf
+Ocean Cliff,Surrey,419,399,,6.3,5.9,pdf
+Vedder,Chilliwack,419,453,up,6.3,5.7,pdf
+Springwood,Parksville,419,459,up,6.3,5.7,pdf
+Queen of Angels,Duncan,419,499,,6.3,5.5,pdf
+White Rock,White Rock,419,568,up,6.3,5.1,pdf
+Strathcona,Chilliwack,419,587,,6.3,5.1,pdf
+Syu¿én'ct,Nanaimo,419,667,,6.3,4.5,pdf
+General Gordon,Vancouver,419,,,6.3,,pdf
+Mount Pleasant,Vancouver,419,,,6.3,,pdf
+Parkcrest,Kamloops,419,,,6.3,,pdf
+Sir Alexander Mackenzie,Vancouver,419,,,6.3,,pdf
+South Slope,Burnaby,419,,,6.3,,pdf
+Stitó:s Lá:lém Totí:lt,Chilliwack,419,,,6.3,,pdf
+Az-Zahraa Islamic Academy,Richmond,444,97,,6.2,8.1,pdf
+Cornerstone Christian,Abbotsford,444,181,down,6.2,7.2,pdf
+Dogwood,Surrey,444,246,,6.2,6.8,pdf
+École Qayqayt,New Westminster,444,283,down,6.2,6.6,pdf
+Sir Wm Van Horne,Vancouver,444,303,,6.2,6.5,pdf
+Uplands,Penticton,444,335,,6.2,6.3,pdf
+Gibsons,Gibsons,444,348,,6.2,6.2,pdf
+Castle Park,Port Coquitlam,444,352,,6.2,6.2,pdf
+Roberts Creek,Roberts Creek,444,372,,6.2,6.1,pdf
+Sardis,Chilliwack,444,372,,6.2,6.1,pdf
+Jarvis Traditional,Delta,444,382,,6.2,6.0,pdf
+Casorso,Kelowna,444,397,,6.2,5.9,pdf
+Langley Meadows,Langley,444,400,up,6.2,5.9,pdf
+Coghlan Fundamental,Aldergrove,444,403,,6.2,5.9,pdf
+Deep Cove,North Saanich,444,416,,6.2,5.9,pdf
+Cameron,Burnaby,444,442,,6.2,5.7,pdf
+South Park,Delta,444,442,,6.2,5.7,pdf
+Arrowview,Qualicum Beach,444,499,up,6.2,5.5,pdf
+Sorrento,Sorrento,444,499,,6.2,5.5,pdf
+Aspen Park,Comox,444,522,,6.2,5.4,pdf
+École Macaulay,Victoria,444,524,,6.2,5.4,pdf
+Chemainus Community,Chemainus,444,531,,6.2,5.3,pdf
+Annieville,Delta,444,589,up,6.2,5.0,pdf
+Brookes Westshore,Victoria,444,,,6.2,,pdf
+General Wolfe,Vancouver,444,,,6.2,,pdf
+Harold Bishop,Surrey,444,,,6.2,,pdf
+Kent,Agassiz,444,,,6.2,,pdf
+Twelfth Avenue,Burnaby,444,,,6.2,,pdf
+William Watson,Surrey,444,,,6.2,,pdf
+Fraser Wood,Surrey,473,181,,6.1,7.2,pdf
+Lynn Valley,North Vancouver,473,249,,6.1,6.8,pdf
+Cascade Heights,Burnaby,473,278,,6.1,6.6,pdf
+Hillview,Vernon,473,284,,6.1,6.6,pdf
+Lochdale Community,Burnaby,473,308,,6.1,6.5,pdf
+Belmont,Langley,473,348,,6.1,6.2,pdf
+Hastings Community,Vancouver,473,348,,6.1,6.2,pdf
+Doncaster,Victoria,473,364,,6.1,6.2,pdf
+Sunnyside,Surrey,473,379,,6.1,6.0,pdf
+Black Mountain,Kelowna,473,389,,6.1,6.0,pdf
+Oliver,Oliver,473,397,,6.1,5.9,pdf
+Kinnaird,Castlegar,473,401,,6.1,5.9,pdf
+West Langley,Langley,473,429,,6.1,5.8,pdf
+École Nestor,Coquitlam,473,431,,6.1,5.8,pdf
+Walnut Park,Smithers,473,447,,6.1,5.7,pdf
+Fruitvale,Fruitvale,473,483,,6.1,5.5,pdf
+Evans,Chilliwack,473,489,,6.1,5.5,pdf
+John Stubbs,Victoria,473,509,,6.1,5.4,pdf
+Huband Park,Courtenay,473,543,,6.1,5.3,pdf
+Rose Valley,West Kelowna,473,602,up,6.1,5.0,pdf
+Baker Drive,Coquitlam,473,,,6.1,,pdf
+Don Christian,Surrey,473,,,6.1,,pdf
+Douglas,Surrey,473,,,6.1,,pdf
+École Westwood,Port Coquitlam,473,,,6.1,,pdf
+Oceane,Nanaimo,473,,,6.1,,pdf
+R M Grauer,Richmond,473,,,6.1,,pdf
+Tecumseh,Vancouver,473,,,6.1,,pdf
+Windsor,Burnaby,473,,,6.1,,pdf
+Suncrest,Burnaby,501,220,down,6.0,7.0,pdf
+Flex Academy,Kelowna,501,244,down,6.0,6.8,pdf
+Gobind Sarvar,Surrey,501,303,,6.0,6.5,pdf
+Mckim Middle,Kimberley,501,316,,6.0,6.4,pdf
+Davis Bay,Sechelt,501,318,,6.0,6.4,pdf
+Rosedale Traditional,Rosedale,501,343,,6.0,6.2,pdf
+Watson Road,Kelowna,501,343,,6.0,6.2,pdf
+École Puntledge Park,Courtenay,501,361,,6.0,6.2,pdf
+Cedar Grove,Gibsons,501,372,,6.0,6.1,pdf
+Ross,Abbotsford,501,436,,6.0,5.8,pdf
+Lord Tweedsmuir,New Westminster,501,442,,6.0,5.7,pdf
+Westview,North Vancouver,501,468,,6.0,5.6,pdf
+Don Titus Montessori,Chetwynd,501,487,,6.0,5.5,pdf
+Upper Pine Elem-Jr Secondary,Fort St John,501,505,,6.0,5.4,pdf
+Cultus Lake Swílhcha,Cultus Lake,501,519,,6.0,5.4,pdf
+Arthur Stevenson,Kamloops,501,564,,6.0,5.2,pdf
+ASIA - North Poplar,Abbotsford,501,572,,6.0,5.1,pdf
+Brookside,Surrey,501,,,6.0,,pdf
+English Bluff,Delta,501,,,6.0,,pdf
+Holly,Delta,501,,,6.0,,pdf
+Maddaugh,Surrey,501,,,6.0,,pdf
+Pierre Elliott Trudeau,Vancouver,501,,,6.0,,pdf
+Sir Richard McBride,Vancouver,501,,,6.0,,pdf
+École Jules Quesnel,Vancouver,524,155,,5.9,7.3,pdf
+Aubrey,Burnaby,524,278,,5.9,6.6,pdf
+Lynn Fripps,Langley,524,321,,5.9,6.3,pdf
+James Kennedy,Langley,524,335,,5.9,6.3,pdf
+Wiltse,Penticton,524,343,,5.9,6.2,pdf
+École Willows,Victoria,524,370,,5.9,6.1,pdf
+Berkshire Park,Surrey,524,382,,5.9,6.0,pdf
+Sir James Douglas,Victoria,524,387,,5.9,6.0,pdf
+Bert Ambrose,Fort St. John,524,403,,5.9,5.9,pdf
+McGirr,Nanaimo,524,409,,5.9,5.9,pdf
+Giant's Head (Closed),Penticton,524,411,,5.9,5.9,pdf
+Larson,North Vancouver,524,411,,5.9,5.9,pdf
+Lord Selkirk,Vancouver,524,419,,5.9,5.8,pdf
+Tyson,Chilliwack,524,419,,5.9,5.8,pdf
+Lord Kelvin,New Westminster,524,424,,5.9,5.8,pdf
+South Kelowna,Kelowna,524,430,,5.9,5.8,pdf
+Dr Roberta Bondar,Abbotsford,524,431,,5.9,5.8,pdf
+James Hill,Langley,524,436,up,5.9,5.8,pdf
+W L McLeod,Vanderhoof,524,436,,5.9,5.8,pdf
+Hudson Road,West Kelowna,524,459,,5.9,5.7,pdf
+Valleycliffe,Squamish,524,471,,5.9,5.6,pdf
+Royston,Royston,524,480,,5.9,5.6,pdf
+Sunset,Port Mcneill,524,480,,5.9,5.6,pdf
+A J McLellan,Surrey,524,514,,5.9,5.4,pdf
+Glen,Coquitlam,524,519,,5.9,5.4,pdf
+View Royal,Victoria,524,540,,5.9,5.3,pdf
+Oyama Traditional,Oyama,524,551,,5.9,5.2,pdf
+Baldonnel,Baldonnel,524,600,,5.9,5.0,pdf
+Ranchero Junior,Salmon Arm,524,628,,5.9,4.8,pdf
+George Jay,Victoria,524,638,,5.9,4.7,pdf
+Emily Carr,Vancouver,524,,,5.9,,pdf
+Sir John Franklin Community,Vancouver,555,250,,5.8,6.8,pdf
+Chaffey-Burke,Burnaby,555,275,,5.8,6.6,pdf
+Laura Secord,Vancouver,555,318,down,5.8,6.4,pdf
+École Glenayre,Port Moody,555,391,,5.8,6.0,pdf
+Kingswood,Richmond,555,403,,5.8,5.9,pdf
+Promontory Heights,Chilliwack,555,419,,5.8,5.8,pdf
+École Marigold,Victoria,555,442,,5.8,5.7,pdf
+Margaret Stenersen,Abbotsford,555,450,,5.8,5.7,pdf
+William Cook,Richmond,555,453,up,5.8,5.7,pdf
+Tremblay,Dawson Creek,555,559,up,5.8,5.2,pdf
+Cataline,Williams Lake,555,594,up,5.8,5.0,pdf
+Adams Road,Surrey,555,653,,5.8,4.6,pdf
+Woodward Hill,Surrey,555,684,up,5.8,4.4,pdf
+Canyon/Lister,Canyon,555,,,5.8,,pdf
+Maranatha Christian,Williams Lake,555,,,5.8,,pdf
+Port Guichon,Delta,555,,,5.8,,pdf
+Smiling Creek,Coquitlam,555,,,5.8,,pdf
+Simon Fraser,Vancouver,572,259,,5.7,6.7,pdf
+Pouce Coupe,Pouce Coupe,572,292,,5.7,6.6,pdf
+Surrey Muslim,Surrey,572,311,,5.7,6.4,pdf
+Prospect Lake,Victoria,572,324,down,5.7,6.3,pdf
+Forest Grove,Burnaby,572,361,,5.7,6.2,pdf
+Silver Star,Vernon,572,377,,5.7,6.1,pdf
+Henry Hudson,Vancouver,572,459,,5.7,5.7,pdf
+Cambridge,Surrey,572,467,,5.7,5.6,pdf
+Beattie,Kamloops,572,468,,5.7,5.6,pdf
+T M Roberts,Cranbrook,572,476,,5.7,5.6,pdf
+Hellings,Delta,572,479,,5.7,5.6,pdf
+150 Mile,150 Mile House,572,480,,5.7,5.6,pdf
+Harry Sayers,Abbotsford,572,495,,5.7,5.5,pdf
+Bench,Cowichan Bay,572,513,,5.7,5.4,pdf
+Cayoosh,Lillooet,572,531,,5.7,5.3,pdf
+Watson,Chilliwack,572,535,,5.7,5.3,pdf
+Sir James Douglas,Vancouver,572,542,,5.7,5.3,pdf
+Mitchell,Richmond,572,543,,5.7,5.3,pdf
+Ocean Grove,Campbell River,572,555,,5.7,5.2,pdf
+Peachland,Peachland,572,556,,5.7,5.2,pdf
+Belgo,Kelowna,572,559,up,5.7,5.2,pdf
+Buckhorn,Prince George,572,593,,5.7,5.0,pdf
+Robertson,Chilliwack,572,617,,5.7,4.9,pdf
+Coast Meridian,Surrey,572,,,5.7,,pdf
+Hawthorne,Delta,572,,,5.7,,pdf
+Margaret Ma Murray,Fort St John,572,,,5.7,,pdf
+South Canoe,Salmon Arm,572,,,5.7,,pdf
+West Sechelt,Sechelt,599,324,,5.6,6.3,pdf
+Juniper Ridge,Kamloops,599,340,,5.6,6.2,pdf
+Seymour Heights,North Vancouver,599,391,,5.6,6.0,pdf
+Uplands,Langley,599,453,,5.6,5.7,pdf
+Armstrong,Armstrong,599,478,,5.6,5.6,pdf
+Summit,Kamloops,599,509,,5.6,5.4,pdf
+James Park,Port Coquitlam,599,523,,5.6,5.4,pdf
+Taylor,Taylor,599,538,,5.6,5.3,pdf
+Alberni,Port Alberni,599,558,,5.6,5.2,pdf
+Peter Greer,Winfield,599,559,,5.6,5.2,pdf
+Richardson,Delta,599,578,,5.6,5.1,pdf
+Victoria West,Victoria,599,604,,5.6,5.0,pdf
+McCammon,Chilliwack,599,660,up,5.6,4.6,pdf
+Springvalley,Kelowna,599,684,up,5.6,4.4,pdf
+Spruceland Traditional,Prince George,599,704,up,5.6,4.1,pdf
+Kelly Creek Community,Powell River,599,,,5.6,,pdf
+Lakeview,Burnaby,599,,,5.6,,pdf
+Les Aiglons,Squamish,599,,,5.6,,pdf
+Lord Baden-Powell,Coquitlam,599,,,5.6,,pdf
+Madeira Park,Madeira Park,599,,,5.6,,pdf
+Millstream,Victoria,599,,,5.6,,pdf
+Nechako,Kitimat,599,,,5.6,,pdf
+Pebble Hill Traditional,Delta,599,,,5.6,,pdf
+Pineview,Prince George,599,,,5.6,,pdf
+École Au coeur de l'île,Comox,599,,,5.6,,pdf
+École Inman,Burnaby,599,,,5.6,,pdf
+šxwwǝq’ wǝθǝt Crosstown,Vancouver,599,,,5.6,,pdf
+École Willow Point,Campbell River,626,331,down,5.5,6.3,pdf
+Eagle Ridge,Coquitlam,626,377,,5.5,6.1,pdf
+Peace Arch,White Rock,626,401,,5.5,5.9,pdf
+North Otter,Aldergrove,626,424,,5.5,5.8,pdf
+Little Prairie,Chetwynd,626,431,,5.5,5.8,pdf
+Hillcrest,Salmon Arm,626,453,,5.5,5.7,pdf
+Columbia,Penticton,626,459,,5.5,5.7,pdf
+J Alfred Laird,Invermere,626,468,down,5.5,5.6,pdf
+Quarterway,Nanaimo,626,495,,5.5,5.5,pdf
+Cloverdale Traditional,Victoria,626,514,,5.5,5.4,pdf
+Helen Gorman,West Kelowna,626,540,,5.5,5.3,pdf
+Tsuma-as,Port Alberni,626,577,,5.5,5.1,pdf
+Happy Valley,Victoria,626,579,,5.5,5.1,pdf
+Highland Park,Armstrong,626,623,,5.5,4.8,pdf
+École Kilmer,Port Coquitlam,626,630,,5.5,4.8,pdf
+Vanway,Prince George,626,654,,5.5,4.6,pdf
+Forest Park,Nanaimo,626,666,up,5.5,4.5,pdf
+Anne Roberts Young,Fort St. John,626,,,5.5,,pdf
+Cliff Drive,Delta,626,,,5.5,,pdf
+Dewdney,Dewdney,626,,,5.5,,pdf
+Hyland,Surrey,626,,,5.5,,pdf
+Nanoose Bay,Nanoose Bay,647,419,,5.4,5.8,pdf
+Queens Park,Penticton,647,459,,5.4,5.7,pdf
+South Meridian,Surrey,647,495,,5.4,5.5,pdf
+Logan Lake,Logan Lake,647,499,,5.4,5.5,pdf
+Kitchener,Burnaby,647,530,,5.4,5.4,pdf
+Westsyde,Kamloops,647,535,,5.4,5.3,pdf
+Ladner,Delta,647,554,,5.4,5.2,pdf
+Georgia Park,Campbell River,647,564,,5.4,5.2,pdf
+Sir Sandford Fleming,Vancouver,647,594,,5.4,5.0,pdf
+Centennial Park,Abbotsford,647,598,,5.4,5.0,pdf
+Captain James Cook,Vancouver,647,600,,5.4,5.0,pdf
+Blackburn,Prince George,647,623,,5.4,4.8,pdf
+Tillicum Community,Victoria,647,645,,5.4,4.7,pdf
+Mamquam,Squamish,647,650,up,5.4,4.6,pdf
+George Bonner,Mill Bay,647,652,,5.4,4.6,pdf
+George Greenaway,Surrey,647,664,,5.4,4.5,pdf
+Edgehill,Powell River,647,689,,5.4,4.3,pdf
+Bothwell,Surrey,647,,,5.4,,pdf
+Colebrook,Surrey,647,,,5.4,,pdf
+Crystal View,Victoria,647,,,5.4,,pdf
+Entre-lacs,Penticton,647,,,5.4,,pdf
+Fort Rupert,Port Hardy,647,,,5.4,,pdf
+Gabrielle-Roy,Surrey,647,,,5.4,,pdf
+Graham Bruce Community,Vancouver,647,,,5.4,,pdf
+Henry Bose,Surrey,647,,,5.4,,pdf
+Ralph Bell,Kamloops,647,,,5.4,,pdf
+Regent Road,Surrey,647,,,5.4,,pdf
+Sir Charles Kingsford-Smith,Vancouver,647,,,5.4,,pdf
+South Park Family,Victoria,647,,,5.4,,pdf
+Stoney Creek Community,Burnaby,647,,,5.4,,pdf
+Stride Avenue Community,Burnaby,647,,,5.4,,pdf
+James L Webster,Trail,678,328,down,5.3,6.3,pdf
+Brackendale,Squamish,678,453,down,5.3,5.7,pdf
+Charlie Lake,Charlie Lake,678,473,,5.3,5.6,pdf
+École Coquitlam River,Port Coquitlam,678,476,,5.3,5.6,pdf
+Seaview,Lantzville,678,489,,5.3,5.5,pdf
+Pinecrest,Campbell River,678,499,,5.3,5.5,pdf
+Cumberland Community,Cumberland,678,509,,5.3,5.4,pdf
+Clearbrook,Abbotsford,678,531,,5.3,5.3,pdf
+South Broadview,Salmon Arm,678,535,,5.3,5.3,pdf
+Pleasant Valley,Nanaimo,678,564,,5.3,5.2,pdf
+Raymer,Kelowna,678,612,,5.3,4.9,pdf
+Christine Morrison,Mission,678,700,,5.3,4.1,pdf
+Cedar Drive,Port Coquitlam,678,,,5.3,,pdf
+J V Humphries,Kaslo,678,,,5.3,,pdf
+John Maclure Community,Abbotsford,678,,,5.3,,pdf
+Kanaka Creek,Maple Ridge,678,,,5.3,,pdf
+Moody,Port Moody,678,,,5.3,,pdf
+North Canoe,Canoe,678,,,5.3,,pdf
+Serpentine Heights,Surrey,678,,,5.3,,pdf
+Columbia Park,Revelstoke,697,391,down,5.2,6.0,pdf
+Merritt Bench,Merritt,697,453,,5.2,5.7,pdf
+École Mary Hill,Port Coquitlam,697,472,,5.2,5.6,pdf
+Kinnikinnick,Sechelt,697,489,,5.2,5.5,pdf
+Westview,Powell River,697,539,,5.2,5.3,pdf
+Meadowbrook,Coquitlam,697,580,,5.2,5.1,pdf
+Victor-Brodeur,Victoria,697,582,,5.2,5.1,pdf
+Chimney Hill,Surrey,697,634,,5.2,4.7,pdf
+Tumbler Ridge,Tumbler Ridge,697,643,,5.2,4.7,pdf
+Bernard,Chilliwack,697,688,,5.2,4.4,pdf
+Douglas Road,Burnaby,697,,,5.2,,pdf
+Roy Stibbs,Coquitlam,697,,,5.2,,pdf
+Surrey Centre,Surrey,697,,,5.2,,pdf
+Lord Nelson,Vancouver,710,431,,5.1,5.8,pdf
+Garibaldi Highlands,Squamish,710,487,,5.1,5.5,pdf
+Pacific Heights,Surrey,710,509,,5.1,5.4,pdf
+Jackson,Abbotsford,710,526,,5.1,5.4,pdf
+Lord Roberts,Vancouver,710,528,,5.1,5.4,pdf
+Coyote Creek,Surrey,710,531,,5.1,5.3,pdf
+Alice Brown,Langley,710,543,,5.1,5.3,pdf
+Bastion,Salmon Arm,710,547,,5.1,5.3,pdf
+Hazelgrove,Surrey,710,557,,5.1,5.2,pdf
+Alwin Holland,Fort St John,710,562,,5.1,5.2,pdf
+Edwin S Richards,Mission,710,572,,5.1,5.1,pdf
+Duncan Cran,Fort St John,710,581,,5.1,5.1,pdf
+École Rochester,Coquitlam,710,594,,5.1,5.0,pdf
+Carlin,Tappen,710,597,,5.1,5.0,pdf
+Northridge,Victoria,710,605,,5.1,5.0,pdf
+Pinewood,Prince George,710,613,,5.1,4.9,pdf
+Cape Horn,Coquitlam,710,617,,5.1,4.9,pdf
+Eagle View,Port Hardy,710,632,,5.1,4.8,pdf
+Golden Ears,Maple Ridge,710,633,,5.1,4.8,pdf
+Cougar Creek,Surrey,710,657,,5.1,4.6,pdf
+Uplands,Terrace,710,684,up,5.1,4.4,pdf
+100 Mile House,100 Mile House,710,693,,5.1,4.3,pdf
+Coquihalla,Hope,710,732,,5.1,3.7,pdf
+École Poirier,Sooke,710,734,,5.1,3.7,pdf
+Chase River,Nanaimo,710,,,5.1,,pdf
+David Cameron,Victoria,710,,,5.1,,pdf
+Dr A R Lord,Vancouver,710,,,5.1,,pdf
+Panorama Park,Surrey,710,,,5.1,,pdf
+École Des Deux Mondes,Campbell River,738,424,,5.0,5.8,pdf
+G T Cunningham,Vancouver,738,442,,5.0,5.7,pdf
+Ray Shepherd,Surrey,738,459,,5.0,5.7,pdf
+Okanagan Landing,Vernon,738,484,down,5.0,5.5,pdf
+Gray,Delta,738,505,,5.0,5.4,pdf
+Rosemont,Nelson,738,562,,5.0,5.2,pdf
+Semá:th,Abbotsford,738,582,,5.0,5.1,pdf
+Arden,Courtenay,738,603,,5.0,5.0,pdf
+Armstrong,Burnaby,738,605,,5.0,5.0,pdf
+Chilcotin Road,Williams Lake,738,611,,5.0,5.0,pdf
+Springwood,Prince George,738,626,,5.0,4.8,pdf
+Fort Langley,Fort Langley,738,645,,5.0,4.7,pdf
+Martha Currie,Surrey,738,655,,5.0,4.6,pdf
+McKenzie,Victoria,738,669,,5.0,4.5,pdf
+Salmon Arm West,Salmon Arm,738,682,,5.0,4.4,pdf
+Douglas Park Community,Langley,738,696,,5.0,4.2,pdf
+Mission Central,Mission,738,739,,5.0,3.6,pdf
+David Lloyd George,Vancouver,738,,,5.0,,pdf
+Dr H N Maccorkindale,Vancouver,738,,,5.0,,pdf
+Mountain View,Nanaimo,738,,,5.0,,pdf
+Senator Reid,Surrey,738,,,5.0,,pdf
+Lavington,Vernon,759,403,,4.9,5.9,pdf
+Maquinna,Port Alberni,759,459,,4.9,5.7,pdf
+Dormick Park,Abbotsford,759,495,,4.9,5.5,pdf
+Goldstone Park,Surrey,759,505,,4.9,5.4,pdf
+École Mount Prevost,North Cowichan,759,519,,4.9,5.4,pdf
+Little Mountain,Chilliwack,759,572,,4.9,5.1,pdf
+Mountview,Williams Lake,759,639,,4.9,4.7,pdf
+Seaview Community,Port Moody,759,648,,4.9,4.6,pdf
+École Squamish,Squamish,759,655,,4.9,4.6,pdf
+Wishart,Victoria,759,669,,4.9,4.5,pdf
+Cloverdale Traditional,Surrey,759,717,,4.9,3.9,pdf
+École Mountainview,Terrace,759,,,4.9,,pdf
+Florence Nightingale,Vancouver,759,,,4.9,,pdf
+Silverdale,Mission,759,,,4.9,,pdf
+Robson Community,Robson,773,499,,4.8,5.5,pdf
+Bankhead,Kelowna,773,514,,4.8,5.4,pdf
+Mathxwí,Abbotsford,773,514,down,4.8,5.4,pdf
+Parkland,Coquitlam,773,514,,4.8,5.4,pdf
+Glenview,Prince George,773,548,,4.8,5.3,pdf
+Isabella Dicken,Fernie,773,587,,4.8,5.1,pdf
+Brent Kennedy,Crescent Valley,773,591,down,4.8,5.0,pdf
+Mile 108,108 Mile Ranch,773,599,,4.8,5.0,pdf
+Nesika,Williams Lake,773,614,,4.8,4.9,pdf
+École Frank Ross,Dawson Creek,773,619,,4.8,4.8,pdf
+Second Street Community,Burnaby,773,621,,4.8,4.8,pdf
+Sangster,Victoria,773,642,,4.8,4.7,pdf
+Discovery,Shawnigan Lake,773,682,,4.8,4.4,pdf
+Carmi (Closed),Penticton,773,694,,4.8,4.2,pdf
+Roosevelt Park,Prince Rupert,773,726,,4.8,3.8,pdf
+Albert McMahon,Mission,773,751,,4.8,3.1,pdf
+Cedar Hills,Surrey,773,,,4.8,,pdf
+David Brankin,Surrey,773,,,4.8,,pdf
+Falkland Elementary Junior,Falkland,773,,,4.8,,pdf
+Kay Bingham,Kamloops,773,,,4.8,,pdf
+Latimer Road,Surrey,773,,,4.8,,pdf
+Mountain View,Coquitlam,773,,,4.8,,pdf
+Old Yale Road,Surrey,773,,,4.8,,pdf
+Salmo,Salmo,773,,,4.8,,pdf
+Wildflower,Nelson,773,,,4.8,,pdf
+Windermere,Windermere,773,,,4.8,,pdf
+Winlaw,Winlaw,773,,,4.8,,pdf
+Fraser Valley Adventist Academy,Aldergrove,800,328,down,4.7,6.3,pdf
+Chalmers,Delta,800,528,,4.7,5.4,pdf
+Raft River,Clearwater,800,543,down,4.7,5.3,pdf
+Ellison,Vernon,800,568,,4.7,5.1,pdf
+Miller Park Community,Coquitlam,800,585,,4.7,5.1,pdf
+Lakewood,Victoria,800,592,,4.7,5.0,pdf
+Dr. D.A. Perley,Grand Forks,800,620,,4.7,4.8,pdf
+Mission Hill,Vernon,800,663,,4.7,4.5,pdf
+Ten Broeck,Abbotsford,800,698,,4.7,4.2,pdf
+Gordon Terrace,Cranbrook,800,708,,4.7,4.0,pdf
+Alderson,Coquitlam,800,,,4.7,,pdf
+Daaxiigan Sk’ada´a Ne´e,Masset,800,,,4.7,,pdf
+Fulford Community,Salt Spring Island,800,,,4.7,,pdf
+Gabriola,Gabriola Island,800,,,4.7,,pdf
+McCloskey,Delta,800,,,4.7,,pdf
+Ruth King,Victoria,800,,,4.7,,pdf
+Canalta,Dawson Creek,816,551,,4.6,5.2,pdf
+Aberdeen,Abbotsford,816,575,,4.6,5.1,pdf
+Blue Jay,Abbotsford,816,585,,4.6,5.1,pdf
+Leary Integrated Arts & Technology,Chilliwack,816,634,,4.6,4.7,pdf
+Sandowne,Campbell River,816,637,,4.6,4.7,pdf
+A S Matheson,Kelowna,816,640,,4.6,4.7,pdf
+Glenrosa,West Kelowna,816,681,,4.6,4.4,pdf
+Green Timbers,Surrey,816,696,,4.6,4.2,pdf
+Crofton Elementary,Crofton,816,706,up,4.6,4.1,pdf
+Frank J Mitchell,Sparwood,816,708,,4.6,4.0,pdf
+Thornhill Elementary,Terrace,816,720,,4.6,3.9,pdf
+C.M. Finch Elementary,Fort St John,827,361,,4.5,6.2,pdf
+Dave Kandal Elementary,Abbotsford,827,575,,4.5,5.1,pdf
+¿ELSET Elementary,North Saanich,827,615,down,4.5,4.9,pdf
+Glenwood Elementary,Langley,827,621,down,4.5,4.8,pdf
+Ucluelet Elementary,Ucluelet,827,643,,4.5,4.7,pdf
+Harwin Elementary,Prince George,827,650,,4.5,4.6,pdf
+Twin Rivers Elementary,Castlegar,827,664,,4.5,4.5,pdf
+École Riverdale Elementary,Surrey,827,690,,4.5,4.3,pdf
+T E Scott Elementary,Surrey,827,699,,4.5,4.1,pdf
+Creekside Elementary,Surrey,827,,,4.5,,pdf
+J T Brown Elementary,Surrey,827,,,4.5,,pdf
+Jessie Lee Elementary,Surrey,827,,,4.5,,pdf
+John Henderson Elementary,Vancouver,827,,,4.5,,pdf
+Sir Wilfred Grenfell Community,Vancouver,827,,,4.5,,pdf
+Wonowon,Wonowon,827,,,4.5,,pdf
+Sacred Heart,Prince George,842,452,down,4.4,5.7,pdf
+Blacklock Fine Arts Elementary,Langley,842,623,,4.4,4.8,pdf
+Woodland Park Elementary,Surrey,842,634,,4.4,4.7,pdf
+Rutland Elementary,Kelowna,842,648,,4.4,4.6,pdf
+Parkside Centennial,Aldergrove,842,658,,4.4,4.6,pdf
+Cawston Primary,Cawston,842,661,,4.4,4.5,pdf
+Highlands Elementary,Cranbrook,842,701,,4.4,4.1,pdf
+Twain Sullivan Elementary,Houston,842,705,,4.4,4.1,pdf
+Rocky Mountain Elementary,Elkford,842,708,,4.4,4.0,pdf
+Park Avenue Elementary,Nanaimo,842,742,,4.4,3.5,pdf
+A H P Matthew Elementary,Surrey,842,,,4.4,,pdf
+Hans Helgesen Elementary,Victoria,842,,,4.4,,pdf
+Janice Churchill Elementary,Surrey,842,,,4.4,,pdf
+Lynnmour Elementary,North Vancouver,842,,,4.4,,pdf
+William F. Davidson,Surrey,842,,,4.4,,pdf
+Katzie Elementary,Surrey,857,527,,4.3,5.4,pdf
+Sullivan Elementary,Surrey,857,548,,4.3,5.3,pdf
+Ellison Elementary,Kelowna,857,589,,4.3,5.0,pdf
+Queneesh Elementary,Courtenay,857,605,,4.3,5.0,pdf
+Alex Aitken,North Cowichan,857,641,,4.3,4.7,pdf
+École Quadra Elementary,Victoria,857,667,,4.3,4.5,pdf
+Parkview Elementary,Sicamous,857,672,,4.3,4.5,pdf
+Alexander Elementary,Abbotsford,857,678,,4.3,4.4,pdf
+Hatzic Elementary,Mission,857,747,,4.3,3.3,pdf
+Bert Edwards Science & Technology,Kamloops,857,,,4.3,,pdf
+David Hoy Elementary,Fort St. James,857,,,4.3,,pdf
+Valemount Elementary,Valemount,868,551,,4.2,5.2,pdf
+Signal Hill Elementary,Pemberton,868,631,,4.2,4.8,pdf
+Central Elementary,Port Coquitlam,868,674,down,4.2,4.5,pdf
+Pitt Meadows Elementary,Pitt Meadows,868,680,,4.2,4.4,pdf
+Beaver Creek Elementary,Surrey,868,718,,4.2,3.9,pdf
+Morfee Elementary,Mackenzie,868,720,,4.2,3.9,pdf
+Lake Cowichan Elementary,Lake Cowichan,868,724,,4.2,3.8,pdf
+AE Perry Elementary,Kamloops,868,,,4.2,,pdf
+Cache Creek Elementary,Cache Creek,868,,,4.2,,pdf
+Martha Jane Norris,Surrey,868,,,4.2,,pdf
+Morley Elementary,Burnaby,868,,,4.2,,pdf
+Navigate Academy,Courtenay,868,,,4.2,,pdf
+Ray Watkins Elementary,Gold River,868,,,4.2,,pdf
+South Rutland Elementary,Kelowna,868,,,4.2,,pdf
+Penfield Elementary,Campbell River,882,605,,4.1,5.0,pdf
+Drinkwater Elementary,North Cowichan,882,645,,4.1,4.7,pdf
+Wood Elementary,Port Alberni,882,675,,4.1,4.4,pdf
+Tansor Elementary,North Cowichan,882,735,,4.1,3.7,pdf
+Desert Sands Community,Ashcroft,882,737,,4.1,3.6,pdf
+Dr F D Sinclair Elementary,Surrey,882,,,4.1,,pdf
+Kennedy Trail Elementary,Surrey,882,,,4.1,,pdf
+Lighthouse Christian Academy,Victoria,882,,,4.1,,pdf
+Quadra Elementary,Quathiaski Cove,882,,,4.1,,pdf
+Savory Elementary,Victoria,882,,,4.1,,pdf
+Southlands Elementary,Vancouver,882,,,4.1,,pdf
+Uplands Park Elementary,Nanaimo,882,,,4.1,,pdf
+Hart Highlands Elementary,Prince George,894,548,down,4.0,5.3,pdf
+Queen Mary Community,North Vancouver,894,605,,4.0,5.0,pdf
+Kootenay Orchards Elementary,Cranbrook,894,659,,4.0,4.6,pdf
+J W Inglis Elementary,Lumby,894,677,,4.0,4.4,pdf
+Evelyn Dickson Elementary,Vanderhoof,894,695,,4.0,4.2,pdf
+James Thomson Elementary,Powell River,894,702,,4.0,4.1,pdf
+North Oyster Elementary,Ladysmith,894,711,,4.0,4.0,pdf
+Adam Robertson Elementary,Creston,894,722,,4.0,3.8,pdf
+Gibson Elementary,Delta,894,743,,4.0,3.5,pdf
+Cindrich Elementary,Surrey,894,,,4.0,,pdf
+Greenwood Elementary,Greenwood,894,,,4.0,,pdf
+šxwǝ xwaʔǝs Thunderbird,Vancouver,894,,,4.0,,pdf
+Birchland Elementary,Port Coquitlam,906,669,,3.9,4.5,pdf
+Nicomekl Elementary,Langley,906,724,,3.9,3.8,pdf
+Chilliwack Central,Chilliwack,906,744,,3.9,3.5,pdf
+Newton Elementary,Surrey,906,748,,3.9,3.3,pdf
+Ladysmith Intermediate,Ladysmith,906,759,,3.9,2.7,pdf
+Arthur Hatton,Kamloops,906,,,3.9,,pdf
+Edith McDermott,Pitt Meadows,906,,,3.9,,pdf
+Holly,Surrey,906,,,3.9,,pdf
+Sk'elep School of Excellence,Kamloops,906,,,3.9,,pdf
+William Konkin,Burns Lake,906,,,3.9,,pdf
+Willway,Victoria,906,,,3.9,,pdf
+de l'Anse-au-sable,Kelowna,906,,,3.9,,pdf
+M.V. Beattie,Enderby,918,626,,3.8,4.8,pdf
+Maywood Community,Burnaby,918,628,,3.8,4.8,pdf
+Lax Kxeen,Prince Rupert,918,673,down,3.8,4.5,pdf
+Westerman,Surrey,918,678,,3.8,4.4,pdf
+Cinnabar Valley,Nanaimo,918,712,,3.8,4.0,pdf
+Erickson,Erickson,918,732,,3.8,3.7,pdf
+Deroche,Deroche,918,,,3.8,,pdf
+Dragon Lake,Quesnel,918,,,3.8,,pdf
+Fairview,Nanaimo,918,,,3.8,,pdf
+Grandview ¿uuqinak’uuh,Vancouver,918,,,3.8,,pdf
+John Muir,Sooke,918,,,3.8,,pdf
+Norgate Community,North Vancouver,918,,,3.8,,pdf
+West Heights,Mission,918,,,3.8,,pdf
+Heather Park,Prince George,931,568,down,3.7,5.1,pdf
+Sidney,Sidney,931,616,,3.7,4.9,pdf
+Barriere,Barriere,931,676,down,3.7,4.4,pdf
+Godson,Abbotsford,931,690,,3.7,4.3,pdf
+Maple Green,Surrey,931,728,,3.7,3.7,pdf
+Haldane,Chase,931,740,,3.7,3.5,pdf
+North Ridge,Surrey,931,748,,3.7,3.3,pdf
+Bridgeview,Surrey,931,,,3.7,,pdf
+Georges Vanier,Surrey,931,,,3.7,,pdf
+Houston Christian,Houston,931,,,3.7,,pdf
+M B Sanford,Surrey,931,,,3.7,,pdf
+Prince Charles,Surrey,931,,,3.7,,pdf
+Sk'aadgaa Naay,Queen Charlotte,931,,,3.7,,pdf
+Heath,Delta,944,489,,3.6,5.5,pdf
+Ripple Rock,Campbell River,944,687,,3.6,4.4,pdf
+Albion,Maple Ridge,944,703,down,3.6,4.1,pdf
+Wickaninnish Community,Tofino,944,713,,3.6,4.0,pdf
+Terry Fox,Abbotsford,944,729,,3.6,3.7,pdf
+Suwilaawks Community,Terrace,944,757,,3.6,2.8,pdf
+Champlain Heights Community,Vancouver,944,,,3.6,,pdf
+Mary Jane Shannon,Surrey,944,,,3.6,,pdf
+Nak'albun,Fort St James,944,,,3.6,,pdf
+Windebank,Mission,944,,,3.6,,pdf
+Yennadon,Maple Ridge,944,,,3.6,,pdf
+Beach Grove,Delta,955,489,,3.5,5.5,pdf
+Robert Ogilvie,Fort St John,955,692,down,3.5,4.3,pdf
+Chief Tomat,West Kelowna,955,707,,3.5,4.1,pdf
+Diamond Vale,Merritt,955,750,,3.5,3.2,pdf
+Brechin,Nanaimo,955,,,3.5,,pdf
+Sunrise Ridge,Surrey,955,,,3.5,,pdf
+Walter Moberly,Vancouver,955,,,3.5,,pdf
+c’ǝsqǝnelǝ Elementary,Maple Ridge,955,,,3.5,,pdf
+Alexis Park,Vernon,963,713,,3.4,4.0,pdf
+Laity View,Maple Ridge,963,715,,3.4,3.9,pdf
+Fraser Lake Elem-Secondary,Fraser Lake,963,731,,3.4,3.7,pdf
+Bear Creek,Surrey,963,746,,3.4,3.3,pdf
+Alexander Robinson,Maple Ridge,963,,,3.4,,pdf
+Betty Huff,Surrey,963,,,3.4,,pdf
+Brooke,Delta,963,,,3.4,,pdf
+Ellendale,Surrey,963,,,3.4,,pdf
+James Ardiel,Surrey,963,,,3.4,,pdf
+Simon Cunningham,Surrey,963,,,3.4,,pdf
+des Deux-Rives,Mission,963,,,3.4,,pdf
+Vermilion Forks,Princeton,974,661,,3.3,4.5,pdf
+Westwood,Prince George,974,716,down,3.3,3.9,pdf
+Merritt Central,Merritt,974,744,,3.3,3.5,pdf
+Eric Langton,Maple Ridge,974,,,3.3,,pdf
+Harry Hooge,Maple Ridge,974,,,3.3,,pdf
+Nusdeh Yoh,Prince George,974,,,3.3,,pdf
+Steeples,Cranbrook,974,,,3.3,,pdf
+Bulkley Valley Christian,Smithers,981,582,,3.2,5.1,pdf
+Prespatou Elem-Secondary,Prespatou,981,729,,3.2,3.7,pdf
+Lord Selkirk Annex,Vancouver,981,,,3.2,,pdf
+Maple Ridge,Maple Ridge,981,,,3.2,,pdf
+Pinewood,Cranbrook,981,,,3.2,,pdf
+W E Kinvig,Surrey,981,,,3.2,,pdf
+Rock City,Nanaimo,987,719,,3.1,3.9,pdf
+Hjorth Road,Surrey,987,753,,3.1,3.1,pdf
+Lakeview,Quesnel,987,,,3.1,,pdf
+Pearson Road,Kelowna,990,723,,3.0,3.8,pdf
+Strawberry Hill,Surrey,990,740,,3.0,3.5,pdf
+Hammond,Maple Ridge,990,752,,3.0,3.1,pdf
+Sooke,Sooke,990,,,3.0,,pdf
+Lena Shaw,Surrey,994,758,,2.9,2.7,pdf
+Cassie Hall,Terrace,994,,,2.9,,pdf
+Cilaire,Nanaimo,994,,,2.9,,pdf
+Hazel Trembath,Port Coquitlam,994,,,2.9,,pdf
+K B Woodward,Surrey,998,727,,2.8,3.7,pdf
+Simonds,Langley,998,736,,2.8,3.7,pdf
+Cherry Hill,Mission,998,,,2.8,,pdf
+Kirkbride,Surrey,998,,,2.8,,pdf
+Georgia Avenue,Nanaimo,1002,761,,2.7,2.2,pdf
+Lower Nicola Band,Merritt,1003,,,2.6,,pdf
+Highland Park,Pitt Meadows,1004,,,2.5,,pdf
+Majagaleehl Gali Aks,Hazelton,1004,,,2.5,,pdf
+Noel Booth,Langley,1006,605,,2.3,5.0,pdf
+Bouchie Lake,Quesnel,1006,,,2.3,,pdf
+Cedar,Campbell River,1008,756,,2.2,2.9,pdf
+Bayview,Nanaimo,1008,764,,2.2,1.8,pdf
+Forsyth Road,Surrey,1008,,,2.2,,pdf
+Courtenay,Courtenay,1011,737,,2.0,3.6,pdf
+Khowhemun,Duncan,1011,,,2.0,,pdf
+Riverview,Quesnel,1011,,,2.0,,pdf
+Whonnock,Maple Ridge,1011,,,2.0,,pdf
+Quinson,Prince George,1015,754,,1.9,3.0,pdf
+Marie Sharpe,Williams Lake,1015,760,,1.9,2.5,pdf
+Conrad,Prince Rupert,1015,762,,1.9,2.1,pdf
+École Red Bluff Lhtako,Quesnel,1015,765,,1.9,1.6,pdf
+Royal Heights,Surrey,1015,,,1.9,,pdf
+Fairview,Maple Ridge,1020,,,1.8,,pdf
+Lord Strathcona Community,Vancouver,1021,,,1.7,,pdf
+Qwam Qwum Stuwixwulh,Nanaimo,1022,,,1.6,,pdf
+Craigflower,Victoria,1023,,,1.4,,pdf
+Voyageur,Quesnel,1023,,,1.4,,pdf
+Ron Brent,Prince George,1025,767,,1.2,1.1,pdf
+Alexander,North Cowichan,1026,766,,1.0,1.4,pdf
+New Hazelton,New Hazelton,1027,,,0.9,,pdf
+Haahuupayak,Port Alberni,1028,,,0.8,,pdf
+Cedar,Nanaimo,1029,763,,0.7,2.0,pdf
+Van Bien,Prince George,1030,755,,0.4,3.0,pdf
+Bella Bella Community,Bella Bella,1031,,,0.0,,pdf
+Glenwood,Maple Ridge,1031,,,0.0,,pdf
