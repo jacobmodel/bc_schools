@@ -46,12 +46,28 @@ single = {k: base.pop(k) for k in ("BOWEN ISLAND COMMUNITY", "LIONS BAY")}  # on
 muni = unary_union([transform(F, shape(f["geometry"])) for f in json.load(open(ROOT / "data/raw/basemap/metro/municipalities.json"))["features"]
                     if f["properties"].get("ADMIN_AREA_ABBREVIATION") == "West Vancouver"]).buffer(0)
 land = transform(F, shape(json.load(open(ROOT / "data/build/bc_land.json"))["geometry"])).buffer(0)
-area = muni.intersection(land).union(unary_union(list(base.values()))).buffer(0)
+# BC's land outline is simplified and clips the first row of waterfront lots; cut the municipal area with the detailed
+# Freshwater Atlas shoreline instead, keeping pieces that are mostly land or hold answered addresses
+from shapely.ops import polygonize
+coast = unary_union([transform(F, shape(f["geometry"])) for f in json.load(open(ROOT / "data/raw/basemap/metro/coast.json"))["features"]])
+_answered = []
+for r in csv.DictReader(open(ROOT / "data/raw/45/locator_answers.csv")):
+    for n in (r["from"], r["to"]):
+        x_, y_, sc_ = geocode(f"{int(n)} {r['street'].title()}, West Vancouver, BC")
+        if x_ is not None and sc_ >= 90:
+            _answered.append(Point(*F(x_, y_)))
+_ans = MultiPoint(_answered)
+pieces = list(polygonize(unary_union([muni.boundary, coast.intersection(muni.buffer(50))])))
+keep = [q for q in pieces if muni.buffer(1).contains(q.representative_point()) and
+        (q.intersection(land).area > 0.5 * q.area or q.intersects(_ans))]
+shore_land = unary_union(keep).buffer(0) if keep else muni.intersection(land)
+area = shore_land.union(muni.intersection(land)).union(unary_union(list(base.values()))).intersection(muni.buffer(1)).buffer(0)
+print(f"land: {area.area / 1e4:.0f} ha (BC outline alone {muni.intersection(land).area / 1e4:.0f} ha)")
 keys = sorted(base)
 tree = STRtree([base[k] for k in keys])
 
 # 1. answered addresses
-labels = []
+labels, lab_meta = [], []  # lab_meta: (street, odd/even) for each label
 for r in csv.DictReader(open(ROOT / "data/raw/45/locator_answers.csv")):
     if not r["elementary"]:
         continue
@@ -64,7 +80,7 @@ for r in csv.DictReader(open(ROOT / "data/raw/45/locator_answers.csv")):
     for n in nums:
         x, y, sc = geocode(f"{n} {street}, West Vancouver, BC")
         if x is not None and sc >= 90:
-            labels.append((Point(*F(x, y)), k))
+            labels.append((Point(*F(x, y)), k)); lab_meta.append((street, n % 2))
 print(f"{len(labels)} answered address points")
 lab_pts = MultiPoint([p for p, _ in labels])
 near_answer = lab_pts.buffer(70)
@@ -84,8 +100,114 @@ for x in np.arange(x0, x1, 25):
             j = tree.nearest(p); grid.append((p, keys[j]))
 print(f"{len(grid)} background grid points")
 
+# 2b. boundaries that run along a street follow the street. Both the 2018 trace and the Voronoi between house points on
+# opposite sides wobble back and forth across a street that is the real line (Trans-Canada at Westcot, Keith Rd at
+# Keith Pl). For each road, stations every 20 m look at each side 25 m out: the school of the answered addresses there
+# (majority within 40 m), else the traced map. Where one stretch (>=160 m) has two different schools on its two sides
+# at >=60% of stations, labels go 12 m either side of the centreline, nearer than any house, so the line runs down it.
+from collections import Counter
+from shapely import STRtree as _T
+lines = unary_union([base[a].boundary.intersection(base[b].buffer(10)) for i, a in enumerate(keys) for b in keys[i + 1:]])
+ans_tree, ans_k = _T([p for p, _ in labels]), [k for _, k in labels]
+by_road = {}
+for f in json.load(open(ROOT / "data/raw/basemap/metro/roads.json"))["features"]:
+    cls = f["properties"].get("ROAD_CLASS")
+    if cls in ("freeway", "highway", "arterial", "collector", "local"):
+        g = transform(F, shape(f["geometry"]))
+        if g.intersects(area):
+            by_road.setdefault((f["properties"].get("ROAD_NAME_FULL") or "?", "local" if cls == "local" else "hwy" if cls in ("freeway", "highway") else "main"), []).append(g)
+# 2a. a street whose two sides go to different schools (odd numbers to one, even to the other) is the line itself.
+# The geocoder often puts both sides' houses on the centreline, so their points interleave and the Voronoi wobbles
+# across the street. Here the odd/even answers name the two schools, the average offset of odd vs even points (or
+# the traced map) says which side is which, and the houses are moved 18 m to their own side.
+street_runs = []
+for (name, local), gs in by_road.items():
+    idx = [i for i, (st_, _) in enumerate(lab_meta) if st_ == name]
+    if not idx:
+        continue
+    for g in gs:
+        for t in np.arange(0, g.length, 20):
+            p = g.interpolate(t)
+            near = [i for i in idx if labels[i][0].distance(p) < 60]
+            odd = Counter(labels[i][1] for i in near if lab_meta[i][1]); even = Counter(labels[i][1] for i in near if not lab_meta[i][1])
+            if not odd or not even:
+                continue
+            ko, ke = odd.most_common(1)[0][0], even.most_common(1)[0][0]
+            if ko == ke:
+                continue
+            a_, b_ = g.interpolate(max(0, t - 5)), g.interpolate(min(g.length, t + 5))
+            dx, dy = b_.x - a_.x, b_.y - a_.y; d = (dx * dx + dy * dy) ** 0.5 or 1
+            nx, ny = -dy / d, dx / d
+            wide = [i for i in idx if labels[i][0].distance(p) < 120]
+            off = lambda i: (labels[i][0].x - p.x) * nx + (labels[i][0].y - p.y) * ny
+            o = [off(i) for i in wide if lab_meta[i][1]]; e = [off(i) for i in wide if not lab_meta[i][1]]
+            gap = (sum(o) / len(o) - sum(e) / len(e)) if o and e else 0
+            if abs(gap) < 2:  # points give no side; ask the traced map
+                bl = tree.query(Point(p.x + 35 * nx, p.y + 35 * ny), predicate="intersects")
+                gap = 1 if len(bl) and keys[bl[0]] == ko else -1 if len(bl) and keys[bl[0]] == ke else 0
+            if not gap:
+                continue
+            kl, kr = (ko, ke) if gap > 0 else (ke, ko)
+            street_runs.append((name, p, nx, ny, kl, kr))
+moved = 0
+for name, p, nx, ny, kl, kr in street_runs:
+    road_labels_a = [(Point(p.x + 12 * nx, p.y + 12 * ny), kl), (Point(p.x - 12 * nx, p.y - 12 * ny), kr)]
+    labels.extend(road_labels_a); lab_meta.extend([("", -1)] * 2)
+    for i, (q, k) in enumerate(labels):
+        if lab_meta[i][0] == name and q.distance(p) < 15 and k in (kl, kr):
+            sgn = 1 if k == kl else -1
+            labels[i] = (Point(p.x + 18 * sgn * nx, p.y + 18 * sgn * ny), k); moved += 1
+for name in sorted({r[0] for r in street_runs}):
+    print(f"  {name}: odd and even sides differ along about {sum(1 for r in street_runs if r[0] == name) * 20} m; line put on the street")
+print(f"  {moved} centreline address points moved to their side")
+ans_tree, ans_k = _T([p for p, _ in labels]), [k for _, k in labels]
+
+def school_at(q):
+    i = ans_tree.query(q.buffer(40))
+    if len(i):
+        return Counter(ans_k[j] for j in i).most_common(1)[0][0]
+    i = tree.query(q, predicate="intersects")
+    return keys[i[0]] if len(i) else None
+road_labels, road_zone = [], []
+for (name, cls), gs in by_road.items():
+    reach = 40 if cls == "local" else 70
+    probe, put = (45, 25) if cls == "hwy" else (25, 12)  # divided highways: look past the far carriageway
+    st = []
+    for g in gs:
+        for t in np.arange(0, g.length, 20):
+            p = g.interpolate(t)
+            if lines.distance(p) > reach and not len(ans_tree.query(p.buffer(50))):
+                continue
+            a_, b_ = g.interpolate(max(0, t - 5)), g.interpolate(min(g.length, t + 5))
+            dx, dy = b_.x - a_.x, b_.y - a_.y; d = (dx * dx + dy * dy) ** 0.5 or 1
+            nx, ny = -dy / d, dx / d
+            l, r = school_at(Point(p.x + probe * nx, p.y + probe * ny)), school_at(Point(p.x - probe * nx, p.y - probe * ny))
+            if l == r and cls != "local":  # the traced line wanders up to ~100 m off a main road: look further out
+                l2, r2 = school_at(Point(p.x + 100 * nx, p.y + 100 * ny)), school_at(Point(p.x - 100 * nx, p.y - 100 * ny))
+                l, r = (l2, r) if l2 != r else (l, r2)
+            st.append((p, l, r, Point(p.x + put * nx, p.y + put * ny), Point(p.x - put * nx, p.y - put * ny)))
+    if not st:
+        continue
+    blobs = unary_union([x[0].buffer(30) for x in st])
+    for blob in getattr(blobs, "geoms", [blobs]):
+        run = [x for x in st if blob.contains(x[0])]
+        if len(run) < 8:
+            continue
+        pair = Counter(frozenset((l, r)) for _, l, r, _, _ in run if l and r and l != r).most_common(1)
+        if not pair or pair[0][1] < 0.6 * len(run):
+            continue
+        a_k, b_k = tuple(pair[0][0])
+        for p, l, r, L, R in run:
+            side = (a_k, b_k) if (l == a_k or r == b_k) else (b_k, a_k)
+            road_labels += [(L, side[0]), (R, side[1])]
+        road_zone.append(blob.buffer(5))
+        print(f"  {name}: line follows the road for about {len(run) * 20} m ({a_k.title()} / {b_k.title()})")
+if road_zone:
+    rz = unary_union(road_zone)
+    grid = [(p, k) for p, k in grid if not rz.contains(p)]
+
 # 3. nearest point decides; merge by school
-pts = labels + grid
+pts = labels + road_labels + grid
 cells = voronoi_diagram(MultiPoint([p for p, _ in pts]), envelope=area.envelope.buffer(200))
 ptree = STRtree([p for p, _ in pts])
 by = {}
@@ -133,11 +255,12 @@ for k in sorted(out, key=lambda k: -out[k].area):
         out[k] = out[k].difference(seen).buffer(0)
     seen = out[k] if seen is None else seen.union(out[k])
 
-ok = sum(1 for p, k in labels if out[k].buffer(3).contains(p))
-print(f"answered points inside their school's catchment: {ok}/{len(labels)} ({ok / len(labels) * 100:.0f}%)")
+_real = [(p, k) for (p, k), m in zip(labels, lab_meta) if m[1] >= 0]
+ok = sum(1 for p, k in _real if out[k].buffer(3).contains(p))
+print(f"answered points inside their school's catchment: {ok}/{len(_real)} ({ok / len(_real) * 100:.1f}%)")
 feats = [{"type": "Feature", "properties": {**props[k], "source": "Traced from the West Vancouver Schools boundary map (~2018), refit to roads, "
           "then redrawn around the district School Locator's answers"}, "geometry": mapping(transform(B, g))} for k, g in sorted(out.items())]
 feats += [{"type": "Feature", "properties": props[k], "geometry": mapping(transform(B, g))} for k, g in single.items()]
 json.dump({"type": "FeatureCollection", "features": feats}, open(ROOT / "data/raw/45/wv_catchments_located.geojson", "w"))
-json.dump([[*B(p.x, p.y), k] for p, k in labels], open(ROOT / "data/raw/45/locator_points.json", "w"))
+json.dump([[*B(p.x, p.y), k] for p, k in _real], open(ROOT / "data/raw/45/locator_points.json", "w"))
 print("islands:", {k.title(): len(getattr(g, "geoms", [g])) for k, g in out.items() if len(getattr(g, "geoms", [g])) > 1})
