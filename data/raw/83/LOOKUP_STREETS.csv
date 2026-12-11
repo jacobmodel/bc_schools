@@ -1,0 +1,56 @@
+order,street,new_line_pieces,street_m,coverage_after_pct
+1,Sunnybrae-Canoe Point Rd,12,26258,1
+2,Tappen Notch Hill Rd,8,10857,1
+3,40 St SE,7,1643,2
+4,Calhoun Rd,7,3001,2
+5,Cedar Dr,6,2954,3
+6,Crossman Rd,5,1414,3
+7,25 St NE,5,1791,3
+8,Rosedale Ave E,4,778,3
+9,1 Ave NE,4,991,4
+10,10 Ave NE,4,3730,4
+11,20 Ave SE,4,4505,4
+12,Rashdale Rd,4,4907,5
+13,10 Ave SE,4,5306,5
+14,30 St NE,4,5368,5
+15,Deep Creek Rd,4,15291,5
+16,Bastion Creek FSR,3,565,5
+17,Wood Ave,3,1964,6
+18,40 St NE,3,3610,6
+19,20 Ave NE,3,3616,6
+20,Fred St,2,216,6
+21,Park Dr,2,338,6
+22,Wolfenden Terr,2,347,6
+23,4B Ave SE,2,364,7
+24,6 St NE,2,386,7
+25,Mathews Rd,2,410,7
+26,Ross St NE,2,478,7
+27,Furlong Rd,2,508,7
+28,20 Ave SW,2,566,7
+29,Colton Rd,2,571,7
+30,Prouty Rd,2,595,8
+31,Sun Ridge Pl,2,606,8
+32,Diamond Rock Rd,2,1290,8
+33,60 St SE,2,1534,8
+34,80 St SW,2,1629,8
+35,30 Ave NE,2,1722,8
+36,Anderson Rd,2,2165,8
+37,Highlands Dr,2,2180,8
+38,Springbend Rd,2,2300,9
+39,Arthur Lake FSR,2,2379,9
+40,James Rd,2,2469,9
+41,60 Ave NE,2,2535,9
+42,70 Ave NE,2,2669,9
+43,Shaw Rd,2,2786,9
+44,Pyott Rd,2,3126,9
+45,McLeery Rd,2,3237,9
+46,Leopold Rd,2,4009,10
+47,10 Ave SW,2,4211,10
+48,Stepney Rd,2,4461,10
+49,Lakeshore Rd NE,2,4865,10
+50,Black Rd,2,5729,10
+51,Glenmary Rd,2,6008,10
+52,Edgar Rd,2,6093,10
+53,Mallory Rd,2,7103,10
+54,Hullcar Rd,2,8891,11
+55,Back Enderby Rd,2,11381,11

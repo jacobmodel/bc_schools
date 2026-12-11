@@ -1,0 +1,20 @@
+order,street,new_line_pieces,street_m,coverage_after_pct
+1,North Park Dr,5,928,0
+2,Franklin River Rd,5,5929,1
+3,McEachern Rd,4,799,1
+4,Glenside Rd,4,1421,1
+5,4th Ave,4,2688,2
+6,Highmoor Rd,3,958,2
+7,16th Ave,3,1246,2
+8,Locke Rd,2,207,2
+9,parking lot,2,207,2
+10,Lyall Point Cres,2,311,2
+11,Dogwood St,2,401,3
+12,Hollywood St,2,555,3
+13,Elstow Rd,2,677,3
+14,Maple St,2,804,3
+15,Margaret St,2,1507,3
+16,Batty Rd,2,1997,3
+17,Harbour Rd,2,2097,3
+18,7th Ave,2,2441,4
+19,Johnston Rd,2,3029,4

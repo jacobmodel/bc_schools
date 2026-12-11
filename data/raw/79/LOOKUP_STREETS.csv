@@ -1,0 +1,55 @@
+order,street,new_line_pieces,street_m,coverage_after_pct
+1,Shawnigan Lake Rd,75,18743,10
+2,Koksilah Rd,33,10596,14
+3,Riverside Rd,15,10163,16
+4,Bench Rd,12,2428,17
+5,Lakes Rd,11,5214,19
+6,Gibbins Rd,8,4923,20
+7,Genoa Bay Rd,8,8432,21
+8,Thain Rd,7,5858,21
+9,Cowichan Lake Rd,7,16274,22
+10,Drinkwater Rd,6,4626,23
+11,Stoney Hill Rd,6,7291,24
+12,Goldstream Heights Dr,5,3539,24
+13,Somenos Rd,5,6977,25
+14,Mountain Rd,5,8711,26
+15,Trillium Way,4,409,26
+16,Howard Ave,4,684,27
+17,Herd Rd,4,8670,27
+18,Telegraph Rd,4,9464,28
+19,Cowichan Bay Rd,4,9526,28
+20,Clements St,3,144,29
+21,Deuchars Dr,3,585,29
+22,McKinstry Rd,3,607,29
+23,Beverly St,3,2562,30
+24,Boys Rd,3,2712,30
+25,Kingburne Dr,3,4332,31
+26,Lakeview Ave E,2,82,31
+27,pullout,2,183,31
+28,Brae Rd,2,214,31
+29,Champagne Dr,2,215,32
+30,Lakeview Dr,2,218,32
+31,Ardea Pl,2,228,32
+32,Arbutus Ave W,2,232,32
+33,Westhill Pl,2,245,33
+34,Hilton Rd,2,261,33
+35,Park Rd,2,287,33
+36,Third St,2,289,33
+37,Frances St,2,376,34
+38,Elk Rd,2,539,34
+39,Wilson Ave,2,597,34
+40,Sahtlam Ave E,2,672,34
+41,Moorfield Rd,2,759,35
+42,Cowichan Way,2,795,35
+43,Ashcroft Rd,2,825,35
+44,Boyles Rd,2,832,35
+45,Kingscote Rd,2,1126,36
+46,Freeman Rd,2,1223,36
+47,Hudson Rd,2,1253,36
+48,Cowerd Rd,2,1265,36
+49,Marshall Rd,2,1600,37
+50,Khenipsen Rd,2,2437,37
+51,Norcross Rd,2,2899,37
+52,Chapman Rd,2,3765,37
+53,Mays Rd,2,4615,38
+54,Cobble Hill Rd,2,6922,38
