@@ -194,6 +194,7 @@
   name: Saanich
   quality: none
 - sd: 64
+  attribution: "Gulf Islands School District Policy 3.20, Catchment Areas (www.sd64.bc.ca/3-20-catchment-areas); Salt Spring Island lines drawn from the roads it names (BC Digital Road Atlas)"
   name: Gulf Islands
   quality: none
 - sd: 67

@@ -82,6 +82,13 @@
   name: Comox Valley
   middle_schools: false
   source: "Approximate: nearest school, clipped to built-up land (the district publishes maps of recent changes only)"
+- sd: 64
+  name: Gulf Islands
+  middle_schools: false
+  clip_land: true
+  source: "Built from Gulf Islands School District Policy 3.20, Catchment Areas (one school per island; Salt Spring Island split by the trunk roads the policy names, using BC's Digital Road Atlas)"
+  elementary: {kind: polygons, path: data/raw/64/policy_elementary.geojson, name_field: School, quality: traced}
+  secondary: {kind: polygons, path: data/raw/64/policy_secondary.geojson, name_field: School, quality: traced}
 - sd: 67
   name: Okanagan Skaha
   middle_schools: false
