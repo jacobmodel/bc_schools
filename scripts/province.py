@@ -307,8 +307,10 @@ def french(sds):
             p.unlink(missing_ok=True); continue
         traced = ROOT / "data" / "raw" / str(sd) / "traced_french.geojson"
         if traced.exists():  # the district publishes immersion areas (traced from its map)
+            own_note = any(f["properties"].get("Note") for f in json.load(open(traced))["features"])  # says where it came from
             items = arcgis_polygons(sd, traced, "french", "School", "traced",
-                                    "French immersion area from the district's map. Entry is usually by application or lottery. "
+                                    ("" if own_note else "French immersion area from the district's map. ") +
+                                    "Entry is usually by application or lottery. "
                                     "Test results are for the whole school, not the immersion program alone.")
             items = [(s, polys(g.intersection(land_mask())), q, n) for s, g, q, n in items]
             fs = [feature(sd, *it) for it in items if it[1] is not None]
