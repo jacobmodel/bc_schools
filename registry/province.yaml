@@ -70,18 +70,10 @@
 - sd: 68
   name: Nanaimo-Ladysmith
   middle_schools: false
-  source: "Approximate elementary areas (nearest school on built-up land); secondary areas follow the district's published feeder-school list"
-  pairs: [[Ladysmith Intermediate, Ladysmith Primary]]
-  secondary:
-    kind: feeders
-    note: Built from the district's feeder-school list (each secondary serves its feeder elementaries' areas); elementary areas are approximate.
-    groups:
-      Cedar Secondary: [Cedar Elementary, Cinnabar Valley, Qwam Qwum Stuwixwulh]
-      Dover Bay Secondary: [Frank J. Ney, McGirr, Pleasant Valley, Randerson Ridge, Rutherford, Seaview]
-      John Barsby Secondary: [Bayview, Chase River, Georgia Avenue, Park Avenue]
-      Ladysmith Secondary: [Ladysmith Primary, Ladysmith Intermediate, North Oyster]
-      Nanaimo District Secondary: [Brechin, Fairview, Forest Park, Gabriola, Mountain View, Hammond Bay, Pauline Haarer, Quarterway]
-      Wellington Secondary: [Cilaire, Coal Tyee, Departure Bay, Rock City, Uplands Park]
+  clip_land: true
+  source: Traced from Nanaimo Ladysmith Public Schools' catchment maps (Baragar District Intelligence viewer, 2026), placed by the viewer's street grid
+  elementary: {kind: polygons, path: data/raw/68/traced_elementary.geojson, name_field: School, quality: traced, note: "Kindergarten to Grade 3 areas. The district draws separate Grade 4 to 7 areas (Ladysmith Primary's students continue at Ladysmith Intermediate); check its map for later grades. The district's large western Unassigned Area has no catchment school."}
+  secondary: {kind: polygons, path: data/raw/68/traced_secondary.geojson, name_field: School, quality: traced, note: "Grades 8 to 12. The district's large western Unassigned Area has no catchment school."}
 - sd: 69
   name: Qualicum
   middle_schools: false

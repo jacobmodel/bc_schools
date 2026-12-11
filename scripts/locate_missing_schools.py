@@ -34,6 +34,14 @@ for f in raw:
                  "efi": p["EARLY_FRENCH_IMMERSION_OFFERED"] == "YES", "francophone": p["FRANCOPHONE_PROGRAM_OFFERED"] == "YES",
                  "url": p["WEBSITE_URL"], "lat": round(lat, 6), "lon": round(lon, 6), "located": how})
     added.append(f"SD{p['DISTRICT_NUMBER']} {nm}: {how}")
+# a hand-checked point also corrects a school the register places wrongly (e.g. Mountain View, Nanaimo: ~13 km off)
+moved = []
+for r in rows:
+    m = manual.get(r.get("name"))
+    if m and str(r.get("sd")) == str(int(m["sd"])) and (abs(r["lat"] - float(m["lat"])) > 1e-4 or abs(r["lon"] - float(m["lon"])) > 1e-4):
+        r["lat"], r["lon"], r["located"] = float(m["lat"]), float(m["lon"]), m["source"]; moved.append(r["name"])
+if moved:
+    print("moved to hand-checked points:", ", ".join(moved), file=sys.stderr)
 json.dump(rows, open(BUILD / "schools_bcgw.json", "w"), ensure_ascii=False)
 print(f"placed {len(added)} schools the register lists without a location:", *added, sep="\n  ", file=sys.stderr)
 if failed:

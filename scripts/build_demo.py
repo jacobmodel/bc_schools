@@ -171,6 +171,8 @@ def main():
       for sd, f in sources(level):
         if True:
             p, g = f["properties"], shape(f["geometry"])
+            if not g.is_valid:
+                g = g.buffer(0)  # a traced outline can self-touch after simplifying
             if not p.get("school_id") and g.area < 0.05e6 * DEG * DEG:
                 continue  # tiny unnamed remnant
             quality = p["quality"] if p["quality"] in ("official", "traced", "partial") else "approximate"
