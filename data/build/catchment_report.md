@@ -1,4 +1,4 @@
-# Catchment validation (2026-12-10)
+# Catchment validation (2026-12-11)
 
 ## SD36 Surrey — official
 
@@ -96,12 +96,12 @@
 
 - source: data/raw/45/wv_catchments_located.geojson
 - catchments: 12
-- clipped WESTCOT against official neighbours: -643 m²
-- clipped HOLLYBURN against official neighbours: -1,347,455 m²
+- clipped HOLLYBURN against official neighbours: -1,344,827 m²
+- clipped WESTCOT against official neighbours: -478 m²
 - raw overlaps: none
-- simplified overlaps: 9; max 62 m²
+- simplified overlaps: 6; max 53 m²
 - overlaps ≥ 600 m²: none ✅
 - enclosed gaps > 300 m²: none ✅
 - school inside own polygon: 12/12 ✅
-- file: 45.geojson 57 KB
+- file: 45.geojson 88 KB
 

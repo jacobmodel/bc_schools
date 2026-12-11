@@ -1,7 +1,7 @@
 """West Vancouver: rebuild the catchments from points, so the School Locator's answers win cleanly.
 
 Points: every answered address range is geocoded at several house numbers (parcel points, so each sits on its lot),
-labelled with the range's Kindergarten school. Everywhere else, a 40 m grid takes its school from the traced
+labelled with the range's Kindergarten school. Everywhere else, a 25 m grid takes its school from the traced
 catchments (wv_catchments.geojson: the 2018 map refit to roads), except within 70 m of an answered address, where
 the answers alone decide. Each spot goes to its nearest point (Voronoi), cells are merged by school, smoothed,
 and clipped to West Vancouver's land; slivers and stray islands join the catchment around them.
@@ -72,8 +72,8 @@ near_answer = lab_pts.buffer(70)
 # 2. background grid from the traced map
 x0, y0, x1, y1 = area.bounds
 grid = []
-for x in np.arange(x0, x1, 40):
-    for y in np.arange(y0, y1, 40):
+for x in np.arange(x0, x1, 25):
+    for y in np.arange(y0, y1, 25):
         p = Point(x, y)
         if not area.contains(p) or near_answer.contains(p):
             continue
@@ -97,13 +97,13 @@ for c in cells.geoms:
 out = {k: unary_union(v).intersection(area).buffer(0) for k, v in by.items()}
 
 # 4. tidy: smooth the grid's staircase, then give stray islands to the catchment around them
-out = {k: g.buffer(12, join_style=1).buffer(-24, join_style=1).buffer(12, join_style=1).intersection(area) for k, g in out.items()}
+out = {k: g.buffer(20, join_style=1).buffer(-40, join_style=1).buffer(20, join_style=1).simplify(4).intersection(area) for k, g in out.items()}
 school_pt = {}  # each catchment keeps the part that holds most of its answered addresses (else its largest part)
 for k, g in list(out.items()):
     parts = list(getattr(g, "geoms", [g]))
     own = [p for p, kk in labels if kk == k]
     main = max(parts, key=lambda q: (sum(1 for p in own if q.buffer(5).contains(p)), q.area))
-    keep = [q for q in parts if q is main or q.area > 20000 or any(q.buffer(5).contains(p) for p in own)]
+    keep = [q for q in parts if q is main or q.area > 20000 or sum(1 for p in own if q.buffer(5).contains(p)) >= 3]  # one stray geocode makes no island
     out[k] = unary_union(keep)
 covered = unary_union(list(out.values()))
 for piece in getattr(area.difference(covered.buffer(0.5)), "geoms", [area.difference(covered.buffer(0.5))]):
@@ -112,6 +112,21 @@ for piece in getattr(area.difference(covered.buffer(0.5)), "geoms", [area.differ
     nb = max(out, key=lambda k: out[k].buffer(3).intersection(piece.buffer(3)).area)
     out[nb] = out[nb].union(piece.buffer(0.6)).buffer(0)
 # overlaps from the fill: first come keeps it
+seen = None
+for k in sorted(out, key=lambda k: -out[k].area):
+    if seen is not None:
+        out[k] = out[k].difference(seen).buffer(0)
+    seen = out[k] if seen is None else seen.union(out[k])
+
+# close the hairline slits left where neighbours were trimmed against each other
+from shapely.geometry import Polygon
+U = unary_union(list(out.values()))
+for poly in getattr(U, "geoms", [U]):
+    for ring in poly.interiors:
+        h = Polygon(ring)
+        if h.area < 2000:
+            nb = max(out, key=lambda k: out[k].buffer(1).intersection(h.buffer(1)).area)
+            out[nb] = out[nb].union(h.buffer(0.3)).buffer(0)
 seen = None
 for k in sorted(out, key=lambda k: -out[k].area):
     if seen is not None:
