@@ -324,7 +324,8 @@ def french(sds):
             fs = [feature(sd, *it) for it in items if it[1] is not None]
         else:
             items = nearest(sd, "elementary", land, sch=sch, only_note="The district's only French immersion school.")
-            fs = [feature(sd, s, g, "approximate", " ".join(x for x in (note, FI_NOTE) if x)) for s, g, q, note in items if g is not None]
+            own = next((e.get("french_note") for e in load_yaml(ROOT / "registry" / "province.yaml") if e["sd"] == sd), None)
+            fs = [feature(sd, s, g, "approximate", own or " ".join(x for x in (note, FI_NOTE) if x)) for s, g, q, note in items if g is not None]
         dump_json({"type": "FeatureCollection", "features": fs}, p)
         n += len(fs)
     print(f"French immersion: {n} schools in {sum(1 for sd in sds if (BUILD / 'levels' / f'french.{sd}.geojson').exists())} districts")

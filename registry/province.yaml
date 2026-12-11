@@ -84,6 +84,7 @@
   clip_land: true
   source: Traced from Nanaimo Ladysmith Public Schools' catchment maps (Baragar District Intelligence viewer, 2026), placed by the viewer's street grid
   elementary: {kind: polygons, path: data/raw/68/traced_elementary.geojson, name_field: School, quality: traced, note: "Kindergarten to Grade 3 areas. The district draws separate Grade 4 to 7 areas (Ladysmith Primary's students continue at Ladysmith Intermediate); check its map for later grades. The district's large western Unassigned Area has no catchment school."}
+  french_note: "No French immersion boundaries (Nanaimo Ladysmith Public Schools): elementary immersion is by lottery, with parents ranking their preferred school, so the area shown is only where this is the nearest immersion school. Secondary immersion: Ladysmith Secondary for Grades 8-9; Nanaimo District Secondary is the only Grade 8-12 program."
   secondary: {kind: polygons, path: data/raw/68/traced_secondary.geojson, name_field: School, quality: traced, note: "Grades 8 to 12. The district's large western Unassigned Area has no catchment school."}
 - sd: 69
   name: Qualicum
