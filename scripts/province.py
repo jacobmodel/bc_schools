@@ -242,6 +242,14 @@ def build(sd, cfg, land):
             items = lines_to_areas(sd, ROOT / src["path"], level, src.get("gap_m", 5), src.get("quality"), src.get("note"), src.get("extra"))
         elif kind == "polygons":
             items = arcgis_polygons(sd, ROOT / src["path"], level, src["name_field"], src.get("quality", "official"), src.get("note"))
+        elif kind == "polygons+nearest":  # the district maps one town only: traced there, nearest-school areas for the rest
+            items = arcgis_polygons(sd, ROOT / src["path"], level, src["name_field"], src.get("quality", "traced"), src.get("note"))
+            done = {it[0]["id"] for it in items}
+            mapped = unary_union([it[1] for it in items if it[1] is not None])
+            rest = [x for x in schools(sd, level) if x["id"] not in done]
+            more = nearest(sd, level, land, cfg.get("pairs", []) if level == "elementary" else (), sch=rest)
+            items += [(x, polys(g.difference(mapped)), q, n) for x, g, q, n in more if g is not None]
+            print(f"  SD{sd} {level}: {len(done)} traced + {len(more)} nearest-school areas")
         else:
             items = nearest(sd, level, land, cfg.get("pairs", []) if level == "elementary" else ())
             print(f"  SD{sd} {level}: {len(items)} nearest-school areas")

@@ -26,6 +26,11 @@
   elementary: {kind: polygons, path: data/raw/75/traced_elementary.geojson, name_field: School, quality: traced}
   middle: {kind: polygons, path: data/raw/75/traced_middle.geojson, name_field: School, quality: traced}
   secondary: {kind: polygons, path: data/raw/75/traced_secondary.geojson, name_field: School, quality: traced}
+- sd: 59
+  name: Peace River South
+  middle_schools: false
+  source: "Dawson Creek: Peace River South School District's 'Proposed Catchment Areas for Dawson Creek' map (2019), placed on ParcelMap BC; elsewhere approximate (nearest school, clipped to built-up land)"
+  elementary: {kind: polygons+nearest, path: data/raw/59/traced_elementary.geojson, name_field: School, quality: traced}
 - sd: 61
   name: Greater Victoria
   middle_schools: true
