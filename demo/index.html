@@ -613,6 +613,9 @@ function renderCard() {
     const d = Math.round(edgeDist(f.geometry, S.pin.lng, S.pin.lat));
     if (d < edgeThr(p)) h += ` <span class="chip warn" tabindex="0" data-tip="Your pin is close to the boundary. Check the address with the district locator.">Pin ${d} m from the line</span>`;
   }
+  // option areas: the pin also falls in another drawn (non-approximate) catchment, so families there can choose either
+  const alts = S.pin && inside(f.geometry, S.pin.lng, S.pin.lat) ? S.feats.filter(g => g !== f && g.properties.quality !== "approximate" && g.properties.school !== p.school && inside(g.geometry, S.pin.lng, S.pin.lat)) : [];
+  for (const g of alts) h += ` <button type="button" class="chip alt" data-i="${S.feats.indexOf(g)}" data-tip="${tip("Option area: this address is in the catchment of both schools, so families can choose either. " + (p.note || ""))}">Or ${esc(g.properties.school)}</button>`;
   for (const pr of p.programs || []) h += ` <span class="chip" tabindex="0" data-tip="${tip(PROG_TIP[pr] || pr)}">${esc(pr.replace(" Diploma", "").replace("IB Middle Years", "IB MYP"))}</span>`;
   if (p.locator && /^https:\/\//.test(p.locator)) h += ` <a class="chip" href="${esc(p.locator)}" target="_blank" rel="noopener" data-tip="The district’s own page for finding your catchment school. It has the final say.">Check with district ↗</a>`;
   if (st && st.kind === "grad") {
@@ -652,6 +655,7 @@ function renderCard() {
   if (el._for !== f) { el.scrollTop = 0; el._for = f; }  // a new school starts at the top of the card
   el.innerHTML = h; el.classList.add("show");
   $("#cx").onclick = closeCard;
+  el.querySelectorAll(".alt").forEach(b => b.onclick = () => select(S.feats[+b.dataset.i]));
   el.querySelectorAll(".vw").forEach(b => b.onclick = () => viewSchool(b.dataset.lv, b.dataset.slug));
   $("#nb") && ($("#nb").onclick = () => $("#numbers").showModal());
   $("#qf").onsubmit = e => { e.preventDefault(); if ($("#go")) search(f); };

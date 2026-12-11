@@ -115,6 +115,44 @@ def dnv_secondary():
     return [(k, polys(unary_union(v).buffer(0.00002).buffer(-0.00002))) for k, v in groups.items()]
 
 
+def wv_secondary():
+    """West Vancouver: each secondary serves its feeder elementaries' areas, per the district's 2026/27 feeder table
+    (data/raw/45/Catchment-Schools-26-27.pdf, copied to feeders_26_27.csv). Elementary -> elementary rows (Cypress Park
+    -> West Bay, Eagle Harbour -> Caulfeild, Lions Bay -> Gleneagles) are followed through. Westcot feeds both
+    Sentinel and West Vancouver Secondary (the School Locator lists both for every Westcot address), so its area is
+    drawn into both as an option area."""
+    import csv
+    to = {r["elementary"]: r["receiving"].split("|") for r in csv.DictReader(open(RAW / "45" / "feeders_26_27.csv"))}
+    elem = {f["properties"]["key"]: shape(f["geometry"]).buffer(0) for f in json.load(open(BUILD / "catchments" / "45.geojson"))["features"]}
+    def sec_of(k, seen=()):
+        out = []
+        for r in to.get(k, []):
+            if r.endswith("Secondary"):
+                out.append(r)
+            else:
+                nk = next((e for e in to if e in r.upper()), None)
+                if nk and nk not in seen:
+                    out += sec_of(nk, seen + (k,))
+        return out
+    groups, opt = {}, {}
+    for k, g in elem.items():
+        ss = sec_of(k)
+        if not ss:
+            print("  SD45: no secondary for", k); continue
+        for sname in ss:
+            groups.setdefault(sname, []).append(g)
+            if len(ss) > 1:
+                opt.setdefault(sname, []).append((k.title(), [x for x in ss if x != sname]))
+    cands = level_schools(45, "secondary")
+    out = []
+    for sname, gs in groups.items():
+        note = "From the district's 2026/27 feeder-school list over the traced elementary areas."
+        for ek, others in opt.get(sname, []):
+            note += f" The {ek} Elementary area is an option area: families there can choose {sname} or {' or '.join(others)}."
+        out.append((45, sname, polys(unary_union(gs).buffer(0.00002).buffer(-0.00002)), "traced", join(45, sname, unary_union(gs), cands), note))
+    return out
+
+
 def richmond_secondary():
     """Watershed on the district map's blue secondary-boundary lines, seeded at each secondary school."""
     sys.path.insert(0, str(BUILD.parent.parent / "scripts"))
@@ -157,7 +195,8 @@ def main():
     sec += official(36, surrey_secondary(), "secondary")
     sec += official(44, dnv_secondary(), "secondary")
     sec += richmond_secondary()
-    for sd in (35, 37, 40, 41, 42, 43, 45):
+    sec += wv_secondary()
+    for sd in (35, 37, 40, 41, 42, 43):
         sec += nearest(sd, "secondary")
     mid = []
     for sd in (40, 43):
@@ -166,14 +205,14 @@ def main():
     mid += [(sd, k, g, "partial", s) for sd, k, g, q, s in nearest(35, "middle", reach_m=2500)]
     for level, feats in (("secondary", sec), ("middle", mid)):
         out = []
-        for sd, key, g, q, s in feats:
+        for sd, key, g, q, s, *note in feats:
             if g is None or g.is_empty:
                 continue
             g = g.simplify(0.00003, preserve_topology=True)
             out.append({"type": "Feature", "geometry": mapping(g), "properties": {
                 "key": key, "sd": sd, "quality": q, "school": s["name"] if s else key.title() + " Secondary",
                 "school_id": s["id"] if s else None, "lat": s["lat"] if s else None, "lon": s["lon"] if s else None,
-                "rank": (s.get("fraser") or {}).get("rank") if s else None, "pct": (s.get("fraser") or {}).get("pct") if s else None}})
+                "rank": (s.get("fraser") or {}).get("rank") if s else None, "pct": (s.get("fraser") or {}).get("pct") if s else None, "note": note[0] if note else None}})
         dump_json({"type": "FeatureCollection", "features": out}, BUILD / "levels" / f"{level}.geojson")
         miss = [f["properties"]["key"] for f in out if not f["properties"]["school_id"]]
         print(level, len(out), "catchments; unmatched:", miss)
