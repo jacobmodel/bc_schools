@@ -31,6 +31,12 @@
   middle_schools: false
   source: "Dawson Creek: Peace River South School District's 'Proposed Catchment Areas for Dawson Creek' map (2019), placed on ParcelMap BC; elsewhere approximate (nearest school, clipped to built-up land)"
   elementary: {kind: polygons+nearest, path: data/raw/59/traced_elementary.geojson, name_field: School, quality: traced}
+- sd: 60
+  name: Peace River North
+  middle_schools: true
+  clip_land: true
+  source: "Elementary: Peace River North School District's Elementary_2021 catchment file (KMZ); middle and secondary approximate (nearest school, clipped to built-up land)"
+  elementary: {kind: polygons, path: data/raw/60/elementary_2021.geojson, name_field: School, quality: official, note: "District catchment file dated 2021. Ecole Central Elementary School of the Arts takes students district-wide by choice."}
 - sd: 61
   name: Greater Victoria
   middle_schools: true
