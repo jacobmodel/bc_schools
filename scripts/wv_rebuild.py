@@ -95,7 +95,11 @@ for street in ([] if os.environ.get("NO_ALONG") else sorted({r["street"] for r i
     for r in rs:
         a, b, k = int(r["from"]), int(r["to"]), _k(r)
         c = (a + b) / 2
-        opp = [x for x in rs if x["side"] != r["side"] and abs((int(x["from"]) + int(x["to"])) / 2 - c) < 150]
+        others = [x for x in rs if x["side"] != r["side"]]
+        opp = [x for x in others if int(x["from"]) <= b + 10 and int(x["to"]) >= a - 10]  # the range(s) facing it
+        if not opp:  # none overlaps: the nearest one, if close
+            near = sorted(others, key=lambda x: abs((int(x["from"]) + int(x["to"])) / 2 - c))[:1]
+            opp = [x for x in near if abs((int(x["from"]) + int(x["to"])) / 2 - c) < 150]
         if opp and all(_k(x) == k for x in opp):  # both sides agree here (one known side alone could be a boundary street)
             iv.append((a, b, k))
     if len(iv) < 2:
@@ -114,21 +118,28 @@ for street in ([] if os.environ.get("NO_ALONG") else sorted({r["street"] for r i
         mid = (merged[i][1] + merged[i + 1][0]) / 2
         merged[i][1] = mid; merged[i + 1][0] = mid
     name = street.title()
-    line = unary_union(_roads.get(name.lower(), []))
-    if line.is_empty:
+    whole = unary_union(_roads.get(name.lower(), []))
+    if whole.is_empty:
         continue
-    line = linemerge(line) if line.geom_type == "MultiLineString" else line
-    if line.geom_type != "LineString":
-        line = max(line.geoms, key=lambda g: g.length)
-    def pos(n):  # interpolate along the street between geocoded answered addresses
+    whole = linemerge(whole) if whole.geom_type == "MultiLineString" else whole
+    pieces = list(getattr(whole, "geoms", [whole]))  # a street can come in separate pieces (Keith Rd, east and west)
+    def pt(n):
         x, y, sc = geocode(f"{int(n)} {name}, West Vancouver, BC")
-        return None if x is None or sc < 80 else line.project(Point(*F(x, y)))
+        return None if x is None or sc < 80 else Point(*F(x, y))
     placed = []
     for lo, hi, k in merged:
-        p0, p1 = pos(lo), pos(hi)
-        if p0 is None or p1 is None or abs(p1 - p0) < 20:
+        a, b = pt(lo), pt(hi)
+        if a is None or b is None:
             continue
-        strip = substring(line, min(p0, p1), max(p0, p1)).buffer(50, cap_style=2).intersection(district)
+        if a.distance(b) < 20:
+            continue
+        # the street between the two end addresses: every piece of it (road data splits streets into many segments)
+        # inside a corridor along the straight line from one end to the other, cut off at the two ends
+        corridor = LineString([a.coords[0], b.coords[0]]).buffer(max(120, 0.3 * a.distance(b)), cap_style=2)
+        seg = whole.intersection(corridor)
+        if seg.is_empty or seg.length < 20:
+            continue
+        strip = seg.buffer(50, cap_style=2).intersection(corridor).intersection(district)
         for kk in out:
             if kk != k:
                 out[kk] = out[kk].difference(strip).buffer(0)
@@ -214,11 +225,11 @@ for page in glob.glob(str(ROOT / "data/raw/45/locator/*_ranges.html")):
     out[k] = out[k].union(zone).buffer(0)
     print(f"  {street.title()}: every address goes to {k.title()}, so the street and its lots do")
 # Fill to the shore: the 2018 trace's coastline was rough and left waterfront lots in no catchment. Everything on
-# West Vancouver's land (municipal boundary, BC coastline) that no catchment covers goes to the catchment it borders most.
+# West Vancouver's land (its municipal boundary, which follows the shore) that no catchment covers goes to the catchment it borders most.
 muni = unary_union([transform(F, shape(f["geometry"])) for f in json.load(open(ROOT / "data/raw/basemap/metro/municipalities.json"))["features"]
                     if f["properties"].get("ADMIN_AREA_ABBREVIATION") == "West Vancouver"]).buffer(0)
 land = transform(F, shape(json.load(open(ROOT / "data/build/bc_land.json"))["geometry"])).buffer(0)
-gap = muni.intersection(land).difference(unary_union(list(out.values())).buffer(1))
+gap = muni.intersection(land).difference(unary_union(list(out.values())).buffer(1))  # (municipal boundary alone scored worse)
 filled = 0
 for piece in getattr(gap, "geoms", [gap]):
     if piece.area < 50:
