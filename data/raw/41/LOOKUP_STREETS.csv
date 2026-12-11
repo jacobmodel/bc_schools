@@ -1,0 +1,42 @@
+order,street,new_line_pieces,street_m,coverage_after_pct
+1,Canada Way,123,10738,25
+2,Gaglardi Way,45,11032,34
+3,12th Ave,35,4146,41
+4,Willingdon Ave,35,11852,48
+5,Union St,20,4882,52
+6,Kingsway,19,7016,56
+7,Kensington Ave,17,6422,59
+8,Marine Way,15,10735,62
+9,Broadway,14,6632,65
+10,Carson St,9,2443,67
+11,Hastings St,9,7444,69
+12,Penzance Dr,7,1815,70
+13,Kitchener St,7,3722,72
+14,Burnaby Mountain Pky,6,4164,73
+15,Glenlyon Pky,5,3213,74
+16,Halifax St,5,4128,75
+17,Rumble St,5,4622,76
+18,Bainbridge Ave,4,1231,77
+19,MacDonald Ave,4,2177,77
+20,Still Creek Ave,4,2293,78
+21,Portland St,4,3173,79
+22,Eastlake Dr,3,1660,80
+23,Moscrop St,3,1910,80
+24,Norland Ave,3,2005,81
+25,Marine Dr,3,5278,81
+26,Cumberland Pl,2,269,82
+27,Mark Cres,2,360,82
+28,Glenwood Dr,2,362,83
+29,Smith St,2,415,83
+30,Lowland Dr,2,718,83
+31,Regent St,2,1120,84
+32,Riverbend Dr,2,1397,84
+33,Manor St,2,1423,85
+34,Eton St,2,1597,85
+35,Grant St,2,1963,85
+36,15th Ave,2,2164,86
+37,Pender St,2,2243,86
+38,Carleton Ave,2,2268,87
+39,Springer Ave,2,2300,87
+40,University Dr,2,5446,88
+41,Boundary Rd,2,5813,88

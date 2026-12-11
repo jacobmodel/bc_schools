@@ -1,0 +1,50 @@
+# Burnaby (SD 41) School Locator lookups, round 1
+
+Locator: https://mybaragar.com/index.cfm?event=page.SchoolLocatorPublic&DistrictCode=BC41
+
+For each street: type the street name only (no house number), solve the CAPTCHA, then save the page that lists the
+address ranges (File > Save Page As, 'Webpage, HTML only') as `<street>_ranges.html` and upload it. Order matters:
+the first streets cover the most catchment lines. The % is how much of Burnaby's ~100 km of elementary lines are
+checked once that street is done.
+
+- [ ]  1. Canada Way  (25%)
+- [ ]  2. Gaglardi Way  (34%)
+- [ ]  3. 12th Ave  (41%)
+- [ ]  4. Willingdon Ave  (48%)
+- [ ]  5. Union St  (52%)
+- [ ]  6. Kingsway  (56%)
+- [ ]  7. Kensington Ave  (59%)
+- [ ]  8. Marine Way  (62%)
+- [ ]  9. Broadway  (65%)
+- [ ] 10. Carson St  (67%)
+- [ ] 11. Hastings St  (69%)
+- [ ] 12. Penzance Dr  (70%)
+- [ ] 13. Kitchener St  (72%)
+- [ ] 14. Burnaby Mountain Pky  (73%)
+- [ ] 15. Glenlyon Pky  (74%)
+- [ ] 16. Halifax St  (75%)
+- [ ] 17. Rumble St  (76%)
+- [ ] 18. Bainbridge Ave  (77%)
+- [ ] 19. MacDonald Ave  (77%)
+- [ ] 20. Still Creek Ave  (78%)
+- [ ] 21. Portland St  (79%)
+- [ ] 22. Eastlake Dr  (80%)
+- [ ] 23. Moscrop St  (80%)
+- [ ] 24. Norland Ave  (81%)
+- [ ] 25. Marine Dr  (81%)
+- [ ] 26. Cumberland Pl  (82%)
+- [ ] 27. Mark Cres  (82%)
+- [ ] 28. Glenwood Dr  (83%)
+- [ ] 29. Smith St  (83%)
+- [ ] 30. Lowland Dr  (83%)
+- [ ] 31. Regent St  (84%)
+- [ ] 32. Riverbend Dr  (84%)
+- [ ] 33. Manor St  (85%)
+- [ ] 34. Eton St  (85%)
+- [ ] 35. Grant St  (85%)
+- [ ] 36. 15th Ave  (86%)
+- [ ] 37. Pender St  (86%)
+- [ ] 38. Carleton Ave  (87%)
+- [ ] 39. Springer Ave  (87%)
+- [ ] 40. University Dr  (88%)
+- [ ] 41. Boundary Rd  (88%)
