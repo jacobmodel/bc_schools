@@ -65,6 +65,11 @@ def image_roads(rgb):
     bg = ndimage.median_filter(g, size=9)
     sat = rgb.max(2) - rgb.min(2)
     m = ((g - bg) > 7) & (g > 170) & (sat < 60)
+    if os.environ.get("COLOURED_ROADS"):   # highways drawn in purple/pink and main roads in yellow (wide views)
+        r, gg, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+        purple = (r > 170) & (b > 170) & (gg < r - 25) & (gg < b - 25)
+        yellow = (r > 220) & (gg > 180) & (b < 160) & (r - b > 70)
+        m = m | purple | yellow
     m = ndimage.binary_opening(m, structure=np.ones((1, 1)))
     return m.astype(np.float32)
 
@@ -114,8 +119,10 @@ def outline_area(rgb):
     hue = (k + 0.5) / 72
     d = np.minimum(np.abs(h - hue), 1 - np.abs(h - hue))
     border = strong & (d < 0.04)
-    border = ndimage.binary_closing(border, iterations=2)
-    filled = ndimage.binary_fill_holes(border)
+    tint = (d < 0.05) & (s > 0.10) & (v > 0.55)          # the area's own semi-transparent fill
+    region = ndimage.binary_closing(border | tint, iterations=3)
+    filled = ndimage.binary_fill_holes(region)
+    filled = ndimage.binary_opening(filled, iterations=3)
     lab, n = ndimage.label(filled)
     if n == 0:
         return None, hue
@@ -173,21 +180,27 @@ def main():
     ir = image_roads(rgb)
     cx, cy = T(lon, lat)
     # the school is inside the shaded area: centre the search on it, at the area's centroid offset unknown -> pad
-    coarse = np.exp(np.linspace(np.log(3), np.log(250), 70))
+    lo, hi = (float(x) for x in os.environ.get('SCALES', '3,250').split(','))
+    coarse = np.exp(np.linspace(np.log(lo), np.log(hi), 70))
     iw = image_water(rgb) if LAKES else None
     lakes, ltree = load_lakes()
-    allc = []
-    fit(ir, roads, tree, cx, cy, coarse, pad=1.0, img_water=iw, lakes=lakes, ltree=ltree, all_out=allc)
-    # local maxima over scale, best five, each refined; keep the best refined fit
-    zs = [c[0] for c in allc]
-    peaks = [allc[i] for i in range(len(allc)) if (i == 0 or zs[i] >= zs[i - 1]) and (i == len(allc) - 1 or zs[i] >= zs[i + 1])]
-    best = None
-    for z0, s0, X0, Y0 in sorted(peaks, reverse=True)[:5]:
-        fine = s0 * np.exp(np.linspace(-0.05, 0.05, 21))
-        r = fit(ir, roads, tree, X0 + W * s0 / 2, Y0 - H * s0 / 2, fine, pad=0.15, img_water=iw, lakes=lakes, ltree=ltree)
-        if r and (best is None or r[0] > best[0]):
-            best = r
-    z, s, X0, Y0 = best
+    prev = os.environ.get("REUSE")                        # reuse a saved placement: only re-trace the area
+    if prev:
+        pp = json.load(open(prev))["features"][0]["properties"]
+        z, s, X0, Y0 = pp["z"], pp["scale_m_per_px"], pp["x0"], pp["y0"]
+    allc = [] if not prev else None
+    if not prev:
+      fit(ir, roads, tree, cx, cy, coarse, pad=1.0, img_water=iw, lakes=lakes, ltree=ltree, all_out=allc)
+      # local maxima over scale, best five, each refined; keep the best refined fit
+      zs = [c[0] for c in allc]
+      peaks = [allc[i] for i in range(len(allc)) if (i == 0 or zs[i] >= zs[i - 1]) and (i == len(allc) - 1 or zs[i] >= zs[i + 1])]
+      best = None
+      for z0, s0, X0, Y0 in sorted(peaks, reverse=True)[:5]:
+          fine = s0 * np.exp(np.linspace(-0.05, 0.05, 21))
+          r = fit(ir, roads, tree, X0 + W * s0 / 2, Y0 - H * s0 / 2, fine, pad=0.15, img_water=iw, lakes=lakes, ltree=ltree)
+          if r and (best is None or r[0] > best[0]):
+              best = r
+      z, s, X0, Y0 = best
     # check: share of image road pixels within 1.5 px of a real road at the fit
     win = box(X0, Y0 - H * s, X0 + W * s, Y0)
     R = features.rasterize([(g, 1) for g in (roads[i] for i in tree.query(win))], out_shape=(H, W), transform=Affine(s, 0, X0, 0, -s, Y0), all_touched=True)

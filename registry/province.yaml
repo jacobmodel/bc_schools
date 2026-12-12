@@ -26,6 +26,19 @@
   elementary: {kind: polygons, path: data/raw/75/traced_elementary.geojson, name_field: School, quality: traced}
   middle: {kind: polygons, path: data/raw/75/traced_middle.geojson, name_field: School, quality: traced}
   secondary: {kind: polygons, path: data/raw/75/traced_secondary.geojson, name_field: School, quality: traced}
+- sd: 46
+  name: Sunshine Coast
+  middle_schools: false
+  clip_land: true
+  source: "Traced from Sunshine Coast School District's catchment maps (Regulation 4130, revised 2022), placed by matching their roads to BC's Digital Road Atlas"
+  elementary: {kind: polygons, path: data/raw/46/traced_elementary.geojson, name_field: School, quality: traced, note: "From the district's Regulation 4130 catchment maps (PDF, last revised 2022). Check an address with the district's school finder."}
+  secondary:
+    kind: feeders
+    note: From the district's secondary catchment map, which follows these elementary catchments; elementary areas are traced from its 2022 maps.
+    groups:
+      Pender Harbour Elem-Secondary: [Madeira Park Elementary]
+      Chatelech Secondary: [Halfmoon Bay Elementary, Kinnikinnick Elementary, West Sechelt Elementary, Davis Bay Elementary]
+      Elphinstone Secondary: [Roberts Creek Elementary, Cedar Grove Elementary, Gibsons Elementary, Langdale Elementary]
 - sd: 59
   name: Peace River South
   middle_schools: false
