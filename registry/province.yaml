@@ -83,7 +83,10 @@
 - sd: 22
   name: Vernon
   middle_schools: false
-  source: "Approximate: nearest school, clipped to built-up land"
+  clip_land: true
+  source: "Traced from Vernon School District's per-school catchment boundary maps (2026), placed by matching their roads and lakes to BC's Digital Road Atlas and Freshwater Atlas (three rural maps placed by their town labels)"
+  elementary: {kind: polygons, path: data/raw/22/traced_elementary.geojson, name_field: School, quality: traced, note: "From the district's catchment boundary maps (2026), which it marks as for general reference only; use its School Locator to confirm an address. Ecole Beairsto is a district-wide French immersion school."}
+  secondary: {kind: polygons+nearest, path: data/raw/22/traced_secondary.geojson, name_field: School, quality: traced, note: "From the district's catchment boundary maps (2026), for general reference only; confirm with its School Locator."}
 - sd: 73
   name: Kamloops-Thompson
   middle_schools: false

@@ -116,7 +116,7 @@ def outline_area(rgb):
     strong = (s > float(os.environ.get('OUTLINE_S', 0.55))) & (v > 0.45)
     hist = np.bincount((h[strong] * 72).astype(int), minlength=73)
     k = int(np.argmax(hist))
-    hue = (k + 0.5) / 72
+    hue = float(os.environ["OUTLINE_HUE"]) if os.environ.get("OUTLINE_HUE") else (k + 0.5) / 72
     d = np.minimum(np.abs(h - hue), 1 - np.abs(h - hue))
     border = strong & (d < 0.04)
     tint = (d < 0.05) & (s > 0.10) & (v > 0.55)          # the area's own semi-transparent fill
