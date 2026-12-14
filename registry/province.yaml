@@ -184,3 +184,11 @@
   school_notes:
     "Laurie Middle School": "Since 2024/25, Laurie's area includes all of Amy Woodland's former catchment; the Gold Creek area can choose Laurie or Parkland (district, January 2024). The middle-school area shown is approximate (nearest school)."
     "Parkland Middle School": "The Gold Creek area can choose Laurie or Parkland (district, January 2024). The middle-school area shown is approximate (nearest school)."
+- sd: 35
+  name: Langley
+  middle_schools: false   # Langley's middle schools serve only some neighbourhoods: drawn by build_levels.py
+  clip_land: true
+  source: "Langley School District's catchment maps (GeoPDFs from ArcGIS: September 2025 elementary map and September 2025 combined schools map), read directly from the maps' georeferenced vector shapes."
+  elementary: {kind: polygons, path: data/raw/35/official_elementary_2025.geojson, name_field: School, quality: official, note: "From the district's September 2025 catchment map. Two new schools open in Willoughby in September 2027 with new boundaries there (district, December 2026); check the district's Catchment Maps page from January 2027."}
+  secondary: {kind: polygons, path: data/raw/35/official_secondary_2025.geojson, name_field: School, quality: official, note: "From the district's September 2025 combined schools map. Willoughby boundaries change in September 2027 when Emery Dosdall Secondary opens (district, December 2026)."}
+  french_note: "Langley has no French immersion catchments: immersion is a choice program with a lottery, not by home address (Langley School District, December 2026). The area shown is only where this is the nearest immersion school."
