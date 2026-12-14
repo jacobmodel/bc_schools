@@ -123,6 +123,9 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:6px;borde
 .disc-line{font-size:11.5px;line-height:1.35;opacity:.78;margin:10px 0 0}
 #legend .disc-line{margin-top:6px}
 .linkish{background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit}
+#firstrun{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:2000;max-width:min(560px,calc(100vw - 24px));background:#fffdf7;border-left:4px solid #c98a00;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.18);padding:12px 14px;font-size:13px;line-height:1.4}
+#firstrun .row{display:flex;gap:10px;justify-content:flex-end;margin-top:8px}
+#firstrun button.ok{background:#111;color:#fff;border:0;border-radius:8px;padding:6px 14px;font:inherit;cursor:pointer}
 </style>
 </head>
 <body>
@@ -146,6 +149,12 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:6px;borde
   <li>A catchment gives priority for a seat, not a guaranteed seat, and schools can fill up.</li>
   <li>Before buying, renting or registering, confirm the address with the district. Each school card links to the district’s page where one is available.</li>
   <li>This map isn’t affiliated with or endorsed by any school district or the Ministry of Education.</li></ul></div>
+  <div class="disc"><h4>Use at your own risk</h4>
+  <ul><li>This is a free personal project shared between parents, provided “as is”, with no warranty of any kind that it is accurate, complete or current.</li>
+  <li>It is general information only, not legal, real estate, financial or education advice. Don’t rely on it alone to decide where to buy, rent or enrol.</li>
+  <li>To the fullest extent the law allows, the people who made and shared it are not liable for any loss or decision based on it, including a home bought or rented on the strength of a catchment shown here.</li>
+  <li>School results and rankings come from the Ministry of Education and the Fraser Institute. They are one narrow view of a school and belong to their publishers. Listings belong to their brokerages and boards.</li>
+  <li>By using the map you accept these terms.</li></ul></div>
   <h4>How the Zealty part works</h4>
   <ul><li>Runs through <i>your</i> Zealty connector in Claude; no keys or servers in this page.</li>
   <li>Searches the Zealty neighbourhoods (and, where they fit tightly, postal areas) around the catchment, then keeps only homes inside the line.</li>
@@ -1166,6 +1175,14 @@ if (window.claude && typeof window.claude.use === "function") {
   }).catch(() => setStatus("off"));
 } else setTimeout(() => setStatus("off"), 0);
 }
+(() => { let seen = false; try { seen = localStorage.getItem("disc-ok") === "1"; } catch (e) {}
+  if (seen) return;
+  const d = document.createElement("div"); d.id = "firstrun"; d.setAttribute("role", "note");
+  d.innerHTML = `<b>A best-effort map, not an official source.</b> Catchments, programs and seats are set by each school district and change over time. Always confirm an address with the district before buying, renting or registering. Provided as is, at your own risk. <div class="row"><button type="button" class="linkish" id="frmore">Details</button><button type="button" class="ok" id="frok">I understand</button></div>`;
+  document.body.appendChild(d);
+  d.querySelector("#frmore").onclick = () => document.getElementById("about").showModal();
+  d.querySelector("#frok").onclick = () => { try { localStorage.setItem("disc-ok", "1"); } catch (e) {} d.remove(); };
+})();
 </script>
 </body>
 </html>
