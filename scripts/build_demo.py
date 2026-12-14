@@ -77,6 +77,7 @@ def delta_region(g):
 
 def main():
     reg = {e["sd"]: e for e in load_yaml(ROOT / "registry" / "districts.yaml")}
+    prov_src = {e["sd"]: e["source"] for e in load_yaml(ROOT / "registry" / "province.yaml") if e.get("source")}
     hoods_all = json.load(open(ROOT / "registry" / "zealty_neighbourhoods.json"))
     gns = {}
     for f in [f for p in sorted((RAW / "basemap").glob("*/names.json")) for f in json.load(open(p))["features"]]:
@@ -248,7 +249,7 @@ def main():
                 **({"programs": programs(sd, p["school"])} if level == "secondary" and programs(sd, p["school"]) else {}),
                 "search": search, "edges": edges_for(g, roads), **({"k7": True} if p.get("k7") else {}),
                 **({"feeds": feeds(g)} if level == "elementary" else {})}})
-      srcs = {str(sd): reg[sd].get("attribution") or ("Approximate: nearest-school areas from BC school locations"
+      srcs = {str(sd): reg[sd].get("attribution") or prov_src.get(sd) or ("Approximate: nearest-school areas from BC school locations"
                                                       if reg[sd]["quality"] == "none" else reg[sd].get("source"))
               for sd in SDS}
       import numpy as np

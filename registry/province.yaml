@@ -132,3 +132,10 @@
   elementary: {kind: polygons, path: data/raw/72/traced_elementary.geojson, name_field: School, quality: traced, note: "Kindergarten to Grade 5 areas. The district draws separate Grade 6 areas; check its map for Grade 6."}
   middle: {kind: polygons, path: data/raw/72/traced_middle.geojson, name_field: School, quality: traced, note: "Grade 7 and 8 areas."}
   secondary: {kind: polygons, path: data/raw/72/traced_secondary.geojson, name_field: School, quality: traced}
+- sd: 42
+  name: Maple Ridge-Pitt Meadows
+  middle_schools: false
+  clip_land: true
+  source: "Traced from Maple Ridge-Pitt Meadows School District's catchment maps on its School Locator page (elementary 2019, secondary, early French immersion 2023), placed by matching their roads to BC's Digital Road Atlas. The district calls the maps high-level; its School Locator is the authority."
+  elementary: {kind: polygons, path: data/raw/42/traced_elementary.geojson, name_field: School, quality: traced, note: "From the district's 2019 elementary catchment map, which it describes as high-level; boundaries may have changed since, so confirm an address with its School Locator."}
+  secondary: {kind: polygons, path: data/raw/42/traced_secondary.geojson, name_field: School, quality: traced, note: "From the district's secondary catchment map, which it describes as high-level; confirm an address with its School Locator."}
