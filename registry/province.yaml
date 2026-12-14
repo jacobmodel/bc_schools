@@ -192,3 +192,15 @@
   elementary: {kind: polygons, path: data/raw/35/official_elementary_2025.geojson, name_field: School, quality: official, note: "From the district's September 2025 catchment map. Two new schools open in Willoughby in September 2027 with new boundaries there (district, December 2026); check the district's Catchment Maps page from January 2027."}
   secondary: {kind: polygons, path: data/raw/35/official_secondary_2025.geojson, name_field: School, quality: official, note: "From the district's September 2025 combined schools map. Willoughby boundaries change in September 2027 when Emery Dosdall Secondary opens (district, December 2026)."}
   french_note: "Langley has no French immersion catchments: immersion is a choice program with a lottery, not by home address (Langley School District, December 2026). The area shown is only where this is the nearest immersion school."
+- sd: 28
+  name: Quesnel
+  middle_schools: false
+  clip_land: true
+  source: "Quesnel School District's elementary catchment map (Google My Maps, linked from its Registration page, 2026): the district's own polygons. Secondary: nearest school."
+  elementary: {kind: polygons, path: data/raw/28/official_elementary.geojson, name_field: School, quality: official, note: "From the district's catchment map; confirm with the district before registering."}
+- sd: 74
+  name: Gold Trail
+  middle_schools: false
+  source: "Approximate: nearest school, clipped to built-up land where mapped. Gold Trail School District has no school catchments, only a district-wide catchment (district, December 2026)."
+  elementary: {kind: nearest, note: "Gold Trail has no school catchments, only a district-wide catchment (district, December 2026): the area shown is just where this is the nearest school."}
+  secondary: {kind: nearest, note: "Gold Trail has no school catchments, only a district-wide catchment (district, December 2026): the area shown is just where this is the nearest school."}
