@@ -139,3 +139,39 @@
   source: "Traced from Maple Ridge-Pitt Meadows School District's catchment maps on its School Locator page (elementary 2019, secondary, early French immersion 2023), placed by matching their roads to BC's Digital Road Atlas. The district calls the maps high-level; its School Locator is the authority."
   elementary: {kind: polygons, path: data/raw/42/traced_elementary.geojson, name_field: School, quality: traced, note: "From the district's 2019 elementary catchment map, which it describes as high-level; boundaries may have changed since, so confirm an address with its School Locator."}
   secondary: {kind: polygons, path: data/raw/42/traced_secondary.geojson, name_field: School, quality: traced, note: "From the district's secondary catchment map, which it describes as high-level; confirm an address with its School Locator."}
+- sd: 47
+  name: qathet
+  middle_schools: false
+  clip_land: true
+  source: "qathet School District's catchment boundary lines (its Google My Maps for each school, linked from its Catchment Areas page, 2026), closed along the coastline; Texada Elementary covers Texada Island. Uninhabited backcountry is left unassigned."
+  elementary: {kind: polygons, path: data/raw/47/elementary_from_district_lines.geojson, name_field: School, quality: official, note: "The district's own boundary lines, drawn roughly on a web map; near a line, go by the district's written description and confirm with the district."}
+  french_note: "French immersion is at James Thomson Elementary, and its catchment is all of the qathet region (qathet School District)."
+- sd: 91
+  name: Nechako Lakes
+  middle_schools: false
+  source: "Approximate: nearest school, clipped to built-up land where mapped. Nechako Lakes School District defines its catchments in words (Administrative Procedure 301.1, School Attendance Areas, revised February 2025), shown on each school."
+  elementary: {kind: nearest, note: "Approximate area (nearest school). The district's own description follows, and the district decides."}
+  secondary: {kind: nearest, note: "Approximate area (nearest school). The district's own description follows, and the district decides."}
+  french_note: "French immersion at W.L. McLeod Elementary is open to the whole Vanderhoof area (Nechako Lakes School District, AP 301.1)."
+  school_notes:
+    "Babine Elem-Secondary": "District's description: the communities of and rural areas around Granisle and Topley Landing."
+    "David Hoy Elementary": "District's description: open attendance within the Fort St. James area."
+    "Decker Lake Elementary": "District's description: from the boundary with SD 54 (Bulkley Valley) east along Highway 16, including the Broman Lake Frontage Road, Forestdale Canyon Road and Babine Lake Road; Mulvaney Crescent is excluded."
+    "Evelyn Dickson Elementary": "District's description: south of Highway 16 from MacDonald Road, including Derksen Road and Markay Drive, to Willowvale Road south (inclusive); west side of Blackwater and north of Sinkut Lake Road (inclusive), and west of Tatuk Road. Students living on Saik'uz First Nation may attend Evelyn Dickson or W.L. McLeod."
+    "Fort St. James Secondary": "District's description: open attendance within the Fort St. James area."
+    "Francois Lake Elementary": "District's description: south of Bald Hill Road (inclusive) on Highway 35, and the north side of Francois Lake."
+    "Fraser Lake Elem-Secondary": "District's description: north and south of Highway 16, east to Willowvale Road (not included) and west to Raymond Road."
+    "Grassy Plains School": "District's description: the south side of Francois Lake."
+    "Lakes District Secondary": "District's description: open attendance within the Burns Lake area, including secondary students from the south side of Francois Lake."
+    "Mapes Elementary": "District's description: east of the MacDonald Road/Blackwater Road junction to Cluculz Lake; east of Blackwater Road from the highway to the Sinkut Lake Road junction, and beyond the junction both sides of Blackwater Road (including Langston Road)."
+    "Mouse Mountain Elementary": "District's description: north and south of Highway 16, east to Willowvale Road (not included) and west to Raymond Road."
+    "Nechako Valley Secondary": "District's description: open attendance within the Vanderhoof area."
+    "Sinkut View Elementary": "District's description: north of the Nechako River, including homes along Vines Road off Highway 27, west of Hospital Road and west of McLeod Road."
+    "William Konkin Elementary": "District's description: Mulvaney Crescent and east of Babine Lake Road along Highway 16 to Raymond Road, and south on Highway 35 to Bald Hill Road."
+    "W L McLeod Elementary": "District's description: north of Highway 16 from MacDonald Road to Willowvale Road north (inclusive), excluding Sinkut View's area. Students living on Saik'uz First Nation may attend Evelyn Dickson or W.L. McLeod. Its French immersion program is open to the whole Vanderhoof area."
+- sd: 85
+  name: Vancouver Island North
+  middle_schools: false
+  source: "Approximate: nearest school, clipped to built-up land where mapped. Vancouver Island North School District (email, December 2026): catchments follow communities, and only Port Hardy is split between two schools."
+  elementary: {kind: nearest, note: "Vancouver Island North's catchments follow communities (district, December 2026): each community's school serves it. Only Port Hardy is split, between Eagle View and Fort Rupert (about 11 km out of town); the line between those two here is approximate."}
+  secondary: {kind: nearest, note: "Vancouver Island North's catchments follow communities (district, December 2026): Port Hardy Secondary serves Port Hardy, North Island Secondary serves Port McNeill. Approximate area."}

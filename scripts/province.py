@@ -254,6 +254,10 @@ def build(sd, cfg, land):
             items = nearest(sd, level, land, cfg.get("pairs", []) if level == "elementary" else ())
             print(f"  SD{sd} {level}: {len(items)} nearest-school areas")
 
+        # the district's own words: a note for the level's areas (nearest-school areas too) and per-school descriptions
+        sn = cfg.get("school_notes") or {}
+        lvl_note = src.get("note") if kind == "nearest" else None
+        items = [(s, g, q, " ".join(x for x in (n, lvl_note, sn.get(s["name"])) if x) or None) for s, g, q, n in items]
         if level == "elementary":
             elem_items = items
         if cfg.get("clip_land"):

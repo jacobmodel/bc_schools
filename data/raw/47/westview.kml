@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Westview Elementary Catchment Area</name>
+    <description>The south boundary to be located at Deighton Creek (just south of Myrtle Point). The north boundary has been expanded to Duncan street. It also extends south of Valley Road through Paradise Valley, including Padgett and adjoining roads.</description>
+    <Style id="icon-503-FF8277-normal">
+      <IconStyle>
+        <color>ff7782ff</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+        <hotSpot x="16" xunits="pixels" y="32" yunits="insetPixels"/>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="icon-503-FF8277-highlight">
+      <IconStyle>
+        <color>ff7782ff</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+        <hotSpot x="16" xunits="pixels" y="32" yunits="insetPixels"/>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1.1</scale>
+      </LabelStyle>
+    </Style>
+    <StyleMap id="icon-503-FF8277">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-503-FF8277-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-503-FF8277-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="line-000000-4000-normal">
+      <LineStyle>
+        <color>ff000000</color>
+        <width>4</width>
+      </LineStyle>
+    </Style>
+    <Style id="line-000000-4000-highlight">
+      <LineStyle>
+        <color>ff000000</color>
+        <width>6</width>
+      </LineStyle>
+    </Style>
+    <StyleMap id="line-000000-4000">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#line-000000-4000-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#line-000000-4000-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Folder>
+      <name>Untitled layer</name>
+      <Placemark>
+        <name>Westview Elementary Catchment</name>
+        <description>description: The south boundary to be located at Deighton Creek (just south of Myrtle Point). The north boundary has been expanded to Duncan street. It also extends south of Valley Road through Paradise Valley, including Padgett and adjoining roads.</description>
+        <styleUrl>#line-000000-4000</styleUrl>
+        <ExtendedData>
+          <Data name="description">
+            <value>The south boundary to be located at Deighton Creek (just south of Myrtle Point). The north boundary has been expanded to Duncan street. It also extends south of Valley Road through Paradise Valley, including Padgett and adjoining roads.</value>
+          </Data>
+        </ExtendedData>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>
+            -124.529943466187,49.8359895741849,0
+            -124.51681137085,49.8359342152653,0
+            -124.513120651245,49.8370967392692,0
+            -124.492177963257,49.8368753082803,0
+            -124.476385116577,49.8316160242742,0
+            -124.46496963501,49.8170531280923,0
+            -124.465484619141,49.7951728608167,0
+            -124.468059539795,49.7926795446036,0
+          </coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>3900 Selkirk</name>
+        <description>description: Westview Elementary Scgiik</description>
+        <styleUrl>#icon-503-FF8277</styleUrl>
+        <ExtendedData>
+          <Data name="description">
+            <value>Westview Elementary Scgiik</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>
+            -124.518613815308,49.8217325594112,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Line 3</name>
+        <description>description: </description>
+        <styleUrl>#line-000000-4000</styleUrl>
+        <ExtendedData>
+          <Data name="description">
+            <value/>
+          </Data>
+        </ExtendedData>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>
+            -124.5299435,49.8359896,0
+            -124.5249945,49.8228866,0
+            -124.5265961,49.8149121,0
+            -124.5222479,49.8059757,0
+            -124.5026785,49.7994755,0
+            -124.4935221,49.7985159,0
+            -124.4856257,49.7992539,0
+            -124.4680595,49.7926795,0
+          </coordinates>
+        </LineString>
+      </Placemark>
+    </Folder>
+  </Document>
+</kml>
