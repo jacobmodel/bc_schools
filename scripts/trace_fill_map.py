@@ -44,6 +44,9 @@ def main():
     discs = ndimage.binary_fill_holes(ndimage.binary_dilation(discs, iterations=5))
     disc_lab, _ = ndimage.label(discs)
     walls = thick & ~discs
+    if os.environ.get("RED_LINES"):         # thin red boundary lines on a white map: every red pixel is a wall
+        red = (rgb[..., 0] > 170) & (rgb[..., 1] < 110) & (rgb[..., 2] < 110)
+        walls |= ndimage.binary_dilation(red, iterations=int(os.environ["RED_LINES"]))
     if os.environ.get("GREY_WALLS"):        # light-grey boundary lines, thicker than the (darker) road lines
         lo, hi, it = (int(x) for x in os.environ["GREY_WALLS"].split(","))
         gw = (sat < 0.08) & (mx >= lo) & (mx <= hi)
@@ -75,7 +78,8 @@ def main():
     seg[walls] = 0                          # wall pixels go to the nearer side
     near = ndimage.distance_transform_edt(seg == 0, return_distances=False, return_indices=True)
     seg = seg[near[0], near[1]]
-    fit = json.load(open(fitp))["px_to_utm"]
+    fitd = json.load(open(fitp)); fit = fitd["px_to_utm"]
+    B = Transformer.from_crs(int(fitd.get("crs", "EPSG:26910").split(":")[1]), 4326, always_xy=True).transform
     tf = Affine(fit[0], fit[1], fit[2], fit[3], fit[4], fit[5])
     feats = []
     for i, name in enumerate(names, 1):

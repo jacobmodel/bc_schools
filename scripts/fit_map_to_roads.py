@@ -77,7 +77,7 @@ def main():
         return z_score, k, img.shape
 
     best = None
-    cell = 40.0
+    cell = float(os.environ.get("COARSE_CELL", 40))
     ref, tf = ref_grid(cell)
     for s in np.arange(lo, hi, (hi - lo) / 24):
         for ang in np.arange(a0, a1 + 1e-9, da):
@@ -85,7 +85,7 @@ def main():
             if best is None or zs > best[0]:
                 best = (zs, s, ang)
     print("coarse", best, file=sys.stderr)
-    cell = 15.0
+    cell = float(os.environ.get("FINE_CELL", 15))
     ref, tf = ref_grid(cell)
     fine = None
     for s in np.linspace(best[1] * 0.97, best[1] * 1.03, 13):

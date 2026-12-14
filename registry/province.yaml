@@ -175,3 +175,12 @@
   source: "Approximate: nearest school, clipped to built-up land where mapped. Vancouver Island North School District (email, December 2026): catchments follow communities, and only Port Hardy is split between two schools."
   elementary: {kind: nearest, note: "Vancouver Island North's catchments follow communities (district, December 2026): each community's school serves it. Only Port Hardy is split, between Eagle View and Fort Rupert (about 11 km out of town); the line between those two here is approximate."}
   secondary: {kind: nearest, note: "Vancouver Island North's catchments follow communities (district, December 2026): Port Hardy Secondary serves Port Hardy, North Island Secondary serves Port McNeill. Approximate area."}
+- sd: 5
+  name: Southeast Kootenay
+  middle_schools: true
+  clip_land: true
+  source: "Cranbrook: traced from School District No. 5's catchment maps (January 2024 boundary review), placed by its school locations and roads, with the board's approved changes of January 2024 (Gold Creek and part of Steeples to Highlands) and January 2025 (Amy Woodland's area split into five zones while the school is closed after its 2024 fire). Elsewhere: nearest school."
+  elementary: {kind: polygons+nearest, path: data/raw/05/traced_elementary.geojson, name_field: School, quality: traced, note: "Cranbrook: from the district's 2024 catchment maps with the board's 2024 and 2025 changes, which apply to new kindergarten registrations (current students stay at their school). Rural lines are approximate; confirm with the district's School Locator."}
+  school_notes:
+    "Laurie Middle School": "Since 2024/25, Laurie's area includes all of Amy Woodland's former catchment; the Gold Creek area can choose Laurie or Parkland (district, January 2024). The middle-school area shown is approximate (nearest school)."
+    "Parkland Middle School": "The Gold Creek area can choose Laurie or Parkland (district, January 2024). The middle-school area shown is approximate (nearest school)."
