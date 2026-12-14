@@ -118,6 +118,11 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:6px;borde
 #legend .sw{display:flex;align-items:center;gap:6px;margin-top:6px;font-weight:600;cursor:pointer}#legend .sw input{width:16px;height:16px;margin:0;accent-color:var(--ink)}
 .pin{width:18px;height:18px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--ink);border:3px solid var(--bg);box-shadow:0 1px 4px #0006;margin:-18px 0 0 -9px}
 @media(prefers-reduced-motion:no-preference){#card{transition:opacity .2s}}
+.disc{border-left:3px solid #c98a00;padding:2px 0 2px 10px;margin:10px 0}
+.disc h4{margin-top:2px}
+.disc-line{font-size:11.5px;line-height:1.35;opacity:.78;margin:10px 0 0}
+#legend .disc-line{margin-top:6px}
+.linkish{background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit}
 </style>
 </head>
 <body>
@@ -135,6 +140,12 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:6px;borde
   <button class="ib x" type="button" data-close aria-label="Close">✕</button>
   <h3>School catchments × Zealty live</h3>
   <p>Search a school or street, then tap your home. The card shows the catchment school and where its students sit among all BC students. <b>Find homes</b> pulls live Zealty listings inside that boundary.</p>
+  <div class="disc"><h4>Always check with the school district</h4>
+  <ul><li>This map is a best-effort guide, not an official source. It is built from boundary files, maps, policies and school lists that districts publish and change, sometimes every year; some here are several years old, traced from a picture, or only an estimate.</li>
+  <li>Catchment boundaries, school programs, French immersion and other choice programs, and how seats are given out are all decided by each school district, at its discretion. Its own school locator, registration staff and policies have the final say.</li>
+  <li>A catchment gives priority for a seat, not a guaranteed seat, and schools can fill up.</li>
+  <li>Before buying, renting or registering, confirm the address with the district. Each school card links to the district’s page where one is available.</li>
+  <li>This map isn’t affiliated with or endorsed by any school district or the Ministry of Education.</li></ul></div>
   <h4>How the Zealty part works</h4>
   <ul><li>Runs through <i>your</i> Zealty connector in Claude; no keys or servers in this page.</li>
   <li>Searches the Zealty neighbourhoods (and, where they fit tightly, postal areas) around the catchment, then keeps only homes inside the line.</li>
@@ -143,12 +154,12 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:6px;borde
   <ul><li>Switch the card to <b>Rent</b> to search Zillow’s rental listings inside the catchment boundary itself, through your own Zillow connector.</li>
   <li>Buildings with several units show as one row with a rent range.</li></ul>
   <h4>Boundaries</h4>
-  <ul><li><b>Solid</b>: official district or city data (Vancouver, Surrey, North Vancouver).</li>
-  <li><b>Dashed</b>: traced from a district map (West Vancouver; Richmond 2026-27, typically within 10–40 m).</li>
-  <li><b>Dotted</b>: approximate, nearest school (Burnaby, Coquitlam, Delta, Langley, Maple Ridge, New Westminster).</li>
-  <li>A catchment gives priority for a seat, not a guaranteed seat. Confirm with the district’s locator.</li></ul>
+  <ul><li><b>Solid</b>: official boundary data from the district or city.</li>
+  <li><b>Dashed</b>: traced from a district’s own map, policy or boundary viewer, typically within about 10–50 m of the drawn line (wider for small or old maps). The card says which source and its date.</li>
+  <li><b>Dotted</b>: approximate (nearest school), where the district publishes no boundary we can use.</li>
+  <li>Near a boundary line, always confirm with the district.</li></ul>
   <h4>Middle and secondary</h4>
-  <ul><li>Switch level at the top of the legend.</li><li><b>Secondary</b>: official boundaries for Vancouver, Surrey and North Vancouver; Richmond traced from the district map; nearest-school areas elsewhere. Shaded by Grade 10–12 graduation-assessment results (BC open data), as a percentile among BC secondary schools.</li>
+  <ul><li>Switch level at the top of the legend.</li><li><b>Secondary</b>: official, traced or approximate as for elementary, district by district. Shaded by Grade 10–12 graduation-assessment results (BC open data), as a percentile among BC secondary schools.</li>
   <li><b>Middle</b>: only Coquitlam and New Westminster run middle schools for everyone (nearest-school areas). Shaded by Grade 7 FSA results.</li></ul>
   <h4>Your searches</h4><div id="cmp" class="meta">None yet.</div>
   <h4>Connector calls</h4><div class="log" id="log"><div class="meta">None yet.</div></div>
@@ -534,8 +545,10 @@ function renderLegend() {
     <button type="button" id="fbtn" class="fbtn" aria-expanded="${S.fOpen}">Filter schools${nAct ? ` · ${nAct} on` : ""} ${S.fOpen ? "▴" : "▾"}</button>
     <div id="fpanel" ${S.fOpen ? "" : "hidden"}>${Object.entries(METRICS).filter(([k]) => avail(k)).map(([k, v]) => `<label class="rng"><span>${esc(mlabel(k))} at least <b id="fv-${k}">${S.filt[k] ? v.fmt(S.filt[k]) : "any"}</b></span>
       <input type="range" data-f="${k}" min="0" max="${FILT_MAX[k]}" step="${FILT_STEP[k]}" value="${S.filt[k]}" aria-label="${esc(v.label)} at least"></label>`).join("")}
-      <div class="fcount"><span id="fcount"></span><button type="button" id="freset">Reset</button></div></div>`;
+      <div class="fcount"><span id="fcount"></span><button type="button" id="freset">Reset</button></div></div>
+    <div class="disc-line">Best effort: confirm catchments with the school district. <button type="button" class="linkish" data-about>Why</button></div>`;
   $("#legend").querySelectorAll(".lv button").forEach(b => b.onclick = () => b.dataset.lv !== S.level && setLevel(b.dataset.lv));
+  $("#legend").querySelectorAll("[data-about]").forEach(b => b.onclick = () => $("#about").showModal());
   $("#legend").querySelectorAll(".seg:not(.lv) button").forEach(b => b.onclick = () => { S.colour = b.dataset.c; store.set("colour", S.colour); restyleAll(); if (S.sel) renderCard(); noDataHint(); });
   $("#fbtn").onclick = () => { S.fOpen = !S.fOpen; renderLegend(); };
   $("#stn").onchange = e => { S.streetNames = e.target.checked; store.set("streets", S.streetNames ? "1" : "0"); applyStreetNames(); };
@@ -652,12 +665,14 @@ function renderCard() {
     ${S.mcpState === "waiting" ? `<button class="go" type="button" disabled>Checking connectors…</button>`
       : S.mcp && ok && !(S.mcpState === "reauth" && !rent) ? `<button class="go" id="go" type="submit" ${S.busy ? "disabled" : ""}>${S.busy ? (rent ? "Searching Zillow…" : "Searching Zealty…") : (rent ? "Find rentals" : "Find homes")}</button>`
       : `<button class="go" id="conn" type="button">${S.mcpState === "reauth" && !rent ? "Reconnect Zealty" : "Connect " + (rent ? "Zillow" : "Zealty")}</button>`}</form>${connectHint()}<div id="res"></div>`;
+  h += `<p class="disc-line">Best-effort map: boundaries and programs change, and the school district has the final say. ${p.locator && /^https:\/\//.test(p.locator) ? `<a href="${esc(p.locator)}" target="_blank" rel="noopener">Confirm with the district ↗</a>` : "Confirm with the district."} <button type="button" class="linkish" id="discmore">More</button></p>`;
   if (el._for !== f) { el.scrollTop = 0; el._for = f; }  // a new school starts at the top of the card
   el.innerHTML = h; el.classList.add("show");
   $("#cx").onclick = closeCard;
   el.querySelectorAll(".alt").forEach(b => b.onclick = () => select(S.feats[+b.dataset.i]));
   el.querySelectorAll(".vw").forEach(b => b.onclick = () => viewSchool(b.dataset.lv, b.dataset.slug));
   $("#nb") && ($("#nb").onclick = () => $("#numbers").showModal());
+  $("#discmore") && ($("#discmore").onclick = () => $("#about").showModal());
   $("#qf").onsubmit = e => { e.preventDefault(); if ($("#go")) search(f); };
   $("#conn") && ($("#conn").onclick = () => openConnect(rent ? "zillow" : "zealty"));
   el.querySelectorAll(".gt").forEach(t => t.addEventListener("click", () => $("#growthm").showModal()));
