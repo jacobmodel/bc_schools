@@ -48,6 +48,16 @@ for r in csv.DictReader(open(D / "locator_answers.csv")):
             pts.append((g["lon"], g["lat"], sch, f"{n} {street}"))
         else:
             print(f"  not placed: {n} {street} ({g['status']}, score {g.get('score')})")
+# one geocoded position for answers of two schools (a large parcel with several addresses): it cannot say which side it is on
+from collections import defaultdict
+at = defaultdict(set)
+for lon, lat, sch, _ in pts:
+    at[(round(lon, 6), round(lat, 6))].add(sch)
+clash = {k for k, v in at.items() if len(v) > 1}
+for lon, lat, sch, src in pts:
+    if (round(lon, 6), round(lat, 6)) in clash:
+        print(f"  dropped (shared position, schools disagree): {src} -> {sch}")
+pts = [x for x in pts if (round(x[0], 6), round(x[1], 6)) not in clash]
 pts += [(s["lon"], s["lat"], s["name"], "school site") for s in schools]
 json.dump([[lon, lat, sch] for lon, lat, sch, _ in pts], open(D / "locator_points.json", "w"))
 
