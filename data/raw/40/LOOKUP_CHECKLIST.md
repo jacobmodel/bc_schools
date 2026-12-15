@@ -12,6 +12,7 @@ elementary lines are checked once that street is done; the real lines will diffe
 - [x]  3. Blackberry Dr  (59%)
 - [x]  4. Duncan St  (66%)
 - [-]  5. Queensborough Bridge  (70%)  skip: a bridge has no addresses
-- [ ]  6. Jamieson Crt  (72%)
+- [x]  6. Jamieson Crt  (72%)
 - [ ]  7. Quayside Dr  (75%)
 - [ ]  8. Tenth St  (78%)
+- [x] extra: Queens Ave
