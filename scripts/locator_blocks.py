@@ -34,19 +34,78 @@ STEP = 1 / 150          # plus one unit of cost per 150 m between unit centres: 
 UNSURE = 1.0            # margin below which a unit is called unsettled
 
 
+def extend_dead_ends(net, reach):
+    """Cul-de-sacs and dead ends leave blocks open (polygonize ignores them), so a hillside of winding streets comes out
+    as a few huge units. Carry each dead end straight on, up to `reach` m, to the first line it meets."""
+    from shapely.geometry import LineString
+    segs = list(getattr(net, "geoms", [net]))
+    ends = Counter()
+    for g in segs:
+        cs = g.coords
+        ends[tuple(round(v, 2) for v in cs[0])] += 1; ends[tuple(round(v, 2) for v in cs[-1])] += 1
+    t = STRtree(segs)
+    add = []
+    for g in segs:
+        cs = list(g.coords)
+        for end, prev in ((cs[0], cs[1]), (cs[-1], cs[-2])):
+            if ends[tuple(round(v, 2) for v in end)] != 1:
+                continue
+            dx, dy = end[0] - prev[0], end[1] - prev[1]
+            d = (dx * dx + dy * dy) ** 0.5
+            if d < 1e-6:
+                continue
+            ray = LineString([end, (end[0] + dx / d * reach, end[1] + dy / d * reach)])
+            p0 = Point(end)
+            hits = [ray.intersection(segs[int(k)]) for k in t.query(ray) if segs[int(k)] is not g]
+            hits = [q for h in hits if not h.is_empty for q in getattr(h, "geoms", [h]) if q.distance(p0) > 0.5]
+            if hits:
+                q = min(hits, key=p0.distance)
+                add.append(LineString([end, q.coords[0]]))
+    return unary_union(segs + add)
+
+
+def split_by_answers(units, sd):
+    """Where the streets leave a long unit (a waterfront strip, a hillside of cul-de-sacs) holding several answered
+    addresses, split it between them (nearest address), so each answer can hold its own lot. Uses where the addresses
+    are, not which school they were given."""
+    from shapely.geometry import MultiPoint
+    from shapely.ops import voronoi_diagram
+    pts = {(round(x), round(y)) for x, y in (F(lon, lat) for lon, lat, _ in json.load(open(ROOT / f"data/raw/{sd}/locator_points.json")))}
+    pts = [Point(*q) for q in pts]
+    pt = STRtree(pts)
+    out = []
+    for u in units:
+        inside = [pts[int(k)] for k in pt.query(u) if u.contains(pts[int(k)])]
+        if len(inside) < 2:
+            out.append(u); continue
+        for c in voronoi_diagram(MultiPoint(inside), envelope=u.envelope.buffer(10)).geoms:
+            g = c.intersection(u)
+            out += [q for q in getattr(g, "geoms", [g]) if q.geom_type == "Polygon" and q.area > 20]
+    return out
+
+
 def prepare(sd):
     """Units (blocks and half-blocks), their graph, and the district's catchment schools."""
+    c_ = cfg(sd)
+    cost = {**COST, **c_.get("extra_classes", {})}
     ll = land_ll(sd)
     land = transform(F, ll).buffer(0)
     roads = []
     for f in json.load(open(ROOT / f"data/raw/basemap/{region(sd)}/roads.json"))["features"]:
         c = f["properties"].get("ROAD_CLASS")
-        if c in COST:
+        if c in cost:
             g = shape(f["geometry"])
             if g.intersects(ll):
                 roads.append((transform(F, g), c, f["properties"].get("ROAD_NAME_FULL") or ""))
     net = unary_union([g for g, _, _ in roads] + [land.boundary])
+    if c_.get("extend_m"):
+        net = extend_dead_ends(net, c_["extend_m"])
+    if c_.get("prior_cut"):   # the earlier map's lines cut units too, so each unit lies in one of its catchments
+        pl = unary_union([g.boundary for _, g in prior_polys(sd, land)])
+        net = unary_union([net, pl.intersection(land.buffer(1))])
     units = [p for p in polygonize(net) if land.contains(p.representative_point()) and p.area > 50]
+    if c_.get("split_answers"):
+        units = split_by_answers(units, sd)
     print(f"SD{sd}: {len(units)} blocks and half-blocks from {len(roads)} road pieces")
     tree = STRtree(units)
     # unit graph: neighbours share a street; crossing cost by the street's class
@@ -63,7 +122,7 @@ def prepare(sd):
                 continue
             mid = edge.interpolate(0.5, normalized=True) if hasattr(edge, "interpolate") else edge.centroid
             near = [int(k) for k in rtree.query(mid.buffer(3))]
-            c = max((COST[roads[k][1]] for k in near), default=1)
+            c = max((cost[roads[k][1]] for k in near), default=1)
             w = c + cent[i].distance(cent[j]) * STEP
             adj[i].append((j, w)); adj[j].append((i, w))
     return dict(sd=sd, land=land, roads=roads, units=units, tree=tree, rtree=rtree, adj=adj, schools=catchment_schools(sd))
@@ -109,14 +168,47 @@ def search(ctx, seed):
     return best
 
 
+_PRIOR = {}
+
+
+def prior_polys(sd, land):
+    """The earlier map's catchments (school name, geometry), stretched over all the land it leaves out (mountainside,
+    parks): each spot takes the nearest catchment, as the earlier map's own fill did."""
+    if sd in _PRIOR:
+        return _PRIOR[sd]
+    from shapely.geometry import MultiPoint
+    from shapely.ops import voronoi_diagram
+    c = cfg(sd)
+    name = {v: k for k, v in c["keys"].items()}
+    polys = [(name[f["properties"]["key"]], transform(F, shape(f["geometry"]).buffer(0)))
+             for f in json.load(open(ROOT / c["prior"]))["features"] if f["properties"]["key"] in name]
+    mapped = unary_union([g for _, g in polys])
+    seeds_ = {}
+    for s, g in polys:   # points every 25 m along each catchment's edge
+        for ring in [p.exterior for p in getattr(g, "geoms", [g])]:
+            for t in range(0, int(ring.length), 25):
+                q = ring.interpolate(t)
+                seeds_.setdefault((round(q.x), round(q.y)), s)
+    pts = [Point(*k) for k in seeds_]
+    lab = list(seeds_.values())
+    pt = STRtree(pts)
+    rest = defaultdict(list)
+    for cell in voronoi_diagram(MultiPoint(pts), envelope=land.envelope.buffer(1000)).geoms:
+        k = next((int(k) for k in pt.query(cell) if cell.contains(pts[int(k)])), None)
+        if k is not None:
+            rest[lab[k]].append(cell)
+    outside = land.difference(mapped)
+    out = [(s, g.union(unary_union(rest.get(s, [])).intersection(outside)).buffer(0)) for s, g in polys]
+    _PRIOR[sd] = out
+    return out
+
+
 def prior_labels(ctx):
     """The earlier map's school for each unit (most overlap), or {} if the district has none."""
     c = cfg(ctx["sd"])
     if not c.get("prior"):
         return {}
-    name = {v: k for k, v in c["keys"].items()}
-    polys = [(name[f["properties"]["key"]], transform(F, shape(f["geometry"]).buffer(0)))
-             for f in json.load(open(ROOT / c["prior"]))["features"] if f["properties"]["key"] in name]
+    polys = prior_polys(ctx["sd"], ctx["land"])
     pt = STRtree([g for _, g in polys])
     out = {}
     for i, u in enumerate(ctx["units"]):
@@ -127,14 +219,17 @@ def prior_labels(ctx):
     return out
 
 
-def decide(ctx, seed, best, prior=None, weight=0.0):
-    """Each unit's school: least cost, plus `weight` for every school but the earlier map's there. Returns label, margin."""
+def decide(ctx, seed, best, prior=None, weight=0.0, reach=None):
+    """Each unit's school: least cost, plus `weight` for every school but the earlier map's there; beyond `reach` (cost)
+    from every answer, the earlier map's school. Returns label, margin."""
     label, margin = {}, {}
     prior = prior or {}
     for i in range(len(ctx["units"])):
         if i in seed:
             label[i], margin[i] = seed[i], 99.0; continue
         c = best.get(i, [])
+        if reach is not None and i in prior and min(c, default=(1e18,))[0] > reach:
+            label[i], margin[i] = prior[i], 99.0; continue
         if weight and i in prior:
             c = [(d + (0 if s == prior[i] else weight), s) for d, s in c]
         c = sorted(c)
@@ -166,8 +261,8 @@ def main(sd):
     seed, mixed = seeds(ctx, pts)
     print(f"  {len(seed)} units answered; {len(mixed)} with answers for two schools (majority kept)")
     best = search(ctx, seed)
-    weight = c.get("prior_weight", 0)
-    label, margin = decide(ctx, seed, best, prior_labels(ctx) if weight else None, weight)
+    weight, reach = c.get("prior_weight", 0), c.get("prior_reach")
+    label, margin = decide(ctx, seed, best, prior_labels(ctx) if weight or reach is not None else None, weight, reach)
 
     n_ans = len(pts) - len(ctx["schools"])   # locator_points.json ends with one point per school site
     note = c.get("note") or ("Drawn from %s's School Locator answers for %d addresses, one city block at a time; lines follow "

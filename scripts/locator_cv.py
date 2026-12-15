@@ -5,7 +5,7 @@ addresses (the geocoded range ends, as locator_map.py places them) whose block g
 map (MAP=path, key field "key", locator_cfg keys) is scored on the same addresses; it was drawn with every answer,
 so its score is in-sample. With an earlier map as a weak vote (locator_cfg `prior`), each weight in WEIGHTS is scored.
 
-Usage: MAP=data/raw/45/wv_catchments_located.geojson python3 scripts/locator_cv.py 45"""
+Usage: MAP=data/raw/45/wv_catchments_located.geojson [CFG='{"extend_m": 250}'] python3 scripts/locator_cv.py 45"""
 import csv, json, os, re, sys, unicodedata
 from collections import defaultdict
 from pathlib import Path
@@ -19,8 +19,11 @@ from locator_cfg import cfg, all_public
 import locator_blocks as lb
 
 SD = int(sys.argv[1])
+import locator_cfg
+locator_cfg.DISTRICTS.setdefault(SD, {}).update(json.loads(os.environ.get("CFG", "{}")))   # try other settings
 C = cfg(SD)
 WEIGHTS = [float(w) for w in os.environ.get("WEIGHTS", "0,2,4,8,16,1e9").split(",")]
+REACH = [None if r == "none" else float(r) for r in os.environ.get("REACH", "none").split(",")]   # see locator_blocks.decide
 norm = lambda s: re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
                         .replace("ecole", "").replace("elementary", ""))
 ctx = lb.prepare(SD)
@@ -75,10 +78,11 @@ for street in streets + [None]:   # None: every answer in (in-sample)
     best = lb.search(ctx, seed)
     idx = [i for i, x in enumerate(pts) if x[3] == street or street is None]
     for w in WEIGHTS:
-        label, _ = lb.decide(ctx, seed, best, prior, w)
-        pred = {i: label.get(unit[i]) for i in idx}
-        r, n = score(pred, idx)
-        res[f"blocks w={w:g}"][street or "*all*"] = [r, n]
+        for rc in REACH:
+            label, _ = lb.decide(ctx, seed, best, prior, w, rc)
+            pred = {i: label.get(unit[i]) for i in idx}
+            r, n = score(pred, idx)
+            res[f"blocks w={w:g}" + (f" r={rc:g}" if rc is not None else "")][street or "*all*"] = [r, n]
 for nm, path in (("current map", os.environ.get("MAP")), ("earlier map (prior)", C.get("prior"))):
     if path:
         pred = dict(enumerate(map_lookup(path)))
