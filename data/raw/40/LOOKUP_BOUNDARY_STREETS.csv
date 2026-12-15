@@ -1,0 +1,36 @@
+order,street,boundary_runs,confirmed_m,one_side_m,unconfirmed_m,between,already_looked_up
+1,McBride Blvd,along,0,867,621,F W Howay Elementary / Herbert Spencer Elementary; Ecole Qayqayt Elementary / Herbert Spencer Elementary,yes
+2,Stewardson Way,along,704,611,699,Ecole Qayqayt Elementary / Lord Tweedsmuir Elementary; Connaught Heights Elementary / Lord Tweedsmuir Elementary,yes
+3,Twelfth St,along,236,623,466,Lord Kelvin Elementary / Lord Tweedsmuir Elementary; Ecole Qayqayt Elementary / Lord Kelvin Elementary,
+4,Twentieth St,along,95,249,433,Connaught Heights Elementary / Lord Tweedsmuir Elementary,
+5,E Eighth Ave,along,489,557,163,F W Howay Elementary / Skwo:wech,yes
+6,Queens Ave,along,343,442,220,Ecole Qayqayt Elementary / Lord Kelvin Elementary; Ecole Qayqayt Elementary / Herbert Spencer Elementary,yes
+7,Royal Ave,along,0,559,159,Ecole Qayqayt Elementary / Herbert Spencer Elementary,yes
+8,10th Ave,along,0,0,418,F W Howay Elementary / Herbert Spencer Elementary; Lord Kelvin Elementary / Lord Tweedsmuir Elementary,yes
+9,private driveway,along,0,0,413,Connaught Heights Elementary / Ecole Qayqayt Elementary,
+10,Sixth St,along,1306,408,194,Herbert Spencer Elementary / Lord Kelvin Elementary; Ecole Qayqayt Elementary / Herbert Spencer Elementary,yes
+11,Garfield St,along,0,50,352,F W Howay Elementary / Skwo:wech,
+12,Hwy 1A,along,0,0,324,Ecole Qayqayt Elementary / Herbert Spencer Elementary,
+13,Cumberland St,along,55,307,170,F W Howay Elementary / Skwo:wech,
+14,stal̕əw̓asəm Bridge,along,0,0,280,Ecole Qayqayt Elementary / Herbert Spencer Elementary; Ecole Qayqayt Elementary / Skwo:wech,
+15,Stewardson Way,crosses,338,0,239,Connaught Heights Elementary / Lord Tweedsmuir Elementary,yes
+16,Ginger Dr,along,0,383,46,F W Howay Elementary / Skwo:wech; Herbert Spencer Elementary / Skwo:wech,
+17,Blackberry Dr,along,0,455,0,Ecole Qayqayt Elementary / Skwo:wech,yes
+18,Francis Way,along,0,432,0,Ecole Qayqayt Elementary / Skwo:wech,
+19,Marine Way,crosses,0,0,159,Connaught Heights Elementary / Lord Tweedsmuir Elementary,
+20,Quayside Dr,along,0,6,119,Ecole Qayqayt Elementary / Lord Kelvin Elementary,yes
+21,Alice St,crosses,0,239,0,Ecole Qayqayt Elementary / Herbert Spencer Elementary,
+22,Columbia St,along,0,0,114,Ecole Qayqayt Elementary / Skwo:wech,yes
+23,Hwy 1A,crosses,0,0,112,Ecole Qayqayt Elementary / Herbert Spencer Elementary,
+24,Manitoba St,crosses,0,0,102,Ecole Qayqayt Elementary / Herbert Spencer Elementary,
+25,Glenbrook Dr,along,0,189,0,F W Howay Elementary / Skwo:wech,
+26,Beth St,along,0,0,90,F W Howay Elementary / Skwo:wech,
+27,River Dr,along,663,159,0,Connaught Heights Elementary / Ecole Qayqayt Elementary; Ecole Qayqayt Elementary / Lord Tweedsmuir Elementary,yes
+28,Winthrop St,along,120,35,55,F W Howay Elementary / Skwo:wech,yes
+29,Fourteenth St,along,83,135,0,Ecole Qayqayt Elementary / Lord Kelvin Elementary,
+30,Tenth Ave,along,0,0,66,F W Howay Elementary / Herbert Spencer Elementary,
+31,McBride Blvd,crosses,0,107,0,F W Howay Elementary / Herbert Spencer Elementary,yes
+32,Third St,along,97,101,0,Ecole Qayqayt Elementary / Herbert Spencer Elementary,
+33,Twelfth St,crosses,0,0,47,Lord Kelvin Elementary / Lord Tweedsmuir Elementary,
+34,Royal Ave,crosses,0,0,45,Ecole Qayqayt Elementary / Herbert Spencer Elementary,yes
+35,Manitoba St,along,0,89,0,Ecole Qayqayt Elementary / Herbert Spencer Elementary,
