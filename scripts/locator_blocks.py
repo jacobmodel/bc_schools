@@ -219,17 +219,14 @@ def prior_labels(ctx):
     return out
 
 
-def decide(ctx, seed, best, prior=None, weight=0.0, reach=None):
-    """Each unit's school: least cost, plus `weight` for every school but the earlier map's there; beyond `reach` (cost)
-    from every answer, the earlier map's school. Returns label, margin."""
+def decide(ctx, seed, best, prior=None, weight=0.0):
+    """Each unit's school: least cost, plus `weight` for every school but the earlier map's there. Returns label, margin."""
     label, margin = {}, {}
     prior = prior or {}
     for i in range(len(ctx["units"])):
         if i in seed:
             label[i], margin[i] = seed[i], 99.0; continue
         c = best.get(i, [])
-        if reach is not None and i in prior and min(c, default=(1e18,))[0] > reach:
-            label[i], margin[i] = prior[i], 99.0; continue
         if weight and i in prior:
             c = [(d + (0 if s == prior[i] else weight), s) for d, s in c]
         c = sorted(c)
@@ -261,8 +258,8 @@ def main(sd):
     seed, mixed = seeds(ctx, pts)
     print(f"  {len(seed)} units answered; {len(mixed)} with answers for two schools (majority kept)")
     best = search(ctx, seed)
-    weight, reach = c.get("prior_weight", 0), c.get("prior_reach")
-    label, margin = decide(ctx, seed, best, prior_labels(ctx) if weight or reach is not None else None, weight, reach)
+    weight = c.get("prior_weight", 0)
+    label, margin = decide(ctx, seed, best, prior_labels(ctx) if weight else None, weight)
 
     n_ans = len(pts) - len(ctx["schools"])   # locator_points.json ends with one point per school site
     note = c.get("note") or ("Drawn from %s's School Locator answers for %d addresses, one city block at a time; lines follow "

@@ -5,7 +5,8 @@ labelled with the range's Kindergarten school. Everywhere else, a 25 m grid take
 catchments (wv_catchments.geojson: the 2018 map refit to roads), except within 70 m of an answered address, where
 the answers alone decide. Each spot goes to its nearest point (Voronoi), cells are merged by school, smoothed,
 and clipped to West Vancouver's land; slivers and stray islands join the catchment around them.
-Writes data/raw/45/wv_catchments_located.geojson (replacing the strip-based version from wv_rebuild.py)."""
+Writes data/raw/45/wv_catchments_located.geojson (replacing the strip-based version from wv_rebuild.py) and its points,
+data/raw/45/wv_points.json (locator_points.json is now locator_map.py's)."""
 import csv, json, re, sqlite3, time, urllib.parse, urllib.request
 from pathlib import Path
 import numpy as np
@@ -15,6 +16,8 @@ from shapely.strtree import STRtree
 from pyproj import Transformer
 
 ROOT = Path(__file__).resolve().parents[1]
+import os
+HOLD = os.environ.get("HOLDOUT", "")   # leave one street's answers out (locator_cv.py LOSO_DIR=...); OUT=path then
 F = Transformer.from_crs(4326, 26910, always_xy=True).transform
 B = Transformer.from_crs(26910, 4326, always_xy=True).transform
 db = sqlite3.connect(ROOT / "data/build/wv_geocode.sqlite")
@@ -51,7 +54,7 @@ land = transform(F, shape(json.load(open(ROOT / "data/build/bc_land.json"))["geo
 from shapely.ops import polygonize
 coast = unary_union([transform(F, shape(f["geometry"])) for f in json.load(open(ROOT / "data/raw/basemap/metro/coast.json"))["features"]])
 _answered = []
-for r in csv.DictReader(open(ROOT / "data/raw/45/locator_answers.csv")):
+for r in [r for r in csv.DictReader(open(ROOT / "data/raw/45/locator_answers.csv")) if r["street"] != HOLD]:
     for n in (r["from"], r["to"]):
         x_, y_, sc_ = geocode(f"{int(n)} {r['street'].title()}, West Vancouver, BC")
         if x_ is not None and sc_ >= 90:
@@ -68,7 +71,7 @@ tree = STRtree([base[k] for k in keys])
 
 # 1. answered addresses
 labels, lab_meta = [], []  # lab_meta: (street, odd/even) for each label
-for r in csv.DictReader(open(ROOT / "data/raw/45/locator_answers.csv")):
+for r in [r for r in csv.DictReader(open(ROOT / "data/raw/45/locator_answers.csv")) if r["street"] != HOLD]:
     if not r["elementary"]:
         continue
     k = SHORT.get(re.sub(r"^[K\d]+\s*-\s*\d+\s+", "", r["elementary"].split(";")[0]).strip())
@@ -261,6 +264,7 @@ print(f"answered points inside their school's catchment: {ok}/{len(_real)} ({ok 
 feats = [{"type": "Feature", "properties": {**props[k], "source": "Traced from the West Vancouver Schools boundary map (~2018), refit to roads, "
           "then redrawn around the district School Locator's answers"}, "geometry": mapping(transform(B, g))} for k, g in sorted(out.items())]
 feats += [{"type": "Feature", "properties": props[k], "geometry": mapping(transform(B, g))} for k, g in single.items()]
-json.dump({"type": "FeatureCollection", "features": feats}, open(ROOT / "data/raw/45/wv_catchments_located.geojson", "w"))
-json.dump([[*B(p.x, p.y), k] for p, k in _real], open(ROOT / "data/raw/45/locator_points.json", "w"))
+json.dump({"type": "FeatureCollection", "features": feats}, open(os.environ.get("OUT", ROOT / "data/raw/45/wv_catchments_located.geojson"), "w"))
+if not HOLD:
+    json.dump([[*B(p.x, p.y), k] for p, k in _real], open(ROOT / "data/raw/45/wv_points.json", "w"))
 print("islands:", {k.title(): len(getattr(g, "geoms", [g])) for k, g in out.items() if len(getattr(g, "geoms", [g])) > 1})
