@@ -16,20 +16,23 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import province
 from geocode import geocode
+from locator_cfg import cfg, catchment_schools, all_public, land_ll
 
 SD = int(sys.argv[1])
 D = ROOT / f"data/raw/{SD}"
 F = Transformer.from_crs(4326, 3005, always_xy=True).transform
 B = Transformer.from_crs(3005, 4326, always_xy=True).transform
-CITY = {40: "New Westminster", 37: "Delta"}[SD]
+CITY = cfg(SD)["city"]
 norm = lambda s: re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
                         .replace("ecole", "").replace("elementary", ""))
-schools = province.schools(SD, "elementary")
-by_norm = {norm(s["name"]): s for s in schools}
+schools = catchment_schools(SD)
+by_norm = {norm(s["name"]): s for s in all_public(SD)}
+by_norm.update({norm(s["name"]): s for s in schools})
 
 
 def school_of(label):
-    nm = re.sub(r"^[K\d]+\s*-\s*\d+\s+", "", label.replace("\xa0", " ")).strip()
+    first = label.replace("\xa0", " ").split(";")[0]   # "K - 3 Cypress Park Primary; 4 - 7 West Bay Elementary": the Kindergarten school
+    nm = re.sub(r"^[K\d]+\s*-\s*\d+\s+", "", first).strip()
     s = by_norm.get(norm(nm))
     if not s:
         raise SystemExit(f"no school in the register for locator name {nm!r}")
@@ -61,10 +64,7 @@ pts = [x for x in pts if (round(x[0], 6), round(x[1], 6)) not in clash]
 pts += [(s["lon"], s["lat"], s["name"], "school site") for s in schools]
 json.dump([[lon, lat, sch] for lon, lat, sch, _ in pts], open(D / "locator_points.json", "w"))
 
-land = province.district_geom(SD).intersection(province.land_mask())
-_rivers = [shape(f["geometry"]) for f in json.load(open(ROOT / "data/raw/basemap/metro/rivers.json"))["features"]]
-land = land.difference(unary_union([r for r in _rivers if r.intersects(land)]).buffer(0))   # rivers are not catchment lines
-land = transform(F, land).buffer(0)
+land = transform(F, land_ll(SD)).buffer(0)
 P = [Point(*F(lon, lat)) for lon, lat, _, _ in pts]
 seen, uniq = {}, []
 for p, (_, _, sch, _) in zip(P, pts):   # two answers at one spot for different schools: keep both but nudge apart
