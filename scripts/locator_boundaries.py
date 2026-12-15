@@ -48,11 +48,11 @@ tree = STRtree(units)
 rtree = STRtree([g for g, _, _ in roads])
 
 # block labels from the map, answers per block
-mp = [(f["properties"]["School"], transform(F, shape(f["geometry"]))) for f in json.load(open(D / "blocks_elementary.geojson"))["features"]]
+mp = [(f["properties"]["School"], transform(F, shape(f["geometry"]))) for f in json.load(open(D / "blocks_elementary.geojson"))["features"] if f["properties"].get("School")]
 label = {}
 for i, u in enumerate(units):
-    rp = u.representative_point()
-    label[i] = next((s for s, g in mp if g.buffer(1).contains(rp)), None)
+    ov = [(u.intersection(g).area, s) for s, g in mp if g.intersects(u)]   # the school covering most of the block
+    label[i] = max(ov)[1] if ov and max(ov)[0] > 0.5 * u.area else None
 answered = defaultdict(set)
 for lon, lat, sch in json.load(open(D / "locator_points.json")):
     p = Point(*F(lon, lat))

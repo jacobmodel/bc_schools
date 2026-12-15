@@ -1,0 +1,37 @@
+order,street,boundary_runs,confirmed_m,one_side_m,unconfirmed_m,between,already_looked_up
+1,(no street),crosses,0,2388,2098,Chartwell Elementary / Irwin Park Elementary; Irwin Park Elementary / West Bay Elementary,
+2,Westport Rd,crosses,0,761,1460,Caulfeild Elementary / Eagle Harbour Montessori,
+3,Chairlift Rd,along,0,0,1450,Chartwell Elementary / West Bay Elementary,
+4,St. Andrews Rd,along,0,0,1011,Chartwell Elementary / Westcot Elementary,
+5,Skilift Pl,crosses,0,0,760,Irwin Park Elementary / West Bay Elementary,
+6,Cypress Bowl Rd,crosses,0,0,610,Irwin Park Elementary / West Bay Elementary,
+7,Eyremount Dr,along,0,51,563,Chartwell Elementary / Westcot Elementary,
+8,Wildwood Lane,crosses,0,293,419,Ridgeview Elementary / Westcot Elementary; Chartwell Elementary / Westcot Elementary,yes
+9,Marine Dr,along,356,1105,0,Caulfeild Elementary / Cypress Park Primary,yes
+10,Fairmile Rd,along,0,0,460,Chartwell Elementary / Westcot Elementary,
+11,21st St,along,877,569,145,Irwin Park Elementary / Ridgeview Elementary; Hollyburn Elementary / Irwin Park Elementary,yes
+12,11th St,crosses,0,845,0,Chartwell Elementary / Ridgeview Elementary,yes
+13,Eagleridge Dr,along,0,790,0,Eagle Harbour Montessori / Gleneagles Elementary,
+14,Farmleigh Rd,along,0,0,394,Chartwell Elementary / Westcot Elementary,
+15,Skilift Rd,crosses,0,0,361,Chartwell Elementary / West Bay Elementary,
+16,Inglewood Ave,along,1364,201,242,Hollyburn Elementary / Ridgeview Elementary,yes
+17,Greenleaf Rd,along,0,650,0,Caulfeild Elementary / Eagle Harbour Montessori,
+18,28th St,along,0,504,0,Irwin Park Elementary / West Bay Elementary,
+19,Skilift Rd,along,0,0,232,Chartwell Elementary / West Bay Elementary,
+20,Queens Ave,along,844,423,0,Irwin Park Elementary / West Bay Elementary,yes
+21,Ripple Rd,along,0,383,0,Caulfeild Elementary / West Bay Elementary,
+22,Pyrford Rd,along,0,379,0,Chartwell Elementary / Westcot Elementary,
+23,Hwy 99,crosses,0,357,0,Eagle Harbour Montessori / Gleneagles Elementary,
+24,Kenwood Rd,along,0,0,174,Chartwell Elementary / Westcot Elementary,
+25,King Georges Way,along,0,0,173,Chartwell Elementary / Westcot Elementary,
+26,Kensington Cres,along,0,322,0,Caulfeild Elementary / Eagle Harbour Montessori,
+27,Westport Rd Offramp,crosses,0,0,146,Eagle Harbour Montessori / Gleneagles Elementary,
+28,Taylor Way,along,568,90,88,Hollyburn Elementary / Westcot Elementary; Ridgeview Elementary / Westcot Elementary,yes
+29,Kings Ave,along,0,233,0,Hollyburn Elementary / Ridgeview Elementary,
+30,Orchard Way,along,0,221,0,Irwin Park Elementary / West Bay Elementary,
+31,Westport Rd,along,1238,110,41,Caulfeild Elementary / Eagle Harbour Montessori; Eagle Harbour Montessori / Gleneagles Elementary,
+32,27th St,along,266,172,0,Irwin Park Elementary / West Bay Elementary,
+33,Braeside St,along,45,153,0,Hollyburn Elementary / Ridgeview Elementary,
+34,Cross Creek Rd,along,559,89,18,Chartwell Elementary / Westcot Elementary; Chartwell Elementary / Ridgeview Elementary,yes
+35,emergency lane,crosses,0,0,54,Eagle Harbour Montessori / Gleneagles Elementary,
+36,21st St,crosses,0,90,0,Irwin Park Elementary / Ridgeview Elementary,yes
