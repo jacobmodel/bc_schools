@@ -6,6 +6,8 @@ muni      limit the land to this municipality (basemap municipalities.json), e.g
           places mapped some other way (West Vancouver: Bowen Island and Lions Bay are their own one-school areas)
 drop/add  catchment schools by name, beyond province.schools(sd, "elementary"): French immersion schools with no
           catchment of their own out, a program school that has one in
+rivers    False: keep river channels in the land (West Vancouver: the Capilano River would cut off Park Royal and
+          the land east of it, which the district serves)
 prior     an earlier map (geojson, key field "key"): its keys label the output, and features named in `keep` are
           copied into it unchanged; `prior_weight` > 0 makes it a weak vote in the block search
 """
@@ -29,7 +31,7 @@ DISTRICTS = {
                    "West Bay Elementary": "WEST BAY", "Westcot Elementary": "WESTCOT"},
              keep=("BOWEN ISLAND COMMUNITY", "LIONS BAY"),
              out_extra="data/raw/45/wv_catchments.geojson",          # where the kept features come from
-             prior_cut=True, split_answers=True, prior_weight=16, fill_isolated=True),   # chosen by leave-one-street-out (locator_cv.py)
+             prior_cut=True, split_answers=True, prior_weight=16, fill_isolated=True, rivers=False),   # chosen by leave-one-street-out (locator_cv.py)
 }
 
 
@@ -68,5 +70,7 @@ def land_ll(sd):
     if m:
         ll = ll.intersection(unary_union([shape(f["geometry"]) for f in json.load(open(ROOT / f"data/raw/basemap/{reg}/municipalities.json"))["features"]
                                           if f["properties"].get("ADMIN_AREA_ABBREVIATION") == m]).buffer(0))
+    if cfg(sd).get("rivers") is False:
+        return ll
     rivers = [shape(f["geometry"]) for f in json.load(open(ROOT / f"data/raw/basemap/{reg}/rivers.json"))["features"]]
     return ll.difference(unary_union([r for r in rivers if r.intersects(ll)]).buffer(0))   # rivers are not catchment lines
