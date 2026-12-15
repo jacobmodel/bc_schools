@@ -38,7 +38,8 @@ def roads_index():
 
 
 def plan(sd):
-    path = ROOT / f"dist/zealty-demo/d/e/{sd}.json"
+    import os   # MAP=<geojson>: rank against another map, e.g. locator_map.py output built from the answers so far
+    path = Path(os.environ["MAP"]) if os.environ.get("MAP") else ROOT / f"dist/zealty-demo/d/e/{sd}.json"
     feats = json.load(open(path))["features"]
     cat = {}
     for f in feats:

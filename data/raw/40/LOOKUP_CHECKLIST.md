@@ -13,6 +13,14 @@ elementary lines are checked once that street is done; the real lines will diffe
 - [x]  4. Duncan St  (66%)
 - [-]  5. Queensborough Bridge  (70%)  skip: a bridge has no addresses
 - [x]  6. Jamieson Crt  (72%)
-- [ ]  7. Quayside Dr  (75%)
-- [ ]  8. Tenth St  (78%)
+- [x]  7. Quayside Dr  (75%)
+- [x]  8. Tenth St  (78%)
 - [x] extra: Queens Ave
+
+## Round 2 (ranked against the map drawn from round 1's 156 answered addresses: scripts/locator_map.py, then MAP=... locator_streets.py)
+
+- [ ]  1. McBride Blvd  (53%)
+- [ ]  2. Eighth Ave  (68%)
+- [ ]  3. Stewardson Way  (77%)
+- [ ]  4. Columbia St  (84%)
+- [ ]  5. E Tenth Ave  (87%)
