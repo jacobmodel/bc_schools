@@ -15,3 +15,4 @@ data/raw/fsa/shp/
 data/raw/fsa/*.zip
 data/raw/fwa_bays.json
 *.sqlite-journal
+_site/

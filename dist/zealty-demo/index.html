@@ -123,6 +123,8 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:6px;borde
 .disc-line{font-size:11.5px;line-height:1.35;opacity:.78;margin:10px 0 0}
 #legend .disc-line{margin-top:6px}
 .linkish{background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit}
+html[data-public] .re{display:none!important}
+.beta{font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;background:var(--chip);color:var(--mute);border-radius:4px;padding:1px 4px;margin-left:4px;vertical-align:1px}
 #firstrun{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:2000;max-width:min(560px,calc(100vw - 24px));background:#fffdf7;border-left:4px solid #c98a00;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.18);padding:12px 14px;font-size:13px;line-height:1.4}
 #firstrun .row{display:flex;gap:10px;justify-content:flex-end;margin-top:8px}
 #firstrun button.ok{background:#111;color:#fff;border:0;border-radius:8px;padding:6px 14px;font:inherit;cursor:pointer}
@@ -132,7 +134,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:6px;borde
 <div id="map" role="application" aria-label="Map of school catchments"></div>
 <div id="bar" class="float">
   <input id="q" type="search" placeholder="School or street" autocomplete="off" aria-label="Search a school or street" role="combobox" aria-expanded="false" aria-controls="sug">
-  <button class="ib" id="st" type="button" aria-label="Zealty connection"><span class="dot"></span></button>
+  <button class="ib re" id="st" type="button" aria-label="Zealty connection"><span class="dot"></span></button>
   <button class="ib" id="info" type="button" aria-label="About this map" data-tip="About">ⓘ</button>
   <ul id="sug" role="listbox"></ul>
 </div>
@@ -142,7 +144,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:6px;borde
 <dialog id="about">
   <button class="ib x" type="button" data-close aria-label="Close">✕</button>
   <h3>School catchments × Zealty live</h3>
-  <p>Search a school or street, then tap your home. The card shows the catchment school and where its students sit among all BC students. <b>Find homes</b> pulls live Zealty listings inside that boundary.</p>
+  <p>Search a school or street, then tap your home. The card shows the catchment school and where its students sit among all BC students. <span class="re"><b>Find homes</b> pulls live Zealty listings inside that boundary.</span></p>
   <div class="disc"><h4>Always check with the school district</h4>
   <ul><li>This map is a best-effort guide, not an official source. It is built from boundary files, maps, policies and school lists that districts publish and change, sometimes every year; some here are several years old, traced from a picture, or only an estimate.</li>
   <li>Catchment boundaries, school programs, French immersion and other choice programs, and how seats are given out are all decided by each school district, at its discretion. Its own school locator, registration staff and policies have the final say.</li>
@@ -153,15 +155,15 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:6px;borde
   <ul><li>This is a free personal project shared between parents, provided “as is”, with no warranty of any kind that it is accurate, complete or current.</li>
   <li>It is general information only, not legal, real estate, financial or education advice. Don’t rely on it alone to decide where to buy, rent or enrol.</li>
   <li>To the fullest extent the law allows, the people who made and shared it are not liable for any loss or decision based on it, including a home bought or rented on the strength of a catchment shown here.</li>
-  <li>School results and rankings come from the Ministry of Education and the Fraser Institute. They are one narrow view of a school and belong to their publishers. Listings belong to their brokerages and boards.</li>
+  <li>School results and rankings come from the Ministry of Education and the Fraser Institute. They are one narrow view of a school and belong to their publishers. <span class="re">Listings belong to their brokerages and boards.</span></li>
   <li>By using the map you accept these terms.</li></ul></div>
-  <h4>How the Zealty part works</h4>
+  <div class="re"><h4>How the Zealty part works</h4>
   <ul><li>Runs through <i>your</i> Zealty connector in Claude; no keys or servers in this page.</li>
   <li>Searches the Zealty neighbourhoods (and, where they fit tightly, postal areas) around the catchment, then keeps only homes inside the line.</li>
   <li>Up to 200 listings a search, held in memory only, gone when you close the page. For personal, non-commercial use.</li></ul>
   <h4>Rentals</h4>
   <ul><li>Switch the card to <b>Rent</b> to search Zillow’s rental listings inside the catchment boundary itself, through your own Zillow connector.</li>
-  <li>Buildings with several units show as one row with a rent range.</li></ul>
+  <li>Buildings with several units show as one row with a rent range.</li></ul></div>
   <h4>Boundaries</h4>
   <ul><li><b>Solid</b>: official boundary data from the district or city.</li>
   <li><b>Dashed</b>: traced from a district’s own map, policy or boundary viewer, typically within about 10–50 m of the drawn line (wider for small or old maps). The card says which source and its date.</li>
@@ -170,8 +172,8 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:6px;borde
   <h4>Middle and secondary</h4>
   <ul><li>Switch level at the top of the legend.</li><li><b>Secondary</b>: official, traced or approximate as for elementary, district by district. Shaded by Grade 10–12 graduation-assessment results (BC open data), as a percentile among BC secondary schools.</li>
   <li><b>Middle</b>: only Coquitlam and New Westminster run middle schools for everyone (nearest-school areas). Shaded by Grade 7 FSA results.</li></ul>
-  <h4>Your searches</h4><div id="cmp" class="meta">None yet.</div>
-  <h4>Connector calls</h4><div class="log" id="log"><div class="meta">None yet.</div></div>
+  <div class="re"><h4>Your searches</h4><div id="cmp" class="meta">None yet.</div>
+  <h4>Connector calls</h4><div class="log" id="log"><div class="meta">None yet.</div></div></div>
   <h4>Sources</h4><p class="meta" id="src"></p>
 </dialog>
 <dialog id="numbers">
@@ -188,7 +190,8 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:6px;borde
 <dialog id="connect"><button class="ib x" type="button" data-close aria-label="Close">✕</button><div class="body"></div></dialog>
 <dialog id="growthm">
   <button class="ib x" type="button" data-close aria-label="Close">✕</button>
-  <h3>How “Growth” is built</h3>
+  <h3>How “Growth” is built <span class="beta">beta</span></h3>
+  <p class="meta">Growth is in beta: it is this map’s own estimate from the province’s FSA results, not an official Ministry of Education figure, and the method may change.</p>
   <p><b>Growth</b> asks: between the Grade 4 and Grade 7 provincial tests (FSA), did this school’s classes grow more or less than classes that started at the same score? 50th = typical.</p>
   <h4>Growth percentile (the map shading)</h4>
   <ol>
@@ -547,7 +550,7 @@ function renderLegend() {
   const rng = i => i === 0 ? "below " + f(c[0]) : i === c.length ? f(c[i - 1]) + " and up" : f(c[i - 1]) + "–" + f(c[i]);
   const nAct = Object.values(S.filt).filter(Boolean).length;
   $("#legend").innerHTML = `<div class="seg lv" role="group" aria-label="School level">${[["elementary", "Elementary"], ["middle", "Middle"], ["secondary", "Secondary"], ["french", "French imm."]].map(([k, l]) => `<button type="button" data-lv="${k}" aria-pressed="${S.level === k}"${k === "french" ? ' title="French immersion"' : ""}>${l}</button>`).join("")}</div>
-    <div class="seg" role="group" aria-label="Shade by">${Object.entries(METRICS).filter(([k]) => avail(k)).map(([k, v]) => `<button type="button" data-c="${k}" aria-pressed="${S.colour === k}" data-tip="${tip(mtip(k))}">${esc(mlabel(k))}</button>`).join("")}</div>
+    <div class="seg" role="group" aria-label="Shade by">${Object.entries(METRICS).filter(([k]) => avail(k)).map(([k, v]) => `<button type="button" data-c="${k}" aria-pressed="${S.colour === k}" data-tip="${tip(mtip(k))}">${esc(mlabel(k))}${k === "growth" ? '<span class="beta">beta</span>' : ""}</button>`).join("")}</div>
     <div class="ramp">${RAMP.map((col, i) => `<i style="background:${col}${i === 0 ? ";width:30px" : ""}" data-tip="${tip(rng(i))}"></i>`).join("")}<i class="nd" style="background:${NODATA().fill};border:1px dashed ${NODATA().line};margin-left:8px" data-tip="${tip(NODATA_TIP[S.colour] || "No figure published for this school")}"></i></div>
     <div class="ticks">${c.map((v, i) => `<span style="left:${31 + i * 24}px">${esc(f(v).replace(/(st|nd|rd|th)$/, ""))}</span>`).join("")}</div>
     <label class="sw"><input type="checkbox" id="stn" ${S.streetNames ? "checked" : ""}> Street names</label>
@@ -652,7 +655,7 @@ function renderCard() {
       <div class="strip" tabindex="0" data-tip="Middle 60% of students: ${ord(st.p20)} to ${ord(st.p80)} percentile. Median ${ord(st.p50)} (90% range ${ord(st.p50_ci[0])}–${ord(st.p50_ci[1])}).${st.nonpart > 0.15 ? " " + Math.round(st.nonpart * 100) + "% didn’t write: read with care." : ""}"><div class="bd" style="left:${pos(st.p20)};width:calc(${pos(st.p80)} - ${pos(st.p20)})"></div><div class="md" style="left:${pos(st.p50)}"></div></div>
       <div class="three"><div class="${S.colour === "exceeding" ? "on" : ""}" tabindex="0" data-tip="Estimated share exceeding expectations (BC’s top level, officially ‘Extending’). 90% range ${Math.round(st.exceeding_ci[0])}–${Math.round(st.exceeding_ci[1])}%. BC ≈ 10%."><b>${Math.round(st.exceeding)}%</b><span>exceeding</span></div>
       <div class="${S.colour === "meeting" ? "on" : ""}" tabindex="0" data-tip="Meeting or exceeding expectations (officially ‘On Track’ or ‘Extending’). 90% range ${Math.round(st.meeting_or_exceeding_ci[0])}–${Math.round(st.meeting_or_exceeding_ci[1])}%. BC ≈ 69%."><b>${Math.round(st.meeting_or_exceeding)}%</b><span>meeting+</span></div>
-      ${st.growth != null ? `<div class="gt${S.colour === "growth" ? " on" : ""}${st.growth_flag ? " flag" : ""}" tabindex="0" role="button" data-tip="${tip(growthTip(st))}"><b>${ord(st.growth)}${st.growth_flag ? "<sup>⚠</sup>" : ""}</b><span>growth ⓘ</span></div>` : ""}
+      ${st.growth != null ? `<div class="gt${S.colour === "growth" ? " on" : ""}${st.growth_flag ? " flag" : ""}" tabindex="0" role="button" data-tip="${tip(growthTip(st))}"><b>${ord(st.growth)}${st.growth_flag ? "<sup>⚠</sup>" : ""}</b><span>growth <span class="beta">beta</span></span></div>` : ""}
       <div class="${S.colour === "fraser" ? "on" : ""}" tabindex="0" data-tip="${fr.rank ? `Fraser Institute 2026: rank ${fr.rank} of 1,032` : "Not ranked by the Fraser Institute in 2026"}"><b>${fr.pct != null ? ord(fr.pct) : "–"}</b><span>Fraser</span></div></div>`;
   } else h += `<p class="meta" style="margin-top:14px">No published test results (new, primary-only or very small school).</p>`;
   h += surveyLine(p);
@@ -665,7 +668,7 @@ function renderCard() {
                      : [["HSE", "Houses"], ["TWN", "Townhouses"], ["APT", "Condos"], ["ALL", "Any type"]];
   const beds = rent ? [["", "Any beds"], ["1", "1+ beds"], ["2", "2+ beds"], ["3", "3+ beds"], ["4", "4+ beds"]] : [["", "Any beds"], ["2", "2+ beds"], ["3", "3+ beds"], ["4", "4+ beds"], ["5", "5+ beds"]];
   const ok = rent ? S.has.zillow : S.has.zealty;
-  h += `<div class="seg mode" role="group" aria-label="Buy or rent"><button type="button" data-m="buy" aria-pressed="${!rent}">Buy</button><button type="button" data-m="rent" aria-pressed="${rent}">Rent</button></div>
+  h += `<div class="re"><div class="seg mode" role="group" aria-label="Buy or rent"><button type="button" data-m="buy" aria-pressed="${!rent}">Buy</button><button type="button" data-m="rent" aria-pressed="${rent}">Rent</button></div>
     <form id="qf"><select id="qt" aria-label="Home type">${types.map(([v, l]) => opt(v, l, q.t)).join("")}</select>
     <select id="qb" aria-label="Bedrooms">${beds.map(([v, l]) => opt(v, l, q.b)).join("")}</select>
     <div class="rng"><span>${rent ? "Rent" : "Price"} <b id="qpv">${lab(pl, pv)}</b></span><div class="dual"><div class="trk"><i id="qtrk"></i></div>
@@ -673,7 +676,7 @@ function renderCard() {
       <input type="range" id="qp" min="${PFLOOR}" max="${MAX}" step="${STEP}" value="${pv}" aria-label="Maximum ${rent ? "rent" : "price"}"></div></div>
     ${S.mcpState === "waiting" ? `<button class="go" type="button" disabled>Checking connectors…</button>`
       : S.mcp && ok && !(S.mcpState === "reauth" && !rent) ? `<button class="go" id="go" type="submit" ${S.busy ? "disabled" : ""}>${S.busy ? (rent ? "Searching Zillow…" : "Searching Zealty…") : (rent ? "Find rentals" : "Find homes")}</button>`
-      : `<button class="go" id="conn" type="button">${S.mcpState === "reauth" && !rent ? "Reconnect Zealty" : "Connect " + (rent ? "Zillow" : "Zealty")}</button>`}</form>${connectHint()}<div id="res"></div>`;
+      : `<button class="go" id="conn" type="button">${S.mcpState === "reauth" && !rent ? "Reconnect Zealty" : "Connect " + (rent ? "Zillow" : "Zealty")}</button>`}</form>${connectHint()}<div id="res"></div></div>`;
   h += `<p class="disc-line">Best-effort map: boundaries and programs change, and the school district has the final say. ${p.locator && /^https:\/\//.test(p.locator) ? `<a href="${esc(p.locator)}" target="_blank" rel="noopener">Confirm with the district ↗</a>` : "Confirm with the district."} <button type="button" class="linkish" id="discmore">More</button></p>`;
   if (el._for !== f) { el.scrollTop = 0; el._for = f; }  // a new school starts at the top of the card
   el.innerHTML = h; el.classList.add("show");
@@ -1168,7 +1171,7 @@ Promise.all([fetch("index.json").then(r => r.json()), fetch("overview.json").the
   $("#src").innerHTML = [...new Set(Object.values(sv.districts))].concat([sv.fraser, sv.students, sv.neighbourhoods, sv.fsa, "Basemap: Province of BC open data (OGL-BC)", "Listings: Zealty.ca via your own connector."]).filter(Boolean).map(esc).join(" · ");
   syncRegions(); syncCats(); drawBubbles(); fromHash();
 }).catch(e => { console.error(e); toast("Map data didn’t load. Reload the page."); });
-if (window.claude && typeof window.claude.use === "function") {
+if (!document.documentElement.hasAttribute("data-public") && window.claude && typeof window.claude.use === "function") {
   window.claude.use("mcp").then(m => {
     S.mcp = m; setStatus(m ? "on" : "off");
     if (m) { setStatus("waiting"); checkConnectors(); }
