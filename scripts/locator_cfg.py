@@ -29,7 +29,7 @@ DISTRICTS = {
                    "West Bay Elementary": "WEST BAY", "Westcot Elementary": "WESTCOT"},
              keep=("BOWEN ISLAND COMMUNITY", "LIONS BAY"),
              out_extra="data/raw/45/wv_catchments.geojson",          # where the kept features come from
-             prior_cut=True, split_answers=True, prior_weight=16),   # chosen by leave-one-street-out (locator_cv.py)
+             prior_cut=True, split_answers=True, prior_weight=16, fill_isolated=True),   # chosen by leave-one-street-out (locator_cv.py)
 }
 
 

@@ -19,7 +19,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from shapely import STRtree
 from shapely.geometry import shape, mapping, Point
-from shapely.ops import transform, unary_union, polygonize
+from shapely.ops import transform, unary_union, polygonize, linemerge
 from pyproj import Transformer
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -112,12 +112,16 @@ def prepare(sd):
     rtree = STRtree([g for g, _, _ in roads])
     cent = [u.representative_point() for u in units]
     adj = defaultdict(list)
+    loose = bool(c_.get("split_answers") or c_.get("prior_cut"))
     for i, u in enumerate(units):
         for j in tree.query(u.buffer(1)):
             j = int(j)
             if j <= i:
                 continue
             edge = u.boundary.intersection(units[j].boundary)
+            if edge.length < 5 and loose:   # split units' edges carry extra vertices, so exact overlay misses them
+                edge = units[j].boundary.intersection(u.buffer(0.5))
+                edge = linemerge(edge) if edge.geom_type == "MultiLineString" else edge
             if edge.length < 5:
                 continue
             mid = edge.interpolate(0.5, normalized=True) if hasattr(edge, "interpolate") else edge.centroid
@@ -125,7 +129,8 @@ def prepare(sd):
             c = max((cost[roads[k][1]] for k in near), default=1)
             w = c + cent[i].distance(cent[j]) * STEP
             adj[i].append((j, w)); adj[j].append((i, w))
-    return dict(sd=sd, land=land, roads=roads, units=units, tree=tree, rtree=rtree, adj=adj, schools=catchment_schools(sd))
+    return dict(sd=sd, land=land, roads=roads, units=units, tree=tree, rtree=rtree, adj=adj, schools=catchment_schools(sd),
+                fill_isolated=c_.get("fill_isolated", False))
 
 
 def unit_of(ctx, p):
@@ -230,10 +235,26 @@ def decide(ctx, seed, best, prior=None, weight=0.0):
         if weight and i in prior:
             c = [(d + (0 if s == prior[i] else weight), s) for d, s in c]
         c = sorted(c)
-        if not c:
+        if not c:   # no school reaches it (cut off from the graph): the earlier map's school, else see below
+            if i in prior:
+                label[i], margin[i] = prior[i], 0.0
             continue
         label[i] = c[0][1]
         margin[i] = (c[1][0] - c[0][0]) if len(c) > 1 else 99.0
+    if ctx.get("fill_isolated"):   # still unlabelled: the school of the touching units, by shared edge
+        units, tree = ctx["units"], ctx["tree"]
+        for _ in range(20):
+            todo = [i for i in range(len(units)) if i not in label]
+            if not todo:
+                break
+            for i in todo:
+                share = Counter()
+                for j in tree.query(units[i].buffer(1)):
+                    j = int(j)
+                    if j in label:
+                        share[label[j]] += units[i].buffer(1).intersection(units[j]).area
+                if share:
+                    label[i], margin[i] = share.most_common(1)[0][0], 0.0
     return label, margin
 
 
