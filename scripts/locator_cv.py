@@ -5,6 +5,8 @@ addresses (the geocoded range ends, as locator_map.py places them) whose block g
 map (MAP=path, key field "key", locator_cfg keys) is scored on the same addresses; it was drawn with every answer,
 so its score is in-sample. With an earlier map as a weak vote (locator_cfg `prior`), each weight in WEIGHTS is scored.
 
+LOSO_DIR=dir scores <dir>/<STREET>.geojson, the current map's own method rerun without that street, on that street.
+
 Usage: MAP=data/raw/45/wv_catchments_located.geojson [CFG='{"extend_m": 250}'] python3 scripts/locator_cv.py 45"""
 import csv, json, os, re, sys, unicodedata
 from collections import defaultdict
@@ -54,9 +56,10 @@ prior = lb.prior_labels(ctx)
 
 
 def map_lookup(path):
+    path = ROOT / path
     name = {v: k for k, v in C.get("keys", {}).items()}
     polys = [(name.get(f["properties"]["key"], f["properties"]["key"]), transform(lb.F, shape(f["geometry"]).buffer(0)))
-             for f in json.load(open(ROOT / path))["features"]]
+             for f in json.load(open(path))["features"]]
     t = STRtree([g for _, g in polys])
     out = []
     for lon, lat, _, _ in pts:
@@ -81,6 +84,11 @@ for street in streets + [None]:   # None: every answer in (in-sample)
         pred = {i: label.get(unit[i]) for i in idx}
         r, n = score(pred, idx)
         res[f"blocks w={w:g}"][street or "*all*"] = [r, n]
+if os.environ.get("LOSO_DIR"):   # the current map's own method rerun without each street (e.g. wv_voronoi.py HOLDOUT=)
+    for street in streets:
+        pred = dict(enumerate(map_lookup(Path(os.environ["LOSO_DIR"]) / f"{street}.geojson")))
+        res["current method, held out"][street] = list(score(pred, [i for i, x in enumerate(pts) if x[3] == street]))
+    res["current method, held out"]["*all*"] = [0, 0]
 for nm, path in (("current map", os.environ.get("MAP")), ("earlier map (prior)", C.get("prior"))):
     if path:
         pred = dict(enumerate(map_lookup(path)))
@@ -88,12 +96,13 @@ for nm, path in (("current map", os.environ.get("MAP")), ("earlier map (prior)",
             res[nm][street] = list(score(pred, [i for i, x in enumerate(pts) if x[3] == street]))
         res[nm]["*all*"] = list(score(pred, range(len(pts))))
 
-print(f"\n{'method':24s} {'held-out (pooled)':>18s} {'mean per street':>16s} {'in-sample':>10s}")
+print(f"\n{'method':26s} {'held-out (pooled)':>18s} {'mean per street':>16s} {'in-sample':>10s}")
 for m, d in res.items():
     rs = [v for k, v in d.items() if k != "*all*"]
     pooled = sum(r for r, _ in rs) / sum(n for _, n in rs)
     per = sum(r / n for r, n in rs) / len(rs)
-    print(f"{m:24s} {pooled:17.1%} {per:16.1%} {d['*all*'][0] / d['*all*'][1]:10.1%}")
+    ins = f"{d['*all*'][0] / d['*all*'][1]:10.1%}" if d["*all*"][1] else f"{'-':>10s}"
+    print(f"{m:26s} {pooled:17.1%} {per:16.1%} {ins}")
 print("\nper street (held-out right / n):")
 ms = list(res)
 print(f"{'street':18s}" + "".join(f"{m[:14]:>15s}" for m in ms))
