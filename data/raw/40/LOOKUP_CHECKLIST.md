@@ -33,3 +33,4 @@ elementary lines are checked once that street is done; the real lines will diffe
 - [ ] 4. Royal Ave  (80%)
 - [ ] 5. Glen Crt  (84%)
 - [ ] 6. Richmond St  (87%)
+- [-] Alice St: not in the locator (no addresses listed); its stretch stays a best guess
