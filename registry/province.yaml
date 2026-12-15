@@ -227,3 +227,10 @@
   source: "Revelstoke School District's Attendance Areas and Catchment Zones page (written rules), drawn with BC's Freshwater Atlas rivers and Digital Road Atlas (Trans-Canada Highway). Secondary: Revelstoke Secondary serves the entire Revelstoke area."
   elementary: {kind: polygons+nearest, path: data/raw/19/elementary_rules.geojson, name_field: School, quality: traced, note: "Drawn from the district's written rules (river and highway lines), within about 12 km of town; farther out is approximate (nearest school). Students register at the school in their catchment zone; confirm with the district."}
   secondary: {kind: nearest, note: "Revelstoke Secondary serves the entire Revelstoke area (district)."}
+- sd: 41
+  name: Burnaby
+  middle_schools: false
+  clip_land: true
+  source: "Burnaby School District's per-school catchment maps (PDF, sent by the district in December 2026: regular maps marked revised April 2006, early French immersion September 2010, late French immersion September 2022), placed by matching their street names to BC's Digital Road Atlas. The district's School Locator is the authority."
+  elementary: {kind: polygons, path: data/raw/41/traced_elementary.geojson, name_field: School, quality: traced}
+  secondary: {kind: polygons, path: data/raw/41/traced_secondary.geojson, name_field: School, quality: traced}

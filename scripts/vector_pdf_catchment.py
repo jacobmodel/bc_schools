@@ -10,7 +10,7 @@ street lines, with no georeferencing in the file.
 3. The thick boundary stroke becomes a polygon, transformed to lon/lat.
 
 Usage: python3 scripts/vector_pdf_catchment.py roads.json out.geojson map1.pdf [map2.pdf ...]
-  env: BBOX=w,s,e,n (lon/lat window for candidate roads)  MIN_WIDTH=3.5 (boundary stroke width, pt)
+  env: BBOX=w,s,e,n (lon/lat window for candidate roads)  MIN_WIDTH=3.5 (boundary stroke width, pt)  RED=1 (only red strokes: maps with a dark frame)  ALL=1 (keep every area)
 Each feature: file, fit stats (labels matched, median label/road distances) and the boundary in lon/lat."""
 import json, os, re, sys, random
 import numpy as np
@@ -67,7 +67,8 @@ def fit_one(pdf, roads_by, roads_all, rtree, min_width):
     dr = page.get_drawings()
     W, H = page.rect.width, page.rect.height
     thick = [d for d in dr if d.get("color") and (d.get("width") or 0) >= min_width and d["type"] in ("s", "fs")
-             and not (d["rect"].width > 0.95 * W and d["rect"].height > 0.95 * H)]
+             and not (d["rect"].width > 0.95 * W and d["rect"].height > 0.95 * H)
+             and (not os.environ.get("RED") or (d["color"][0] > 0.7 and d["color"][1] < 0.3))]
     greys = [d for d in dr if d.get("color") and d["type"] == "s" and abs(d["color"][0] - 0.45) < 0.06 and abs(d["color"][0] - d["color"][2]) < 0.05]
     gpts = []
     for d in greys:
@@ -133,6 +134,9 @@ def fit_one(pdf, roads_by, roads_all, rtree, min_width):
         coords = [c for l in lines for c in l.coords]
         polys = [Polygon(coords).buffer(0)]
     poly = max(polys, key=lambda p: p.area)
+    if os.environ.get("ALL"):   # a map with several areas: keep every face at least 5% the size of the largest
+        from shapely.geometry import MultiPolygon
+        poly = MultiPolygon([q for q in polys if q.area > 0.05 * poly.area])
     gu = transform(lambda x, y, z=None: tuple(apply(M, np.c_[np.atleast_1d(x), np.atleast_1d(y)]).T), poly)
     stats = {"labels": int(len(L)), "labels_used": int(keep.sum()), "median_label_m": round(float(np.median(dl)), 1),
              "median_street_m": round(float(np.median(resid(M)[int(keep.sum()):])) if len(gpts) else -1, 1),

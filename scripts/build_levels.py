@@ -196,7 +196,7 @@ def main():
     sec += official(44, dnv_secondary(), "secondary")
     sec += richmond_secondary()
     sec += wv_secondary()
-    for sd in (37, 40, 41, 43):        # SD35, SD42: from the districts' own maps (registry/province.yaml)
+    for sd in (37, 40, 43):        # SD35, SD41, SD42: from the districts' own maps (registry/province.yaml)
         sec += nearest(sd, "secondary")
     mid = []
     for sd in (40, 43):
