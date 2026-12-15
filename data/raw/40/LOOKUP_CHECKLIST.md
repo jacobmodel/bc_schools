@@ -19,8 +19,17 @@ elementary lines are checked once that street is done; the real lines will diffe
 
 ## Round 2 (ranked against the map drawn from round 1's 156 answered addresses: scripts/locator_map.py, then MAP=... locator_streets.py)
 
-- [ ]  1. McBride Blvd  (53%)
-- [ ]  2. Eighth Ave  (68%)
-- [ ]  3. Stewardson Way  (77%)
-- [ ]  4. Columbia St  (84%)
-- [ ]  5. E Tenth Ave  (87%)
+- [x]  1. McBride Blvd  (53%)
+- [x]  2. Eighth Ave  (68%)
+- [ ]  3. Stewardson Way  (77%)  carried to round 3
+- [x]  4. Columbia St  (84%)
+- [x]  5. E Tenth Ave  (87%)
+
+## Round 3 (map redrawn from 278 answered addresses, Fraser River cut out)
+
+- [ ] 1. Stewardson Way  (66%)
+- [ ] 2. First St  (71%)
+- [ ] 3. Fourth Ave  (76%)
+- [ ] 4. Royal Ave  (80%)
+- [ ] 5. Glen Crt  (84%)
+- [ ] 6. Richmond St  (87%)

@@ -51,7 +51,10 @@ for r in csv.DictReader(open(D / "locator_answers.csv")):
 pts += [(s["lon"], s["lat"], s["name"], "school site") for s in schools]
 json.dump([[lon, lat, sch] for lon, lat, sch, _ in pts], open(D / "locator_points.json", "w"))
 
-land = transform(F, province.district_geom(SD)).buffer(0)
+land = province.district_geom(SD).intersection(province.land_mask())
+_rivers = [shape(f["geometry"]) for f in json.load(open(ROOT / "data/raw/basemap/metro/rivers.json"))["features"]]
+land = land.difference(unary_union([r for r in _rivers if r.intersects(land)]).buffer(0))   # rivers are not catchment lines
+land = transform(F, land).buffer(0)
 P = [Point(*F(lon, lat)) for lon, lat, _, _ in pts]
 seen, uniq = {}, []
 for p, (_, _, sch, _) in zip(P, pts):   # two answers at one spot for different schools: keep both but nudge apart
