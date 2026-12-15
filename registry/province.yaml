@@ -204,3 +204,13 @@
   source: "Approximate: nearest school, clipped to built-up land where mapped. Gold Trail School District has no school catchments, only a district-wide catchment (district, December 2026)."
   elementary: {kind: nearest, note: "Gold Trail has no school catchments, only a district-wide catchment (district, December 2026): the area shown is just where this is the nearest school."}
   secondary: {kind: nearest, note: "Gold Trail has no school catchments, only a district-wide catchment (district, December 2026): the area shown is just where this is the nearest school."}
+- sd: 52
+  name: Prince Rupert
+  middle_schools: false
+  source: "Approximate: nearest school, clipped to built-up land where mapped. Prince Rupert School District's catchment map (2011/12, on its Catchment Area Boundaries page) gives street rules, shown on each school; the map itself could not be placed accurately enough to trace."
+  elementary: {kind: nearest, note: "Approximate area (nearest school). In Prince Rupert itself the district's catchment map (2011/12) sets street rules, given below for the four city schools; the district decides, not this map."}
+  school_notes:
+    "Pineridge Elementary": "District's rules: Park Avenue (all); 1000 and up on First, Second and Third Avenue; 1400 and up on Sloan and Omineca."
+    "Roosevelt Park Elementary": "District's rules: McKay Street, and up to 1400 on Sloan and Omineca; McBride Street, even numbers."
+    "Lax Kxeen Elementary": "District's rules: McBride Street, odd numbers; Sixth Avenue East (all); 11th Avenue East up to 726; Prince Rupert Boulevard up to and including Drake Co-op Housing."
+    "Conrad Elementary": "District's rules: 11th Avenue East from 727; Prince Rupert Boulevard from 820; Metlakatla and Dodge Cove."

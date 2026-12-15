@@ -43,9 +43,22 @@ def cost(p):
     d = ndimage.map_coordinates(dist, [rw, cc], order=1, mode="constant", cval=CAP)
     return float(np.minimum(d, CAP).mean())
 c0 = cost(M0)
-scale = np.array([abs(M0[0]) * 0.02, abs(M0[0]) * 0.02, 50, abs(M0[0]) * 0.02, abs(M0[0]) * 0.02, 50])
-best = optimize.minimize(lambda q: cost(M0 + q * scale), np.zeros(6), method="Powell", options={"xtol": 1e-3, "maxfev": 4000})
-M = M0 + best.x * scale
+if os.environ.get("SIMILARITY"):        # only scale (within +-20%), rotation and shift: an affine fit can collapse
+    s0 = float(np.hypot(M0[0], M0[3])); a0 = float(np.arctan2(M0[3], M0[0]))
+    cu, cv = float(us.mean()), float(vs.mean())
+    X0 = M0[0] * cu + M0[1] * cv + M0[2]; Y0 = M0[3] * cu + M0[4] * cv + M0[5]
+    def mk(q):
+        sc = s0 * np.exp(np.clip(q[0], -0.2, 0.2)); a = a0 + q[1]
+        c_, s_ = sc * np.cos(a), sc * np.sin(a)          # x = c u - s v ... ; y = s u + c v ... with v flipped
+        A = np.array([c_, s_, 0, s_, -c_, 0], float)
+        A[2] = X0 + q[2] - (A[0] * cu + A[1] * cv); A[5] = Y0 + q[3] - (A[3] * cu + A[4] * cv)
+        return A
+    best = optimize.minimize(lambda q: cost(mk(q)), np.zeros(4), method="Powell", options={"xtol": 1e-4, "maxfev": 6000})
+    M = mk(best.x)
+else:
+    scale = np.array([abs(M0[0]) * 0.02, abs(M0[0]) * 0.02, 50, abs(M0[0]) * 0.02, abs(M0[0]) * 0.02, 50])
+    best = optimize.minimize(lambda q: cost(M0 + q * scale), np.zeros(6), method="Powell", options={"xtol": 1e-3, "maxfev": 4000})
+    M = M0 + best.x * scale
 print(f"mean road distance: {c0:.1f} m -> {cost(M):.1f} m")
 fit2 = dict(fit); fit2["px_to_utm"] = [float(v) for v in M]; fit2["refined_mean_road_distance_m"] = cost(M)
 json.dump(fit2, open(outp, "w"), indent=1)
