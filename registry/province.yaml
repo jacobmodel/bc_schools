@@ -214,3 +214,9 @@
     "Roosevelt Park Elementary": "District's rules: McKay Street, and up to 1400 on Sloan and Omineca; McBride Street, even numbers."
     "Lax Kxeen Elementary": "District's rules: McBride Street, odd numbers; Sixth Avenue East (all); 11th Avenue East up to 726; Prince Rupert Boulevard up to and including Drake Co-op Housing."
     "Conrad Elementary": "District's rules: 11th Avenue East from 727; Prince Rupert Boulevard from 820; Metlakatla and Dodge Cove."
+- sd: 58
+  name: Nicola-Similkameen
+  middle_schools: false
+  clip_land: true
+  source: "Merritt: Collettville and Diamond Vale traced from Nicola-Similkameen School District's catchment maps (December 2026), placed by matching street junctions to BC's Digital Road Atlas; the rest by nearest school."
+  elementary: {kind: polygons+nearest, path: data/raw/58/merritt_elementary.geojson, name_field: School, quality: traced, note: "In Merritt, from the district's catchment map (December 2026); the district's map also shows Bench and Nicola Canford areas, drawn here only approximately (nearest school). Confirm with the district."}

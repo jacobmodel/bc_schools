@@ -3,3 +3,4 @@ sd,school,lat,lon,source
 68,Mountain View Elementary,49.178712,-124.014983,read off Nanaimo-Ladysmith school boundaries map (school label); the register places it about 13 km west
 64,Fulford Community Elementary,48.776468,-123.445910,end of the school's access road in BC's Digital Road Atlas; the register places it near Nanaimo
 28,Nazko Valley Elementary,52.93029,-123.562966,school marker on Quesnel School District's catchment map (Google My Maps); the register places it at its postal address in Quesnel
+58,Nicola Canford Elementary,50.1519845,-120.8825902,BC Address Geocoder on its street address (2311 Postell St, Lower Nicola); the register places it in central Merritt, and the district's catchment map shows it at Lower Nicola

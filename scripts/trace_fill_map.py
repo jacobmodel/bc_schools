@@ -33,7 +33,7 @@ def main():
     x0, y0, x1, y1 = (int(v) for v in os.environ.get("CROP", f"0,0,{W},{H}").split(","))
     mx, mn = rgb.max(2), rgb.min(2)
     sat = (mx - mn) / np.maximum(mx, 1)
-    pale = (mx >= 195) & (sat < 0.33)
+    pale = (mx >= 195) & (sat < float(os.environ.get("PALE_SAT", 0.33)))
     pale = ndimage.binary_opening(pale, iterations=1)
     # walls: bold outlines (saturated or dark, at least ~3 px thick) but not the label discs, which get erased
     strong = (sat > float(os.environ.get("WALL_SAT", 0.5))) | (mx < 140)

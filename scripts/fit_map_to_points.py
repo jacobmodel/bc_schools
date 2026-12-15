@@ -21,9 +21,14 @@ for (u, v), (x, y) in zip(uv, xy):
     A.append([-v, -u, 0, 1]); rhs.append(y)
 a, b, c, d = np.linalg.lstsq(np.array(A), np.array(rhs), rcond=None)[0]
 M = [a, -b, c, -b, -a, d]
+import os
+if os.environ.get("AFFINE"):      # 6 parameters (x and y scales may differ, e.g. a screenshot stretched on a page); needs 4+ points
+    G = np.c_[uv, np.ones(len(uv))]
+    ax = np.linalg.lstsq(G, xy[:, 0], rcond=None)[0]; ay = np.linalg.lstsq(G, xy[:, 1], rcond=None)[0]
+    M = [*ax, *ay]; a, b, c, d = M[0], -M[1], M[2], M[5]
 res = []
 for (u, v), (x, y), p in zip(uv, xy, pts):
-    px, py = a * u - b * v + c, -b * u - a * v + d
+    px, py = M[0] * u + M[1] * v + M[2], M[3] * u + M[4] * v + M[5]
     res.append(np.hypot(px - x, py - y)); print(f"{p[4]:32s} {res[-1]:6.0f} m")
 s = float(np.hypot(a, b)); ang = float(np.degrees(np.arctan2(b, a)))
 print(f"scale {s:.2f} m/px, rotation {ang:+.2f} deg, median residual {np.median(res):.0f} m")

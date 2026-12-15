@@ -57,7 +57,9 @@ if os.environ.get("SIMILARITY"):        # only scale (within +-20%), rotation an
     M = mk(best.x)
 else:
     scale = np.array([abs(M0[0]) * 0.02, abs(M0[0]) * 0.02, 50, abs(M0[0]) * 0.02, abs(M0[0]) * 0.02, 50])
-    best = optimize.minimize(lambda q: cost(M0 + q * scale), np.zeros(6), method="Powell", options={"xtol": 1e-3, "maxfev": 4000})
+    bnd = float(os.environ.get("BOUND", 0)) or None   # e.g. 2.5: each term may move by at most 2.5 steps (2% scale, 50 m shift each)
+    best = optimize.minimize(lambda q: cost(M0 + q * scale), np.zeros(6), method="Powell", options={"xtol": 1e-3, "maxfev": 4000},
+                             bounds=[(-bnd, bnd)] * 6 if bnd else None)
     M = M0 + best.x * scale
 print(f"mean road distance: {c0:.1f} m -> {cost(M):.1f} m")
 fit2 = dict(fit); fit2["px_to_utm"] = [float(v) for v in M]; fit2["refined_mean_road_distance_m"] = cost(M)
