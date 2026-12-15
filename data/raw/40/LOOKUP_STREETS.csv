@@ -1,7 +1,8 @@
 order,street,new_line_pieces,street_m,coverage_after_pct
-1,Stewardson Way,10,3992,66
-2,First St,5,2072,71
-3,Fourth Ave,4,2084,76
-4,Royal Ave,4,3037,80
-5,Glen Crt,3,65,84
-6,Richmond St,3,2254,87
+1,Royal Ave,5,3037,61
+2,Twelfth St,4,1828,65
+3,Glen Crt,3,65,68
+4,Richmond St,3,2254,72
+5,Sixth St,3,2325,75
+6,Ross Dr,2,354,77
+7,River Dr,2,701,79

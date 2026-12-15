@@ -27,7 +27,7 @@ elementary lines are checked once that street is done; the real lines will diffe
 
 ## Round 3 (map redrawn from 278 answered addresses, Fraser River cut out)
 
-- [ ] 1. Stewardson Way  (66%)
+- [x] 1. Stewardson Way  (66%)  only 3 addresses
 - [ ] 2. First St  (71%)
 - [ ] 3. Fourth Ave  (76%)
 - [ ] 4. Royal Ave  (80%)
