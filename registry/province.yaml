@@ -220,3 +220,10 @@
   clip_land: true
   source: "Merritt: Collettville and Diamond Vale traced from Nicola-Similkameen School District's catchment maps (December 2026), placed by matching street junctions to BC's Digital Road Atlas; the rest by nearest school."
   elementary: {kind: polygons+nearest, path: data/raw/58/merritt_elementary.geojson, name_field: School, quality: traced, note: "In Merritt, from the district's catchment map (December 2026); the district's map also shows Bench and Nicola Canford areas, drawn here only approximately (nearest school). Confirm with the district."}
+- sd: 19
+  name: Revelstoke
+  middle_schools: false
+  clip_land: true
+  source: "Revelstoke School District's Attendance Areas and Catchment Zones page (written rules), drawn with BC's Freshwater Atlas rivers and Digital Road Atlas (Trans-Canada Highway). Secondary: Revelstoke Secondary serves the entire Revelstoke area."
+  elementary: {kind: polygons+nearest, path: data/raw/19/elementary_rules.geojson, name_field: School, quality: traced, note: "Drawn from the district's written rules (river and highway lines), within about 12 km of town; farther out is approximate (nearest school). Students register at the school in their catchment zone; confirm with the district."}
+  secondary: {kind: nearest, note: "Revelstoke Secondary serves the entire Revelstoke area (district)."}
