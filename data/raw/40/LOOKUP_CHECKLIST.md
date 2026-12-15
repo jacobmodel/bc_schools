@@ -7,9 +7,9 @@ address ranges (File > Save Page As, 'Webpage, HTML only') as `<street>_ranges.h
 the first streets cover the most catchment lines. The % is how much of the current (approximate, nearest-school)
 elementary lines are checked once that street is done; the real lines will differ, so round 2 follows the answers.
 
-- [ ]  1. 10th Ave  (43%)
-- [ ]  2. Seventh Ave  (53%)
-- [ ]  3. Blackberry Dr  (59%)
+- [x]  1. 10th Ave  (43%)
+- [x]  2. Seventh Ave  (53%)
+- [x]  3. Blackberry Dr  (59%)
 - [ ]  4. Duncan St  (66%)
 - [ ]  5. Queensborough Bridge  (70%)
 - [ ]  6. Jamieson Crt  (72%)
