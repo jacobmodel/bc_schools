@@ -172,9 +172,9 @@
 - sd: 85
   name: Vancouver Island North
   middle_schools: false
-  source: "Approximate: nearest school, clipped to built-up land where mapped. Vancouver Island North School District (email, December 2026): catchments follow communities, and only Port Hardy is split between two schools."
-  elementary: {kind: nearest, note: "Vancouver Island North's catchments follow communities (district, December 2026): each community's school serves it. Only Port Hardy is split, between Eagle View and Fort Rupert (about 11 km out of town); the line between those two here is approximate."}
-  secondary: {kind: nearest, note: "Vancouver Island North's catchments follow communities (district, December 2026): Port Hardy Secondary serves Port Hardy, North Island Secondary serves Port McNeill. Approximate area."}
+  source: "Vancouver Island North School District's draft attendance map (December 2026): each community attends a named school; areas drawn here as the land nearest each listed community (BC Geographical Names), so lines between communities are approximate."
+  elementary: {kind: polygons, path: data/raw/85/elementary_by_community.geojson, name_field: School, quality: approximate, note: "The district assigns schools by community, not by lines (draft map, December 2026). The area shown is the land nearest each of its communities; in Port Hardy, Fort Rupert (about 11 km out) has its own school."}
+  secondary: {kind: polygons, path: data/raw/85/secondary_by_community.geojson, name_field: School, quality: approximate, note: "The district assigns schools by community, not by lines (draft map, December 2026)."}
 - sd: 5
   name: Southeast Kootenay
   middle_schools: true
