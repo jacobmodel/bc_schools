@@ -98,6 +98,7 @@
   zealty_regions:
   - vancouver-city
 - sd: 40
+  locator: https://mybaragar.com/index.cfm?event=page.SchoolLocatorPublic&DistrictCode=BC40  # linked from newwestschools.ca/registration, 2026-12-15
   name: New Westminster
   quality: none
 - sd: 41

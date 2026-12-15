@@ -1,0 +1,47 @@
+# Delta (SD 37) School Locator lookups, round 1
+
+Locator: https://mybaragar.com/index.cfm?event=page.SchoolLocatorPublic&DistrictCode=BC37
+
+For each street: type the street name only (no house number), solve the CAPTCHA, then save the page that lists the
+address ranges (File > Save Page As, 'Webpage, HTML only') as `<street>_ranges.html` and upload it. Order matters:
+the first streets cover the most catchment lines. The % is how much of the current (approximate, nearest-school)
+elementary lines are checked once that street is done; the real lines will differ, so round 2 follows the answers.
+
+- [ ]  1. River Rd  (37%)
+- [ ]  2. 112 St  (41%)
+- [ ]  3. 115A St  (45%)
+- [ ]  4. 52A St  (49%)
+- [ ]  5. 118 St  (52%)
+- [ ]  6. 53A St  (54%)
+- [ ]  7. Ladner Trunk Rd  (56%)
+- [ ]  8. 55A St  (57%)
+- [ ]  9. Boundary Bay Rd  (59%)
+- [ ] 10. 52 St  (60%)
+- [ ] 11. Alaska Way  (61%)
+- [ ] 12. 116A St  (63%)
+- [ ] 13. Roberts Bank Rd  (64%)
+- [ ] 14. 120 St  (65%)
+- [ ] 15. Nordel Way  (66%)
+- [ ] 16. 28 Ave  (67%)
+- [ ] 17. Rockford Pl  (68%)
+- [ ] 18. Gale Dr  (68%)
+- [ ] 19. 47A St  (69%)
+- [ ] 20. McNeelys Way  (70%)
+- [ ] 21. 1A Ave  (70%)
+- [ ] 22. 92A Ave  (71%)
+- [ ] 23. Harvest Dr  (72%)
+- [ ] 24. 12 Ave  (73%)
+- [ ] 25. Deltaport Way  (73%)
+- [ ] 26. Walker Ave  (74%)
+- [ ] 27. Galway Dr  (74%)
+- [ ] 28. Allen Dr  (75%)
+- [ ] 29. Wildwood Cres  (75%)
+- [ ] 30. Lambert Cres  (76%)
+- [ ] 31. Ridgecrest Dr  (76%)
+- [ ] 32. 67A St  (77%)
+- [ ] 33. 2A Ave  (77%)
+- [ ] 34. Wesley Dr  (77%)
+- [ ] 35. Kittson Pky  (78%)
+- [ ] 36. 36 Ave  (79%)
+- [ ] 37. 34B Ave  (79%)
+- [ ] 38. 64 St  (80%)
