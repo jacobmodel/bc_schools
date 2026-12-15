@@ -246,4 +246,4 @@ for f in src["features"]:
     feats.append({"type": "Feature", "properties": {**f["properties"], "source": f["properties"].get("source", "") + "; corrected with the district School Locator"},
                   "geometry": mapping(transform(B, out[k]))})
 json.dump({"type": "FeatureCollection", "features": feats}, open(ROOT / "data/raw/45/wv_catchments_located.geojson", "w"))
-json.dump([[*B(p.x, p.y), k] for p, k in labels], open(ROOT / "data/raw/45/locator_points.json", "w"))
+json.dump([[*B(p.x, p.y), k] for p, k in labels], open(ROOT / "data/raw/45/wv_points.json", "w"))

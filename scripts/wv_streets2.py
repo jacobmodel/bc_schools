@@ -1,5 +1,5 @@
 """West Vancouver, round 2: which streets to look up next, given what the locator has already told us.
-Uses the corrected map (wv_catchments_located.geojson) and the answered addresses (locator_points.json).
+Uses the corrected map (wv_catchments_located.geojson) and the answered addresses (wv_points.json).
 Score per street = 400 x (addresses that still disagree within 250 m) + metres of street along a line that has no
 answered address within 250 m (untested) + 150 x crossings of untested lines. Streets already looked up are skipped."""
 import csv, glob, json, re
@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 F = Transformer.from_crs(4326, 26910, always_xy=True).transform
 fs = json.load(open(ROOT / "data/raw/45/wv_catchments_located.geojson"))["features"]
 cat = {f["properties"]["key"]: transform(F, shape(f["geometry"]).buffer(0)) for f in fs}
-pts = [(Point(*F(lon, lat)), k) for lon, lat, k in json.load(open(ROOT / "data/raw/45/locator_points.json"))]
+pts = [(Point(*F(lon, lat)), k) for lon, lat, k in json.load(open(ROOT / "data/raw/45/wv_points.json"))]
 miss = [p for p, k in pts if not cat[k].buffer(3).contains(p)]
 done = set()
 for page in glob.glob(str(ROOT / "data/raw/45/locator/*_ranges.html")):
