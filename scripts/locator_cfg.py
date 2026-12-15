@@ -31,7 +31,10 @@ DISTRICTS = {
                    "West Bay Elementary": "WEST BAY", "Westcot Elementary": "WESTCOT"},
              keep=("BOWEN ISLAND COMMUNITY", "LIONS BAY"),
              out_extra="data/raw/45/wv_catchments.geojson",          # where the kept features come from
-             prior_cut=True, split_answers=True, prior_weight=16, rivers=False),   # chosen by leave-one-street-out (locator_cv.py)
+             prior_cut=True, split_answers=True, prior_weight=16, rivers=False,
+             note="Drawn from West Vancouver Schools' School Locator answers for {n} addresses, one city block at a time, so "
+                  "lines follow streets; away from the answers, the district's ~2018 boundary map decides. Confirm with the "
+                  "district's School Locator."),   # chosen by leave-one-street-out (locator_cv.py)
 }
 
 

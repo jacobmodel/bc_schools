@@ -131,11 +131,11 @@
   locator: https://westvancouverschools.ca/admissions/student-admissions-guidelines/  # verified in a browser 2026-12-09
   name: West Vancouver
   quality: traced
-  source: data/raw/45/wv_catchments_located.geojson
+  source: data/raw/45/blocks_elementary.geojson  # scripts/locator_map.py 45 && scripts/locator_blocks.py 45 (was wv_catchments_located.geojson)
   format: geojson
-  raw: data/raw/45/wv_catchments_located.geojson
-  licence: Derived (approximate) from the West Vancouver Schools boundary map
-  attribution: "Catchments traced from the West Vancouver Schools boundary map (~2018), refit to the road network and checked against the district's School Locator (where it shows a street is the boundary, the line follows that street). Not official, so confirm with the School Locator."
+  raw: data/raw/45/blocks_elementary.geojson
+  licence: Derived (approximate) from West Vancouver Schools' School Locator answers and boundary map
+  attribution: "Catchments drawn from West Vancouver Schools' School Locator answers (458 addresses on 25 streets), one city block at a time, so lines follow streets; away from the answers, the district's boundary map (~2018, traced) decides. Not official, so confirm with the School Locator."
   key_field: key
   rms_m: 12
   zealty_regions:
