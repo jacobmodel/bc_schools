@@ -16,7 +16,9 @@ Builds:
 
 | Build | Command | Contains listings? | Where |
 |---|---|---|---|
-| Public (deployable) | `python3 scripts/assemble.py` | **never** | `site/` |
+| App (Claude artifact) | `python3 scripts/build_demo.py` | live, through each viewer's own connector; never stored | `dist/zealty-demo/` |
+| Public website (GitHub Pages) | `python3 scripts/build_public.py` (run by `.github/workflows/pages.yml`) | **never** (real estate parts hidden) | `_site/` (not committed) |
+| Public, older single-page build | `python3 scripts/assemble.py` | **never** | `site/` (not committed) |
 | Private (single file) | `python3 scripts/assemble.py --private [--basemap]` | yes, from `data/private/listings/` | `dist/private/index.html` (gitignored) |
 | Artifact / offline public | `python3 scripts/assemble.py --artifact --bake 44,45` | never | `dist/artifact/index.html` (gitignored) |
 

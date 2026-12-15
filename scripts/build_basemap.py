@@ -32,7 +32,7 @@ TILE = None
 
 def main(tag, s, w, n, e):
     src = RAW / "basemap" / tag
-    L = lambda k: json.load(open(src / f"{k}.json"))["features"]
+    L = lambda k: json.load(open(src / f"{k}.json"))["features"] if (src / f"{k}.json").exists() else []  # empty layers are not kept
     bb = box(w, s, e, n)
     coast = [shape(f["geometry"]) for f in L("coast")]
     # BC coastline data stops at the US border (49.0); keep the polygonize frame just inside it so lines cross it
