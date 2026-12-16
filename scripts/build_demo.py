@@ -3,13 +3,14 @@
 listings are fetched live in the viewer's browser through the viewer's own Zealty connector.
 Config: registry/app.yaml (districts, Zealty search regions), registry/districts.yaml, registry/regions.yaml.
 Out: dist/zealty-demo/{index.html, index.json, overview.json, d/<level>/<sd>.json, r/...} (see write_layout)."""
-import csv, json, re, shutil, unicodedata
+import csv, hashlib, json, multiprocessing, os, re, shutil, time, unicodedata
 from collections import defaultdict
 import numpy as np
+import shapely
 from shapely import set_precision
 from shapely.geometry import shape, Point, mapping
 from shapely.ops import unary_union
-from common import ROOT, BUILD, RAW, dump_json, load_yaml, valid, districts as bc_districts
+from common import ROOT, BUILD, RAW, CACHE, dump_json, load_yaml, valid, districts as bc_districts
 
 OUT = ROOT / "dist" / "zealty-demo"
 APP = load_yaml(ROOT / "registry" / "app.yaml")
@@ -72,9 +73,9 @@ class Inputs:
         self.reg = {e["sd"]: e for e in load_yaml(ROOT / "registry" / "districts.yaml")}
         self.prov_src = {e["sd"]: e["source"] for e in load_yaml(ROOT / "registry" / "province.yaml") if e.get("source")}
         self.hoods = load_hoods()
-        self.munis = [(f["properties"]["ADMIN_AREA_ABBREVIATION"], shape(f["geometry"]).buffer(0))
+        self.munis = [(f["properties"]["ADMIN_AREA_ABBREVIATION"], valid(shape(f["geometry"])))
                       for p in sorted((RAW / "basemap").glob("*/municipalities.json")) for f in json.load(open(p))["features"]]
-        self.fsas = [(f["properties"]["fsa"], shape(f["geometry"]).buffer(0))  # StatCan 2021 FSA boundaries, all of BC
+        self.fsas = [(f["properties"]["fsa"], valid(shape(f["geometry"])))  # StatCan 2021 FSA boundaries, all of BC
                      for f in json.load(open(RAW / "fsa" / "fsa_bc.geojson"))["features"]]
         res = ROOT / "research"
         self.sp = {r["bcgw_id"]: r for r in csv.DictReader(open(res / "student_percentiles.csv")) if r["bcgw_id"]}
@@ -92,8 +93,17 @@ class Inputs:
         for r in csv.DictReader(open(ROOT / "registry" / "programs.csv")):
             self.progs[int(r["sd"])].append(r)
         self.sls = json.load(open(res / "sls_key.json"))
+        self._fsa_area = {}
+        shapely.prepare([g for _, g in self.munis] + [g for _, g in self.fsas])  # faster intersects/contains, same answers
         from boundary_streets import load_roads
         self.roads = load_roads()
+
+    def fsa_union_area(self, codes):
+        """Area of the union of these FSAs (memoised: neighbouring catchments share their FSAs)."""
+        if codes not in self._fsa_area:
+            g = dict(self.fsas)
+            self._fsa_area[codes] = unary_union([g[c] for c in codes]).area
+        return self._fsa_area[codes]
 
     def programs(self, sd, school):
         return sorted({r["program"] for r in self.progs.get(sd, []) if r["school"] in ("*", school)})
@@ -132,6 +142,7 @@ def upper_levels(inp):
             pr = inp.programs(pp["sd"], pp["school"]) if lv == "secondary" else []
             upper[lv].append((G, {"school": pp["school"], "slug": page_slug(pp["sd"], pp["school"]), "quality": pp["quality"], **nums,
                                   **({"programs": pr} if pr else {})}))
+    shapely.prepare([G for lst in upper.values() for G, _ in lst])
     return upper
 
 
@@ -189,7 +200,7 @@ def search_plan(g, p, sd, inp):
         # Postal FSAs narrow the search further (Zealty ANDs postalCode with areaNames). Only worth the extra
         # calls where the FSAs hug the catchment; big suburban FSAs (e.g. V4N) add nothing.
         hit = [(c, fg) for c, fg in inp.fsas if fg.intersects(part) and fg.intersection(part).area > 0.03 * part.area]
-        if hit and (len(hit) <= 4 and part.area / unary_union([fg for _, fg in hit]).area >= FSA_MIN_SHARE
+        if hit and (len(hit) <= 4 and part.area / inp.fsa_union_area(tuple(c for c, _ in hit)) >= FSA_MIN_SHARE
                     or not areas and len(hit) <= 6):  # no located neighbourhoods: postal areas are the only narrowing
             entry["fsa"] = sorted(c for c, _ in hit)
         search.append(entry)
@@ -238,8 +249,33 @@ def level_cuts(level, inp):
     return cuts
 
 
-def catchment(sd, f, level, inp, upper):
-    """The app feature for one catchment, or None for a tiny unnamed remnant."""
+class EdgeCache:
+    """Boundary-street labels per catchment geometry (the slow part of the build), kept in data/build/cache/edges.json
+    between builds. Keyed by the geometry's WKB hash; the whole cache is dropped when boundary_streets.py or the road
+    data change."""
+    PATH = CACHE / "edges.json"
+
+    def __init__(self):
+        h = hashlib.sha256((ROOT / "scripts" / "boundary_streets.py").read_bytes())
+        h.update((CACHE / "roads.sources.json").read_bytes())  # written by the road cache (load_roads)
+        self.ctx = h.hexdigest()
+        old = json.load(open(self.PATH)) if self.PATH.exists() else {}
+        self.edges = old.get("edges", {}) if old.get("ctx") == self.ctx else {}
+        self.used, self.hits = set(), 0
+
+    def save(self):
+        CACHE.mkdir(parents=True, exist_ok=True)
+        tmp = self.PATH.with_suffix(".tmp")
+        json.dump({"ctx": self.ctx, "edges": {k: v for k, v in self.edges.items() if k in self.used}}, open(tmp, "w"))
+        tmp.replace(self.PATH)
+
+
+def geom_key(g):
+    return hashlib.sha256(g.wkb).hexdigest()
+
+
+def catchment(sd, f, level, inp, upper, edges=None):
+    """The app feature for one catchment, or None for a tiny unnamed remnant. edges: cached labels for this geometry."""
     from boundary_streets import edges_for
     p, g = f["properties"], shape(f["geometry"])
     if not g.is_valid:
@@ -257,21 +293,57 @@ def catchment(sd, f, level, inp, upper):
         "fraser": {"rank": p.get("rank"), "pct": p.get("pct"), "rating": p.get("rating")},
         "students": student_stats(p, level, inp), "note": p.get("note"), "locator": reg.get("locator"),
         **({"programs": progs} if progs else {}),
-        "search": search_plan(g, p, sd, inp), "edges": edges_for(g, inp.roads), **({"k7": True} if p.get("k7") else {}),
+        "search": search_plan(g, p, sd, inp), "edges": edges if edges is not None else edges_for(g, inp.roads),
+        **({"k7": True} if p.get("k7") else {}),
         **({"feeds": feeds(g, upper)} if level == "elementary" else {})}}
 
 
+_CTX = None  # (inputs, upper levels, edge cache): set before the worker processes fork, so they share it
+
+
+def _work(job):
+    sd, f, level = job
+    inp, upper, cache = _CTX
+    g = shape(f["geometry"])
+    if not g.is_valid:
+        g = g.buffer(0)  # the geometry catchment() labels
+    k = geom_key(g)
+    feat = catchment(sd, f, level, inp, upper, cache.edges.get(k))
+    return k, feat
+
+
 def main():
+    global _CTX
+    t0 = time.time()
     inp = Inputs()
     reg = inp.reg
     OUT.mkdir(parents=True, exist_ok=True)
     upper = upper_levels(inp)
+    cache = EdgeCache()
+    _CTX = (inp, upper, cache)
+    jobs = [(sd, f, level) for level in LV for sd, f in sources(level, reg)]
+    cached = set(cache.edges)
+    t1 = time.time()
+    n = int(os.environ.get("BUILD_PROCS", os.cpu_count() or 1))
+    if n > 1:
+        with multiprocessing.get_context("fork").Pool(n) as pool:
+            done = pool.map(_work, jobs, chunksize=4)
+    else:
+        done = [_work(j) for j in jobs]
+    hits = 0
+    for k, feat in done:
+        cache.used.add(k)
+        if feat is not None:
+            hits += k in cached
+            cache.edges.setdefault(k, feat["properties"]["edges"])
+    cache.save()
+    print(f"{len(jobs)} catchments in {time.time() - t1:.0f} s on {n} processes ({hits} street labels from the cache); "
+          f"inputs {t1 - t0:.0f} s")
     by_level, cuts_all, srcs_all = {}, {}, {}
     for level in LV:
         feats, stats = [], {}
-        for sd, f in sources(level, reg):
-            feat = catchment(sd, f, level, inp, upper)
-            if feat is None:
+        for (sd, f, lv), (k, feat) in zip(jobs, done):
+            if lv != level or feat is None:
                 continue
             q = feat["properties"]["quality"]
             stats[q] = stats.get(q, 0) + 1

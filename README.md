@@ -7,7 +7,7 @@ percentile, with **personal-use** listing refresh for one selected area at a tim
 
 ```bash
 pip install "shapely>=2" pyproj pdfplumber rapidfuzz pyyaml numpy pillow scipy opencv-python-headless pyarrow
-make app                     # rebuild the app (dist/zealty-demo) from data/build: ~5 min, then its checks
+make app                     # rebuild the app (dist/zealty-demo) from data/build: ~2 min (<1 min cached), then its checks
 make all                     # the whole pipeline from data/raw (see Pipeline), then the app
 make check                   # dist invariants + golden manifest (dist/zealty-demo.sha256)
 make public                  # the public website (_site/), checked

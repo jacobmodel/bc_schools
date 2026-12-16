@@ -1,5 +1,6 @@
 # The whole pipeline, in order. Each step reads what the steps above it wrote (data/build/) and registry/*.
-#   make app      rebuild the app (dist/zealty-demo) from data/build as it is (about 5 minutes)
+#   make app      rebuild the app (dist/zealty-demo) from data/build as it is (about 2 minutes; under 1 minute when
+#                 the street labels of unchanged catchments are cached in data/build/cache/edges.json)
 #   make all      everything from the downloaded sources (data/raw), then the app and its checks
 PY ?= python3
 FRASER_PDF ?= data/raw/fraser/bc-elem-2026.pdf

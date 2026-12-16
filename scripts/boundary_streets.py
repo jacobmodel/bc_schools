@@ -2,7 +2,8 @@
 Used by build_demo.py -> catchments.json properties.edges = [[name, lon, lat, angle_deg], ...]."""
 import json, math, re
 JUNK = re.compile(r"\b(ACCESS|BRIDGE|RAMP|EXIT|ONRAMP|OFFRAMP|OVERPASS|UNDERPASS|TUNNEL|CONNECTOR|PARKING|LOT|PRIVATE|DRIVEWAY|FSR)\b", re.I)
-from shapely.geometry import shape, LineString
+import shapely
+from shapely.geometry import shape, LineString, box
 from shapely.strtree import STRtree
 from shapely.ops import unary_union, linemerge
 from common import road_features, road_tags
@@ -75,6 +76,8 @@ def edges_for(geom, roads):
     from shapely.ops import nearest_points
     labelled = [g for n_, pcs in by.items() for g in pcs]
     lab_union = unary_union(labelled).buffer(40 / ky) if labelled else None
+    if lab_union is not None:
+        shapely.prepare(lab_union)
     rings = [geom.boundary] if geom.boundary.geom_type == "LineString" else list(geom.boundary.geoms)
     extra = []
     for ring in rings:
@@ -84,7 +87,8 @@ def edges_for(geom, roads):
             mid = ring.interpolate((i + 0.5) / n, normalized=True)
             if lab_union is not None and lab_union.contains(mid):
                 continue
-            near = [j for j in tree.query(mid.buffer(NEAR_MAX_M / ky))]
+            r = NEAR_MAX_M / ky  # the box is the circle's bbox, which is what the tree tests
+            near = [j for j in tree.query(box(mid.x - r, mid.y - r, mid.x + r, mid.y + r))]
             best = None
             for j in near:
                 d = geoms[j].distance(mid)
