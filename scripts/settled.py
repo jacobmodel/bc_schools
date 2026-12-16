@@ -8,7 +8,7 @@ from PIL import Image, ImageDraw
 from scipy import ndimage as ndi
 from shapely.geometry import shape, Polygon, mapping
 from shapely.ops import unary_union
-from common import RAW, BUILD
+from common import RAW, BUILD, road_features
 
 W, S, E, N = -123.33, 49.0, -122.40, 49.43  # metro default; other regions pass their tag
 CELL_M, REACH_M = 50, 250
@@ -24,9 +24,9 @@ def main(tag="metro"):
     nx, ny = int((E - W) * kx / CELL_M), int((N - S) * ky / CELL_M)
     px = lambda x, y: ((x - W) / (E - W) * nx, (N - y) / (N - S) * ny)
     img = Image.new("L", (nx, ny), 0); d = ImageDraw.Draw(img)
-    for f in json.load(open(RAW / "basemap" / tag / "roads.json"))["features"]:
-        if f["properties"]["ROAD_CLASS"] in STREETS and f["geometry"]:
-            d.line([px(x, y) for x, y in f["geometry"]["coordinates"]], fill=1, width=1)
+    for f in road_features([tag]):
+        if f["properties"]["ROAD_CLASS"] in STREETS and f["geom"] is not None:
+            d.line([px(x, y) for x, y in f["geom"].coords], fill=1, width=1)
     a = np.asarray(img).astype(bool)
     a = ndi.binary_dilation(a, iterations=REACH_M // CELL_M)
     a = ndi.binary_fill_holes(a)

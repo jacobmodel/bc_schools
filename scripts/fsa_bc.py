@@ -2,14 +2,13 @@
 boundary file (data/raw/fsa/shp/lfsa000b21a_e) -> data/raw/fsa/fsa_bc.geojson (EPSG:4326, simplified ~20 m)."""
 import json
 import shapefile
-from pyproj import Transformer
 from shapely.geometry import shape, mapping
 from shapely.ops import transform
-from common import RAW
+from common import RAW, proj
 
 def main():
     r = shapefile.Reader(str(RAW / "fsa" / "shp" / "lfsa000b21a_e" / "lfsa000b21a_e.shp"), encoding="latin-1")
-    t = Transformer.from_crs(3347, 4326, always_xy=True).transform
+    t = proj(3347, 4326)
     names = [f[0] for f in r.fields[1:]]
     feats = []
     for sr in r.iterShapeRecords():

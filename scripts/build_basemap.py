@@ -1,11 +1,12 @@
 """Compact vector basemap (BC open data, OGL-BC) for embedding in artifacts.
 In:  data/raw/basemap/<tag>/*.json (from fetch_basemap_vectors.py)
-Out: data/build/basemap_<tag>.json  {land, water, parks, roads{class:[lines]}, labels, bbox, attribution}"""
+Out: data/build/basemap_<tag>.json  {land, water, parks, roads{class:[lines]}, labels, bbox, attribution}
+Usage: python3 scripts/build_basemap.py <region id of registry/regions.yaml>   (or: tag south west north east [tile])"""
 import json, re, sys
 from shapely.geometry import shape, box, Point, mapping
 from shapely.ops import polygonize, unary_union, linemerge
 from shapely import set_precision
-from common import RAW, BUILD, dump_json
+from common import RAW, BUILD, dump_json, road_features, valid
 
 SEA_SEEDS = [(-123.17, 49.29), (-123.25, 49.32), (-123.25, 49.15), (-122.95, 49.04), (-122.85, 49.01)]   # English Bay, outer Burrard; must be clearly at sea
 ROAD_CLASSES = {"freeway": "hwy", "highway": "hwy", "ramp": "hwy", "arterial": "art", "collector": "col",
@@ -45,8 +46,8 @@ def main(tag, s, w, n, e):
     seeds = [Point(p) for p in ((reg.get("sea_seeds") or []) if reg else SEA_SEEDS)]
     if reg and reg.get("auto_sea"):
         # sea = faces whose interior point is a Freshwater Atlas bay/channel or outside BC's outline
-        sea_g = shape(json.load(open(BUILD / "bc_sea_bays.json"))["geometry"]).buffer(0)
-        bc_g = shape(json.load(open(RAW / "bc_province.json"))["features"][0]["geometry"]).buffer(0)
+        sea_g = valid(shape(json.load(open(BUILD / "bc_sea_bays.json"))["geometry"]))
+        bc_g = valid(shape(json.load(open(RAW / "bc_province.json"))["features"][0]["geometry"]))
         is_sea = lambda f: (lambda q: sea_g.contains(q) or not bc_g.contains(q))(f.representative_point())
         land = unary_union([f for f in faces if not is_sea(f)])
     else:
@@ -59,10 +60,10 @@ def main(tag, s, w, n, e):
     water = unary_union([shape(f["geometry"]) for f in L("lakes") + L("rivers")]).intersection(bb).simplify(0.00003)
     parks = unary_union([shape(f["geometry"]) for f in L("parks")]).intersection(bb).intersection(land).simplify(0.0001)
     roads = {}
-    for f in L("roads"):
+    for f in road_features([tag]):
         c = ROAD_CLASSES.get(f["properties"]["ROAD_CLASS"])
-        if c and f["geometry"]:
-            roads.setdefault(c, []).append(shape(f["geometry"]))
+        if c and f["geom"] is not None:
+            roads.setdefault(c, []).append(f["geom"])
     out_roads, tiles = {}, {}
     for c, ls in roads.items():
         merged = linemerge(unary_union(ls)).intersection(bb).simplify(0.00002 if c == "loc" else 0.00001)
@@ -147,6 +148,12 @@ def main(tag, s, w, n, e):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    if len(a) > 5:
-        TILE = float(a[5])
-    main(a[0], *map(float, a[1:5]))
+    if len(a) == 1:  # a region of registry/regions.yaml: its bbox, with 0.1-degree detail tiles
+        from common import load_yaml, ROOT
+        w, s, e, n = next(r["bbox"] for r in load_yaml(ROOT / "registry" / "regions.yaml") if r["id"] == a[0])
+        TILE = 0.1
+        main(a[0], s, w, n, e)
+    else:  # tag south west north east [tile]
+        if len(a) > 5:
+            TILE = float(a[5])
+        main(a[0], *map(float, a[1:5]))

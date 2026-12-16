@@ -2,11 +2,11 @@
 Place them: registry/school_locations.csv first (hand-checked points, e.g. read off a district's own map), else the
 BC Address Geocoder on the register's street address (score >= 90). PO-box addresses cannot be geocoded.
 Appends the placed schools to data/build/schools_bcgw.json (run after fetch_schools.py, before match_schools.py)."""
+from common import ROOT
 import csv, json, sys
 from pathlib import Path
 from geocode import geocode
 
-ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / "data" / "build"
 raw = json.load(open(ROOT / "data/raw/bcgw/schools_raw.json"))["features"]
 rows = json.load(open(BUILD / "schools_bcgw.json"))

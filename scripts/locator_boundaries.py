@@ -12,22 +12,20 @@ the split (even side one school, odd side another) and confirms the line, or sho
 A cross street is also listed for each stretch that runs along a lane or no street, since the line must cross it there.
 
 Usage: python3 scripts/locator_boundaries.py 40  ->  data/raw/<sd>/LOOKUP_BOUNDARY_STREETS.csv, boundary_stretches.geojson"""
+from common import proj, ROOT
 import csv, glob, json, re, sys
 from collections import defaultdict
 from pathlib import Path
 from shapely import STRtree
 from shapely.geometry import shape, mapping, Point
 from shapely.ops import transform, unary_union, polygonize
-from pyproj import Transformer
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
 import province
 
 SD = int(sys.argv[1])
 REGION = sys.argv[2] if len(sys.argv) > 2 else "metro"
 D = ROOT / f"data/raw/{SD}"
-F = Transformer.from_crs(4326, 3005, always_xy=True).transform
-B = Transformer.from_crs(3005, 4326, always_xy=True).transform
+F = proj(4326, 3005)
+B = proj(3005, 4326)
 STREETS = {"local", "collector", "arterial", "yield", "restricted", "unclassified", "strata", "highway"}
 LANES = {"alleyway", "lane"}
 

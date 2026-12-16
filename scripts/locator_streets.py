@@ -11,15 +11,14 @@ as covered, so a later round picks up where the answers left off.
 
 Usage: python3 scripts/locator_streets.py 41 [43 ...]     ->  data/raw/<sd>/LOOKUP_STREETS.csv and a summary line
        python3 scripts/locator_streets.py --all              (every district with a public School Locator)"""
+from common import proj, ROOT
 import csv, glob, json, re, sys
 from collections import defaultdict
 from pathlib import Path
 from shapely.geometry import shape, box, Point
 from shapely.ops import transform, unary_union
-from pyproj import Transformer
 
-ROOT = Path(__file__).resolve().parents[1]
-F = Transformer.from_crs(4326, 3005, always_xy=True).transform   # BC Albers, metres
+F = proj(4326, 3005)   # BC Albers, metres
 PIECE, NEAR_X, ALONG, DONE_R, TARGET, MIN_GAIN = 200, 150, 60, 250, 0.90, 2
 PUBLIC = [22, 33, 35, 37, 38, 40, 41, 42, 43, 46, 48, 57, 62, 63, 67, 68, 69, 70, 71, 72, 73, 74, 75, 79, 82, 83, 91]
 SKIP = re.compile(r"^service road$|^unnamed|^lane$|Access|Private|private|Turning|Lane$|Ramp|Offramp|Onramp|Hwy|Highway|Freeway|Trail|Path", re.I)

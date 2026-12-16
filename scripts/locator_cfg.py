@@ -12,12 +12,12 @@ aliases   locator names that differ from the register's, e.g. a school renamed s
 prior     an earlier map (geojson, key field "key"): its keys label the output, and features named in `keep` are
           copied into it unchanged; `prior_weight` > 0 makes it a weak vote in the block search
 """
+from common import ROOT
 import json
 from pathlib import Path
 from shapely.geometry import shape, box, Point
 from shapely.ops import unary_union
 
-ROOT = Path(__file__).resolve().parents[1]
 
 DISTRICTS = {
     40: dict(city="New Westminster", district="New Westminster School District",

@@ -8,22 +8,13 @@ import numpy as np
 from shapely.geometry import shape, mapping, MultiPoint, Point
 from shapely.ops import unary_union, voronoi_diagram
 from shapely.validation import make_valid
-from common import RAW, BUILD, dump_json
+from common import RAW, BUILD, dump_json, polys, district_geom
 from match_schools import norm
 
 SEC_RE = r"Secondary|Senior"
 SCHOOLS = json.load(open(BUILD / "schools.json"))
 
 
-def polys(g):
-    g = make_valid(g)
-    ps = [p for p in getattr(g, "geoms", [g]) if p.geom_type in ("Polygon", "MultiPolygon")]
-    return unary_union(ps) if ps else None
-
-
-def district_geom(sd):
-    return unary_union([shape(f["geometry"]).buffer(0) for f in json.load(open(RAW / "bcgw" / "districts_raw.json"))["features"]
-                        if int(f["properties"]["SCHOOL_DISTRICT_NUMBER"]) == sd])
 
 
 def level_schools(sd, level):
@@ -175,7 +166,7 @@ def richmond_secondary():
     rgb = np.asarray(Image.open(IMG).convert("RGB")).astype(np.int16)
     r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
     blue = ndi.binary_dilation((b > 150) & (r < 90) & (g < 160), iterations=2)
-    elem = np.load(RAW / "38" / "labels.npy") > 0          # area covered by the traced elementary catchments
+    elem = np.load(RAW / "38" / "labels.npz")["lab"] > 0          # area covered by the traced elementary catchments
     cost = ndi.gaussian_filter(blue.astype(float), 1.5) + 0.001
     markers = np.zeros(blue.shape, np.int32)
     sec = level_schools(38, "secondary")

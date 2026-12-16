@@ -17,3 +17,6 @@ data/raw/fwa_bays.json
 *.sqlite-journal
 _site/
 site/
+
+# GeoParquet caches of big inputs (scripts/common.py geo_cache), rebuilt from data/raw when a source changes
+data/build/cache/

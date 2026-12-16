@@ -6,10 +6,12 @@ percentile, with **personal-use** listing refresh for one selected area at a tim
 ## Run it
 
 ```bash
-pip install "shapely>=2" pyproj pdfplumber rapidfuzz pyyaml numpy pillow
-make all                     # fetch BCGW schools + districts, parse Fraser PDF, match, build catchments, public data
-python3 -m http.server -d site 8000     # public site → http://localhost:8000
-make test                    # headless Playwright checks at 1400/400/360 px, light + dark
+pip install "shapely>=2" pyproj pdfplumber rapidfuzz pyyaml numpy pillow scipy opencv-python-headless pyarrow
+make app                     # rebuild the app (dist/zealty-demo) from data/build: ~5 min, then its checks
+make all                     # the whole pipeline from data/raw (see Pipeline), then the app
+make check                   # dist invariants + golden manifest (dist/zealty-demo.sha256)
+make public                  # the public website (_site/), checked
+make test                    # headless Playwright checks
 ```
 
 Builds:
@@ -30,16 +32,31 @@ where it is processed in their browser only.
 
 ## Pipeline
 
-| Script | Does |
-|---|---|
-| `scripts/fetch_schools.py` | BCGW WFS → 1,872 located schools (`SOURCE_DATA_ID` is the id; `SCHOOL_NUMBER` is a constant) + 59 SD polygons (`WHSE_TANTALIS.TA_SCHOOL_DISTRICTS_SVW`) |
-| `scripts/parse_fraser.py` | Fraser PDF → `fraser.csv`. Two table columns per page, crop each half; trend glyphs are a symbol font (`p`=▲, `q`=▼). Falls back to `registry/fraser_seed.csv` with no PDF. |
-| `scripts/match_schools.py` | Fraser ↔ BCGW by city (+ `registry/city_aliases.csv`) then `token_set_ratio ≥ 90`; overrides in `registry/name_overrides.csv`; report in `data/build/match_report.md` |
-| `scripts/build_catchments.py` | per-district ingest, clip traced vs official, validation, ~1 m simplify; report in `data/build/catchment_report.md` |
-| `scripts/build_voronoi.py` | nearest-school guide cells for `quality: none` districts |
-| `scripts/geocode.py` | BC Geocoder, SQLite cache, ~1 req/s, score ≥ 90, unit/lot stripping |
-| `scripts/listings.py` | `resolve` an area; `ingest` Zealty results → de-dup, cap 200, locate, clip, diff, private JSON |
-| `scripts/assemble.py` | public / private / artifact builds |
+`make all` runs these in order (each step reads what the steps above it wrote to `data/build/`):
+
+| Step | Script | Does |
+|---|---|---|
+| schools | `fetch_schools.py`, `locate_missing_schools.py` | BCGW WFS → located schools + 59 SD polygons (`data/raw/bcgw/`) |
+| fraser | `parse_fraser.py` | Fraser PDF → `fraser.csv` (falls back to `registry/fraser_seed.csv`) |
+| match | `match_schools.py` | Fraser ↔ BCGW (city + fuzzy name, `registry/name_overrides.csv`) → `schools.json`, `match_report.md` |
+| basemaps | `build_basemap.py <region>` | vector basemap per `registry/regions.yaml` region from `data/raw/basemap/<region>/` (fetched by `fetch_basemap_vectors.py`) |
+| streets | `build_streets.py <region>` | offline street-name index for the search box |
+| settled | `settled.py <region>` | built-up land (nearest-school areas stop at it) |
+| catchments | `build_catchments.py` | districts with a `raw` file in `registry/districts.yaml`: ingest, clip traced vs official, validate → `catchment_report.md` |
+| voronoi | `build_voronoi.py` | nearest-school guide cells for `quality: none` districts not built otherwise |
+| levels | `build_levels.py` | Metro middle and secondary catchments |
+| province | `province.py <sd ...>` | every other district, from `registry/province.yaml` (published GIS, traced maps, nearest-school areas) |
+| french | `province.py --french <sd ...>` | French immersion areas |
+| app | `build_demo.py` | `dist/zealty-demo/` (districts and search regions: `registry/app.yaml`), then `check_dist.py` |
+| public | `build_public.py` | `_site/` without the real estate parts (also run by `.github/workflows/pages.yml`) |
+
+Shared helpers are in `scripts/common.py`: paths, projections (`proj`), polygon cleaning, district polygons, and
+GeoParquet caches of the big GeoJSON inputs (`road_features`, `districts`: `data/build/cache/`, not committed, rebuilt
+when a source file changes). Other scripts: `geocode.py` (BC Geocoder, SQLite cache), `listings.py` (private listing
+refresh), `assemble.py` (older single-page builds), `locator_*.py` (School Locator answers → catchments; lookups are
+done by hand), `auto_regions.py`, `fsa_bc.py`, `trace_richmond.py` (used by `build_levels.py`). District-specific
+one-offs are in `scripts/districts/`, map tracing and fitting tools in `scripts/tracing/`, and superseded or
+one-time scripts in `scripts/oneoff/` (kept for provenance: their outputs in `data/raw/` are still read).
 
 ## Verification (2026-12-08)
 
@@ -61,9 +78,10 @@ where it is processed in their browser only.
 
 ## Districts
 
-Only SD44 (official) and SD45 (traced) have polygons. SD39 Vancouver is recorded as a candidate (VSB publishes
-shapefiles) but `www.vsb.bc.ca` isn't on this environment's network allowlist yet. All other districts show school
-points + optional nearest-school guide.
+All 59 districts with catchments are in the app (`registry/app.yaml`; SD93, francophone, has none), at four levels:
+elementary, middle (where a district runs middle schools), secondary and French immersion. Each catchment carries its
+own quality label (official, traced, approximate or partial), notes and source; `build_demo.py` prints the counts per
+level, and `scripts/check_dist.py` checks that every catchment has a label and every district a source.
 
 ## Open questions
 

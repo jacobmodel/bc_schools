@@ -5,7 +5,7 @@ JUNK = re.compile(r"\b(ACCESS|BRIDGE|RAMP|EXIT|ONRAMP|OFFRAMP|OVERPASS|UNDERPASS
 from shapely.geometry import shape, LineString
 from shapely.strtree import STRtree
 from shapely.ops import unary_union, linemerge
-from common import RAW
+from common import road_features, road_tags
 
 SKIP = {"trail", "alleyway", "lane", "driveway", "water", "ferry", "pedestrian", "service", "restricted"}
 BUF_M, MIN_LEN_M, MAX_LABELS = 22, 140, 10
@@ -19,15 +19,15 @@ def nice(n):
 def load_roads():
     geoms, names = [], []
     seen = set()
-    for f in [f for path in sorted((RAW / "basemap").glob("*/roads.json")) if path.parent.name != "northshore" for f in json.load(open(path))["features"]]:
+    for f in road_features([t for t in road_tags() if t != "northshore"]):
         fid = f.get("id")
         if fid in seen:
             continue  # regions overlap at their edges
         seen.add(fid)
         p = f["properties"]
-        if p["ROAD_CLASS"] in SKIP or not p.get("ROAD_NAME_FULL") or not f["geometry"] or JUNK.search(p["ROAD_NAME_FULL"]):
+        if p["ROAD_CLASS"] in SKIP or not p.get("ROAD_NAME_FULL") or f["geom"] is None or JUNK.search(p["ROAD_NAME_FULL"]):
             continue
-        geoms.append(shape(f["geometry"])); names.append(nice(p["ROAD_NAME_FULL"]))
+        geoms.append(f["geom"]); names.append(nice(p["ROAD_NAME_FULL"]))
     return geoms, names, STRtree(geoms)
 
 

@@ -4,23 +4,24 @@ In: data/raw/basemap/metro/{roads,municipalities}.json  Out: data/build/streets_
 import json
 from shapely.geometry import shape, Point
 from shapely.strtree import STRtree
-from common import RAW, BUILD, dump_json
+from common import RAW, BUILD, dump_json, road_features
 
 SKIP = {"trail", "alleyway", "lane", "driveway", "water", "ferry", "pedestrian", "restricted", "service"}
 
 
 def main(tag="metro"):
     munis = [(f["properties"]["ADMIN_AREA_ABBREVIATION"], shape(f["geometry"]).buffer(0))
-             for f in json.load(open(RAW / "basemap" / tag / "municipalities.json"))["features"]]
+             for f in (json.load(open(RAW / "basemap" / tag / "municipalities.json"))["features"]
+                       if (RAW / "basemap" / tag / "municipalities.json").exists() else [])]  # rural regions: none
     tree = STRtree([g for _, g in munis])
     names = [n for n, _ in munis]
     acc = {}
-    for f in json.load(open(RAW / "basemap" / tag / "roads.json"))["features"]:
+    for f in road_features([tag]):
         p = f["properties"]
         nm = (p.get("ROAD_NAME_FULL") or "").strip()
-        if not nm or p["ROAD_CLASS"] in SKIP or not f["geometry"]:
+        if not nm or p["ROAD_CLASS"] in SKIP or f["geom"] is None:
             continue
-        g = shape(f["geometry"])
+        g = f["geom"]
         pt = g.interpolate(0.5, normalized=True)
         hits = [i for i in tree.query(pt) if munis[i][1].contains(pt)]
         mi = int(hits[0]) if hits else -1

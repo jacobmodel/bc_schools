@@ -8,14 +8,13 @@ so its score is in-sample. With an earlier map as a weak vote (locator_cfg `prio
 LOSO_DIR=dir scores <dir>/<STREET>.geojson, the current map's own method rerun without that street, on that street.
 
 Usage: MAP=data/raw/45/wv_catchments_located.geojson [CFG='{"extend_m": 250}'] python3 scripts/locator_cv.py 45"""
+from common import ROOT
 import csv, json, os, re, sys, unicodedata
 from collections import defaultdict
 from pathlib import Path
 from shapely import STRtree
 from shapely.geometry import shape, Point
 from shapely.ops import transform
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
 from geocode import geocode
 from locator_cfg import cfg, all_public
 import locator_blocks as lb

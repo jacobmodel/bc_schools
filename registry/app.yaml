@@ -1,0 +1,234 @@
+# The app build (scripts/build_demo.py): which districts it holds, and how each catchment's listing search is planned.
+
+# districts: in this order in the app's index (search list, sources); every one needs an entry in districts.yaml.
+# (SD93, francophone, has no catchments)
+districts: [35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 33, 34, 75, 61, 62, 63, 23, 22, 73, 68, 69, 71, 57, 48, 46, 79, 67, 72, 83, 5, 8, 20, 27, 28, 59, 60, 82, 91, 6, 70, 51, 58, 52, 53, 64, 74, 78, 85, 47, 54, 10, 81, 84, 19, 49, 50, 87, 92]
+# districts where every student attends a Grades 6-8 middle school
+middle_full: [23, 33, 34, 40, 43, 61, 62, 63, 75]
+# middle schools for some areas only (Langley; Nelson and Slocan Valley; Lake Trail and Cumberland): elsewhere K-7 areas show
+middle_partial: [8, 35, 71]
+# Metro plans stay exactly as tuned: a municipality without a Zealty region code is not searched by its own name
+metro_fixed: [35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]
+# use postal FSA filters when the catchment covers at least this share of its FSAs
+fsa_min_share: 0.15
+
+# Zealty region code(s) for each municipality (BC admin-area name). 'delta*', 'victoria*', 'saanich*' are split by
+# location in build_demo.py; a list means several codes, chosen by which have neighbourhoods near the catchment.
+muni_region:
+  Vancouver: vancouver-city
+  Burnaby: mapby
+  Richmond: mapri
+  Surrey: surrey-city
+  "White Rock": white-rock
+  Coquitlam: coquitlam
+  "Port Coquitlam": port-coquitlam
+  "Port Moody": mappm
+  Anmore: mappm
+  Belcarra: mappm
+  "New Westminster": mapnw
+  "Langley - City": langley
+  "Langley - District": langley
+  "Maple Ridge": maple-ridge
+  "Pitt Meadows": pitt-meadows
+  "North Vancouver - City": mapnv
+  "North Vancouver - District": mapnv
+  "West Vancouver": mapwv
+  Delta: "delta*"
+  Abbotsford: mapfv-abbotsford
+  Mission: mapfv-mission
+  Chilliwack: [chilliwack, sardis]
+  Victoria: "victoria*"
+  Saanich: "saanich*"
+  "Oak Bay": oak-bay
+  Esquimalt: esquimalt
+  "View Royal": view-royal
+  Colwood: colwood
+  Langford: langford
+  Metchosin: metchosin
+  Highlands: highlands
+  Sooke: sooke
+  "Central Saanich": saanich-central
+  "North Saanich": saanich-north
+  Sidney: sidney
+  Kelowna: kelowna
+  "West Kelowna": kelowna
+  "Lake Country": kelowna
+  Peachland: kelowna
+  Vernon: vernon
+  Coldstream: vernon
+  Spallumcheen: vernon
+  Kamloops: kamloops
+  Nanaimo: nanaimo
+  Lantzville: nanaimo
+  Ladysmith: cowichan-valley
+  "North Cowichan": cowichan-valley
+  Parksville: parksville-qualicum
+  "Qualicum Beach": parksville-qualicum
+  Courtenay: comox-valley
+  Comox: comox-valley
+  Cumberland: comox-valley
+  "Prince George": prince-george
+  Squamish: squamish
+  Whistler: whistler
+  Pemberton: whistler
+  Sechelt: sunshine-coast
+  Gibsons: sunshine-coast
+  "Powell River": powell-river
+  "Campbell River": campbell-river
+  "Port Alberni": port-alberni
+  Tofino: port-alberni
+  Ucluelet: port-alberni
+  Duncan: cowichan-valley
+  "Lake Cowichan": cowichan-valley
+  Penticton: south-okanagan
+  Summerland: south-okanagan
+  Oliver: south-okanagan
+  Osoyoos: south-okanagan
+  Keremeos: south-okanagan
+  Princeton: south-okanagan
+  "Salmon Arm": shuswap
+  Revelstoke: shuswap
+  Enderby: vernon
+  Armstrong: vernon
+  "Dawson Creek": south-peace
+  Chetwynd: south-peace
+  "Tumbler Ridge": south-peace
+  Hope: hope
+  Nelson: kootenays
+  Castlegar: kootenays
+  Trail: kootenays
+  Rossland: kootenays
+  Cranbrook: kootenays
+  Kimberley: kootenays
+  Fernie: kootenays
+  Creston: kootenays
+  Invermere: kootenays
+  Golden: kootenays
+  "Grand Forks": kootenays
+  Nakusp: kootenays
+  Kaslo: kootenays
+  Sparwood: kootenays
+  Elkford: kootenays
+
+# display name of each Zealty region code (index.json zregions, in this order)
+region_name:
+  vancouver-city: Vancouver
+  mapby: Burnaby
+  mapri: Richmond
+  surrey-city: Surrey
+  white-rock: "White Rock"
+  coquitlam: Coquitlam
+  port-coquitlam: "Port Coquitlam"
+  mappm: "Port Moody"
+  mapnw: "New Westminster"
+  langley: Langley
+  maple-ridge: "Maple Ridge"
+  pitt-meadows: "Pitt Meadows"
+  mapnv: "North Vancouver"
+  mapwv: "West Vancouver"
+  delta: "North Delta"
+  ladner: Ladner
+  tsawwassen: Tsawwassen
+  mapfv-abbotsford: Abbotsford
+  mapfv-mission: Mission
+  chilliwack: Chilliwack
+  sardis: Sardis
+  chilliwack-rural: "Chilliwack rural"
+  victoria-city: Victoria
+  victoria-west: "Victoria West"
+  saanich-east: "Saanich East"
+  saanich-west: "Saanich West"
+  oak-bay: "Oak Bay"
+  esquimalt: Esquimalt
+  view-royal: "View Royal"
+  colwood: Colwood
+  langford: Langford
+  metchosin: Metchosin
+  highlands: Highlands
+  sooke: Sooke
+  saanich-central: "Central Saanich"
+  saanich-north: "North Saanich"
+  sidney: Sidney
+  kelowna: "Kelowna & area"
+  vernon: "Vernon & area"
+  kamloops: "Kamloops & area"
+  nanaimo: Nanaimo
+  cowichan-valley: "Cowichan Valley"
+  parksville-qualicum: "Parksville & Qualicum"
+  comox-valley: "Comox Valley"
+  prince-george: "Prince George"
+  squamish: Squamish
+  whistler: Whistler
+  sunshine-coast: "Sunshine Coast"
+  powell-river: "Powell River"
+  campbell-river: "Campbell River"
+  port-alberni: "Port Alberni"
+  south-okanagan: "Penticton & area"
+  shuswap: Shuswap
+  south-peace: "South Peace"
+  hope: Hope
+  kootenays: Kootenays
+
+# region searched when a catchment overlaps no listed municipality
+default_region:
+  35: langley
+  36: surrey-city
+  37: delta
+  38: mapri
+  39: vancouver-city
+  40: mapnw
+  41: mapby
+  42: maple-ridge
+  43: coquitlam
+  44: mapnv
+  45: mapwv
+  33: chilliwack-rural
+  34: mapfv-abbotsford
+  75: mapfv-mission
+  61: victoria-city
+  62: langford
+  63: saanich-central
+  23: kelowna
+  22: vernon
+  73: kamloops
+  68: nanaimo
+  69: parksville-qualicum
+  71: comox-valley
+  48: squamish
+  46: sunshine-coast
+  79: cowichan-valley
+  67: south-okanagan
+  72: campbell-river
+  83: shuswap
+  5: kootenays
+  6: kootenays
+  8: kootenays
+  10: kootenays
+  20: kootenays
+  51: kootenays
+  59: south-peace
+  70: port-alberni
+  47: powell-river
+  78: hope
+  84: north-island
+  85: north-island
+  64: gulf-islands
+  53: south-okanagan
+  19: shuswap
+  57: prince-george
+
+# metres around the catchment within which a Zealty neighbourhood's point counts (regions with neighbourhood search)
+buffer_m:
+  vancouver-city: 700
+  mapby: 800
+  mapri: 900
+  mapnv: 700
+  mapwv: 700
+  surrey-city: 1600
+  coquitlam: 900
+  langley: 2500
+  maple-ridge: 1800
+  mapfv-abbotsford: 2200
+  mapfv-mission: 2200
+  chilliwack: 1800
+  sardis: 1800

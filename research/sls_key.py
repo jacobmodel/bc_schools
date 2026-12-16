@@ -1,6 +1,6 @@
 """District-level Student Learning Survey key results (the open file has no school level)."""
 import pandas as pd, json
-d=pd.read_csv("raw/sls/sls_2021_25.csv",encoding="cp1252",low_memory=False)
+d=pd.read_csv("raw/sls/sls_2021_25.csv.gz",encoding="cp1252",low_memory=False)
 d=d[(d.SUB_POPULATION=="All Students")&(d.PUBLIC_OR_INDEPENDENT.fillna("").str.contains("Public|Province",regex=True)|(d.DATA_LEVEL=="District Level"))]
 Q={"safe":"Q22","belong":"S81","care":"Q26A"}
 yrs=sorted(d.SCHOOL_YEAR.unique())[-2:]          # pool last two years for stability

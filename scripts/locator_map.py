@@ -7,21 +7,19 @@ for different schools, so they are only as good as the answers near them: locato
 ranks the streets that would test the lines still far from any answer.
 
 Usage: python3 scripts/locator_map.py 40   ->  data/raw/40/locator_points.json, data/raw/40/located_elementary.geojson"""
+from common import proj, ROOT
 import csv, json, re, sys, unicodedata
 from pathlib import Path
 from shapely.geometry import shape, mapping, Point, MultiPoint
 from shapely.ops import transform, unary_union, voronoi_diagram
-from pyproj import Transformer
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
 import province
 from geocode import geocode
 from locator_cfg import cfg, catchment_schools, all_public, land_ll
 
 SD = int(sys.argv[1])
 D = ROOT / f"data/raw/{SD}"
-F = Transformer.from_crs(4326, 3005, always_xy=True).transform
-B = Transformer.from_crs(3005, 4326, always_xy=True).transform
+F = proj(4326, 3005)
+B = proj(3005, 4326)
 CITY = cfg(SD)["city"]
 norm = lambda s: re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
                         .replace("ecole", "").replace("elementary", ""))

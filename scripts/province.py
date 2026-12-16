@@ -11,17 +11,12 @@ import json, re, sys
 from shapely.geometry import shape, mapping, MultiPoint, Point, Polygon, MultiPolygon, box
 from shapely.ops import unary_union, voronoi_diagram, polygonize
 from shapely.validation import make_valid
-from common import RAW, BUILD, ROOT, load_yaml, dump_json, valid
+from common import RAW, BUILD, ROOT, load_yaml, dump_json, valid, polys, district_geom  # noqa: F401 (re-exported: province.district_geom)
 
 DEG = 1 / 111000
 SCHOOLS = json.load(open(BUILD / "schools.json"))
 # choice / program schools have no catchment of their own
 CHOICE = r"Traditional|Fundamental|Montessori|Fine Arts|Integrated Arts|of the Arts|Science & Technology|ASIA\b|Academy|Online|Learning Cent|Alternat|Distance|Program|Outreach|Virtual|Home ?School|Adult|Continuing|Storefront|Youth|Connect|Achieve|eSchool|e-School"
-
-
-def district_geom(sd):
-    return unary_union([shape(f["geometry"]).buffer(0) for f in json.load(open(RAW / "bcgw" / "districts_raw.json"))["features"]
-                        if int(f["properties"]["SCHOOL_DISTRICT_NUMBER"]) == sd])
 
 
 def settled():
@@ -61,12 +56,6 @@ def schools(sd, level):
         if level == "secondary" and (sec or both) or level == "middle" and mid or level == "elementary" and (not sec and not mid or both):
             out.append(s)
     return out
-
-
-def polys(g):
-    g = make_valid(g)
-    ps = [p for p in getattr(g, "geoms", [g]) if p.geom_type in ("Polygon", "MultiPolygon")]
-    return unary_union(ps) if ps else None
 
 
 def lines_to_areas(sd, path, level, gap_m=5, quality=None, base_note=None, extra=None):

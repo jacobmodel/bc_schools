@@ -195,7 +195,7 @@ def segment():
     markers[sy - 3:sy + 4, sx - 3:sx + 4] = 999
     lab = watershed(edge, markers, mask=mask)
     lab[lab == 999] = 0
-    np.save(RAW / "38" / "labels.npy", lab)
+    np.savez_compressed(RAW / "38" / "labels.npz", lab=lab.astype(np.uint8))  # labels 0..75: 34.6 MB int32 -> 50 KB
     json.dump([{"i": i, "name": s["name"], "id": s["id"], "x": x, "y": y} for i, s, x, y in seeds], open(RAW / "38" / "seeds.json", "w"))
     Image.fromarray(fill.clip(0, 255).astype(np.uint8)).save(RAW / "38" / "fill.png")
     print(len(sch), "schools,", len(seeds), "seeded inside the map")
@@ -212,7 +212,7 @@ def polygonize():
     from shapely.ops import transform as stransform
     from scipy.ndimage import distance_transform_edt
     a = json.load(open(RAW / "38" / "affine.json")); M, t = np.array(a["M"]), np.array(a["t"])
-    lab = np.load(RAW / "38" / "labels.npy"); seeds = json.load(open(RAW / "38" / "seeds.json"))
+    lab = np.load(RAW / "38" / "labels.npz")["lab"].astype(np.int32); seeds = json.load(open(RAW / "38" / "seeds.json"))
     to_ll = lambda x, y, z=None: TO_LL.transform(*(M @ np.array([x, y]) + t))
     feats = []
     for s in seeds:

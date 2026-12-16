@@ -5,7 +5,7 @@
 # To add a district: find SHP/KML/GeoJSON on the district or municipal open-data portal,
 # record source + licence + key_field, set quality: official, then run build_catchments.py.
 # Baragar / District Intelligence viewers: the user approved tracing them (2026-12-10). Trace SCREENSHOTS only
-# (scripts/trace_raster_map.py, placed by the page's street-tile grid); never decode or read their obfuscated
+# (scripts/tracing/trace_raster_map.py, placed by the page's street-tile grid); never decode or read their obfuscated
 # map data. Trace PDFs (quality: traced) only when the user asks.
 - sd: 5
   name: South East Kootenay

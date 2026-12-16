@@ -20,14 +20,12 @@ from pathlib import Path
 from shapely import STRtree
 from shapely.geometry import shape, mapping, Point
 from shapely.ops import transform, unary_union, polygonize, linemerge
-from pyproj import Transformer
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
 import province
+from common import road_features, proj, ROOT
 from locator_cfg import cfg, catchment_schools, region, land_ll
 
-F = Transformer.from_crs(4326, 3005, always_xy=True).transform
-B = Transformer.from_crs(3005, 4326, always_xy=True).transform
+F = proj(4326, 3005)
+B = proj(3005, 4326)
 COST = {"alleyway": 0.5, "lane": 0.7, "strata": 0.7, "yield": 1, "local": 1, "restricted": 1, "unclassified": 1,
         "collector": 3, "arterial": 6, "highway": 15, "freeway": 15, "ramp": 15}
 STEP = 1 / 150          # plus one unit of cost per 150 m between unit centres: nearer schools win ties
@@ -91,10 +89,10 @@ def prepare(sd):
     ll = land_ll(sd)
     land = transform(F, ll).buffer(0)
     roads = []
-    for f in json.load(open(ROOT / f"data/raw/basemap/{region(sd)}/roads.json"))["features"]:
+    for f in road_features([region(sd)]):
         c = f["properties"].get("ROAD_CLASS")
         if c in cost:
-            g = shape(f["geometry"])
+            g = f["geom"]
             if g.intersects(ll):
                 roads.append((transform(F, g), c, f["properties"].get("ROAD_NAME_FULL") or ""))
     net = unary_union([g for g, _, _ in roads] + [land.boundary])
