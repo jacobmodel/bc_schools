@@ -33,6 +33,7 @@ by_norm.update({norm(s["name"]): s for s in schools})
 def school_of(label):
     first = label.replace("\xa0", " ").split(";")[0]   # "K - 3 Cypress Park Primary; 4 - 7 West Bay Elementary": the Kindergarten school
     nm = re.sub(r"^[K\d]+\s*-\s*\d+\s+", "", first).strip()
+    nm = cfg(SD).get("aliases", {}).get(nm, nm)
     s = by_norm.get(norm(nm))
     if not s:
         raise SystemExit(f"no school in the register for locator name {nm!r}")
@@ -51,6 +52,21 @@ for r in csv.DictReader(open(D / "locator_answers.csv")):
             pts.append((g["lon"], g["lat"], sch, f"{n} {street}"))
         else:
             print(f"  not placed: {n} {street} ({g['status']}, score {g.get('score')})")
+# whole-street answers (a street with one address range: the locator shows the result directly, no house numbers):
+# placed at the middle of the named street in the road atlas, inside the district
+_ws = D / "locator_whole_streets.csv"
+if _ws.exists():
+    from shapely.ops import unary_union as _uu
+    from locator_cfg import region as _region
+    _rd = json.load(open(ROOT / f"data/raw/basemap/{_region(SD)}/roads.json"))["features"]
+    _dist = province.district_geom(SD)
+    for r in csv.DictReader(open(_ws)):
+        g = _uu([shape(f["geometry"]) for f in _rd if f["properties"].get("ROAD_NAME_FULL") == r["street"]
+                 and shape(f["geometry"]).intersects(_dist)])
+        if g.is_empty:
+            print(f"  not placed (no such street in the district): {r['street']}"); continue
+        m = g.interpolate(0.5, normalized=True) if g.geom_type == "LineString" else g.centroid
+        pts.append((m.x, m.y, school_of(r["elementary"]), r["street"] + " (whole street)"))
 # one geocoded position for answers of two schools (a large parcel with several addresses): it cannot say which side it is on
 from collections import defaultdict
 at = defaultdict(set)

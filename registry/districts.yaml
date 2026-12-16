@@ -100,7 +100,14 @@
 - sd: 40
   locator: https://mybaragar.com/index.cfm?event=page.SchoolLocatorPublic&DistrictCode=BC40  # linked from newwestschools.ca/registration, 2026-12-15
   name: New Westminster
-  quality: none
+  quality: traced
+  source: data/raw/40/blocks_elementary.geojson  # scripts/locator_map.py 40 && scripts/locator_blocks.py 40
+  format: geojson
+  raw: data/raw/40/blocks_elementary.geojson
+  licence: Derived from New Westminster Schools' School Locator answers and its 2023 Long Range Facilities Plan catchment map
+  attribution: "Catchments drawn from New Westminster Schools' School Locator answers (1,023 addresses on 38 streets, December 2026), one city block at a time, so lines follow streets; block edges also follow the district's 2023 catchment map (Long Range Facilities Plan). Not official, so confirm with the School Locator."
+  key_field: key
+  rms_m: 10
 - sd: 41
   locator: https://burnabyschools.ca/registration/  # verified in a browser 2026-12-09
   name: Burnaby
@@ -135,7 +142,7 @@
   format: geojson
   raw: data/raw/45/blocks_elementary.geojson
   licence: Derived (approximate) from West Vancouver Schools' School Locator answers and boundary map
-  attribution: "Catchments drawn from West Vancouver Schools' School Locator answers (458 addresses on 25 streets), one city block at a time, so lines follow streets; away from the answers, the district's boundary map (~2018, traced) decides. Not official, so confirm with the School Locator."
+  attribution: "Catchments drawn from West Vancouver Schools' School Locator answers (869 addresses on 25 streets, December 2026), one city block at a time, so lines follow streets; away from the answers, the district's boundary map (~2018, traced) decides. Not official, so confirm with the School Locator."
   key_field: key
   rms_m: 12
   zealty_regions:

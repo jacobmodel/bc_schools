@@ -1,4 +1,4 @@
-# Catchment validation (2026-12-15)
+# Catchment validation (2026-12-16)
 
 ## SD36 Surrey — official
 
@@ -92,16 +92,27 @@
 - school inside own polygon: 37/37 ✅
 - file: 38.geojson 84 KB
 
+## SD40 New Westminster — traced
+
+- source: data/raw/40/blocks_elementary.geojson
+- catchments: 8
+- raw overlaps: none
+- simplified overlaps: 9; max 66 m²
+- overlaps ≥ 600 m²: none ✅
+- enclosed gaps > 300 m²: none ✅
+- school inside own polygon: 8/8 ✅
+- file: 40.geojson 41 KB
+
 ## SD45 West Vancouver — traced
 
 - source: data/raw/45/blocks_elementary.geojson
 - catchments: 12
-- clipped HOLLYBURN against official neighbours: -1,415,959 m²
+- clipped HOLLYBURN against official neighbours: -1,415,957 m²
 - clipped WESTCOT against official neighbours: -4 m²
 - raw overlaps: none
-- simplified overlaps: 15; max 183 m²
+- simplified overlaps: 14; max 183 m²
 - overlaps ≥ 600 m²: none ✅
 - enclosed gaps > 300 m²: 307 m² near 49.33060,-123.12953
 - school inside own polygon: 12/12 ✅
-- file: 45.geojson 75 KB
+- file: 45.geojson 74 KB
 

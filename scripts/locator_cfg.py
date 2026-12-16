@@ -8,6 +8,7 @@ drop/add  catchment schools by name, beyond province.schools(sd, "elementary"): 
           catchment of their own out, a program school that has one in
 rivers    False: keep river channels in the land (West Vancouver: the Capilano River would cut off Park Royal and
           the land east of it, which the district serves)
+aliases   locator names that differ from the register's, e.g. a school renamed since
 prior     an earlier map (geojson, key field "key"): its keys label the output, and features named in `keep` are
           copied into it unchanged; `prior_weight` > 0 makes it a weak vote in the block search
 """
@@ -19,9 +20,18 @@ from shapely.ops import unary_union
 ROOT = Path(__file__).resolve().parents[1]
 
 DISTRICTS = {
-    40: dict(city="New Westminster", district="New Westminster School District"),
+    40: dict(city="New Westminster", district="New Westminster School District",
+             prior="data/raw/40/lrfp2023/prior_elementary_2023.geojson",   # the district's 2023 map (Long Range Facilities Plan)
+             keys={k: k for k in ("Connaught Heights Elementary", "Lord Tweedsmuir Elementary", "Lord Kelvin Elementary",
+                                  "Herbert Spencer Elementary", "F W Howay Elementary", "Skwo:wech",
+                                  "Ecole Qayqayt Elementary", "Queen Elizabeth Elementary")},
+             prior_cut=True, split_answers=True, prior_weight=0,   # its lines cut blocks; no vote (locator_cv.py: 95.9% held out vs 91.6%)
+             note="Drawn from New Westminster School District's School Locator answers for {n} addresses, one city block at a "
+                  "time, so lines follow streets; block edges also follow the district's 2023 catchment map. Confirm with the "
+                  "district's School Locator."),
     37: dict(city="Delta", district="the Delta School District"),
     45: dict(city="West Vancouver", district="West Vancouver Schools", muni="West Vancouver",
+             aliases={"Gleneagles Ch`axay Elementary": "Gleneagles Elementary"},   # renamed; the register still has the old name
              drop={"Ecole Cedardale", "Ecole Pauline Johnson Elementary", "Bowen Island Community School", "Lions Bay School"},
              add={"Eagle Harbour Montessori"},
              prior="data/raw/45/wv_catchments.geojson",            # the 2018 trace refit to roads, before any answers
