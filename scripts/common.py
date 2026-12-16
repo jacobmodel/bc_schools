@@ -64,3 +64,9 @@ def to_local_m(geom, lat0):
     from shapely.ops import transform
     kx, ky = metres_per_deg(lat0)
     return transform(lambda x, y, z=None: (x * kx, y * ky), geom)
+
+
+def valid(g):
+    """g itself when already valid, else g.buffer(0). buffer(0) on a large valid polygon is a slow no-op
+    (about 20 s on bc_land.json), so only repair what needs it."""
+    return g if g.is_valid else g.buffer(0)

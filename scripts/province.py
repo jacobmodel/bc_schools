@@ -11,7 +11,7 @@ import json, re, sys
 from shapely.geometry import shape, mapping, MultiPoint, Point, Polygon, MultiPolygon, box
 from shapely.ops import unary_union, voronoi_diagram, polygonize
 from shapely.validation import make_valid
-from common import RAW, BUILD, ROOT, load_yaml, dump_json
+from common import RAW, BUILD, ROOT, load_yaml, dump_json, valid
 
 DEG = 1 / 111000
 SCHOOLS = json.load(open(BUILD / "schools.json"))
@@ -214,8 +214,8 @@ def land_mask():
                 b = json.load(open(p))
                 parts += [Polygon(poly[0], poly[1:]).buffer(0) for poly in b["land"]]
                 boxes.append(box(*b["bbox"]))
-        coarse = shape(json.load(open(BUILD / "bc_land.json"))["geometry"]).buffer(0)
-        _LAND = unary_union(parts + [coarse.difference(unary_union(boxes))]).buffer(0)
+        coarse = valid(shape(json.load(open(BUILD / "bc_land.json"))["geometry"]))
+        _LAND = valid(unary_union(parts + [coarse.difference(unary_union(boxes))]))
     return _LAND
 
 

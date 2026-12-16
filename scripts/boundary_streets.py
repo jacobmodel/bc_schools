@@ -37,7 +37,7 @@ def edges_for(geom, roads):
     kx = 111320 * math.cos(math.radians(lat)); ky = 110574
     buf = geom.boundary.buffer(BUF_M / ky)
     by = {}
-    for i in tree.query(buf):
+    for i in tree.query(buf, predicate="intersects"):  # bbox of a boundary buffer covers the whole interior: test the real shape
         part = geoms[i].intersection(buf)
         if not part.is_empty:
             by.setdefault(names[i], []).append(part)

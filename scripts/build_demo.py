@@ -4,7 +4,7 @@ Out: dist/zealty-demo/{index.html, catchments.json, basemap.json, tiles/*.json}"
 import csv, json, re, shutil
 from shapely.geometry import shape, Point, mapping
 from shapely.ops import unary_union
-from common import ROOT, BUILD, RAW, dump_json, load_yaml
+from common import ROOT, BUILD, RAW, dump_json, load_yaml, valid
 
 OUT = ROOT / "dist" / "zealty-demo"
 SDS = [35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 33, 34, 75, 61, 62, 63, 23, 22, 73, 68, 69, 71, 57]
@@ -343,7 +343,7 @@ def write_layout(by_level, cuts_all, srcs, reg, sls):
     # coarse overview: each district outline, simplified (~500 m), for zoomed-out views
     ov = []
     land_p = BUILD / "bc_land.json"  # BC outline minus the Freshwater Atlas bays & channels: keeps the overview off the sea
-    LAND = shape(json.load(open(land_p))["geometry"]).buffer(0).simplify(0.006) if land_p.exists() else None
+    LAND = valid(shape(json.load(open(land_p))["geometry"])).simplify(0.006) if land_p.exists() else None
     for sd, f in sorted(dgeo.items()):
         g = shape(f["geometry"]).buffer(0)
         g = (g.intersection(LAND) if LAND is not None else g).simplify(0.012)
