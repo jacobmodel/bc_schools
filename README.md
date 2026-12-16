@@ -11,7 +11,7 @@ make app                     # rebuild the app (dist/zealty-demo) from data/buil
 make all                     # the whole pipeline from data/raw (see Pipeline), then the app
 make check                   # dist invariants + golden manifest (dist/zealty-demo.sha256)
 make public                  # the public website (_site/), checked
-make test                    # headless Playwright checks
+make test                    # headless Playwright checks of dist/zealty-demo and _site (LEAFLET_DIR=<leaflet/dist> to run offline)
 ```
 
 Builds:

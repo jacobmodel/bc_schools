@@ -288,6 +288,13 @@ new HomeCtl().addTo(map);
 map.getPane("labels").style.pointerEvents = "none";
 const baseR = L.canvas({pane: "base"});
 const flip = c => typeof c[0] === "number" ? [c[1], c[0]] : c.map(flip);
+/* Packed coordinates (scripts/build_demo.py pack): each line or ring is [x0, y0, dx1, dy1, ...], integers in 1e-5
+   degrees. Dividing by 1e5 gives exactly the double the 5-decimal text did, so decoding loses nothing. */
+const unpackLine = d => { const o = new Array(d.length / 2); let x = 0, y = 0; for (let i = 0; i < d.length; i += 2) { x += d[i]; y += d[i + 1]; o[i / 2] = [x / 1e5, y / 1e5]; } return o; };
+const unpack = v => !Array.isArray(v) ? v : typeof v[0] === "number" ? unpackLine(v) : v.map(unpack);
+const unpackGeom = g => g.coordinates ? g : {type: g.t === "P" ? "Polygon" : "MultiPolygon", coordinates: unpack(g.d)};
+const unpackBase = b => { for (const k of ["land", "water", "parks"]) if (b[k]) b[k] = unpack(b[k]); if (b.roads) for (const c in b.roads) b.roads[c] = unpack(b.roads[c]); return b; };
+const unpackTile = t => !t ? t : Array.isArray(t) ? unpack(t) : {...t, l: unpack(t.l || [])};
 let IDX = null, catLayer = null, ovLayer = null, pinMarker = null;
 const REGS = {};  // region id -> {meta, b, L: {sea, land, park, water, loc, col, art, hwy}, tiles: {}}
 const LV = {elementary: "e", middle: "m", secondary: "s", french: "f"}, LVN = {e: "elementary", m: "middle", s: "secondary", f: "french"};
@@ -316,8 +323,8 @@ function syncRegions() {
   const bd = map.getBounds().pad(0.3);
   for (const r of IDX.regions) if (!REGS[r.id] && !r._loading && bbHit(bd, r.bbox)) {
     r._loading = r.pack  // small town regions: basemap and detail tiles in one file
-      ? fetch(`r/${r.id}.json`).then(x => x.json()).then(p => { addRegion(r, p.base); REGS[r.id].pack = p.t || {}; loadTiles(); }).catch(() => { r._loading = null; })
-      : fetch(`r/${r.id}/base.json`).then(x => x.json()).then(b => addRegion(r, b)).catch(() => { r._loading = null; });
+      ? fetch(`r/${r.id}.json`).then(x => x.json()).then(p => { addRegion(r, unpackBase(p.base)); REGS[r.id].pack = p.t || {}; loadTiles(); }).catch(() => { r._loading = null; })
+      : fetch(`r/${r.id}/base.json`).then(x => x.json()).then(b => addRegion(r, unpackBase(b))).catch(() => { r._loading = null; });
   }
 }
 /* Map labels (place names and ~22k street names) are drawn on ONE canvas, redrawn when the map settles:
@@ -402,15 +409,25 @@ function loadTiles() {
       for (let j = Math.floor((bd.getSouth() - s) / t) - 1; j <= Math.floor((bd.getNorth() - s) / t); j++) {
         const k = i + "_" + j; if (R.tiles[k] || !R.have.has(k)) continue;
         R.tiles[k] = 1;
-        (R.pack ? Promise.resolve(R.pack[k]) : fetch(`r/${R.meta.id}/t/${k}.json`).then(r => r.json())).then(d => {
+        tileData(R, i, j).then(d => {
+          d = unpackTile(d);
           const ls = Array.isArray(d) ? d : d.l || [], ts = Array.isArray(d) ? [] : d.t || [];
-          if (ls.length) L.polyline(ls.map(flip), {renderer: baseR, pane: "base", interactive: false, color: BASE().loc, lineCap: "round"}).addTo(R.L.loc);
+          if (ls.length) L.polyline(ls.map(flip), {renderer: baseR, pane: "base", interactive: false, lineCap: "round", ...locStyle()}).addTo(R.L.loc);
           for (const r of ts) addStreet(r);
-          labelLayer.schedule(); restyleBase();
+          labelLayer.schedule();  // only the new lines need styling: no full restyle per tile
         }).catch(() => { R.tiles[k] = 0; });
       }
   }
 }
+/* a detail tile: from the region's single file (small towns), or from the 2x2 bundle it is in (big regions) */
+function tileData(R, i, j) {
+  const k = i + "_" + j;
+  if (R.pack) return Promise.resolve(R.pack[k]);
+  const n = R.meta.tb || 1, b = Math.floor(i / n) + "_" + Math.floor(j / n), B = R.bund || (R.bund = {});
+  if (!B[b]) B[b] = fetch(`r/${R.meta.id}/t/${b}.json`).then(r => { if (!r.ok) throw r.status; return r.json(); }).catch(e => { delete B[b]; throw e; });
+  return B[b].then(d => n > 1 ? d[k] : d);
+}
+const locStyle = () => { const z = map.getZoom(); return {color: BASE().loc, weight: z < 15 ? 1.5 : 3, opacity: z < 13.5 ? 0 : 1}; };
 function restyleBase() {
   const c = BASE(), z = map.getZoom(), w = {loc: z < 15 ? 1.5 : 3, col: z < 12 ? 0.6 : z < 14 ? 1.4 : z < 15 ? 2.2 : 4, art: z < 12 ? 1 : z < 14 ? 2 : z < 15 ? 3 : 5, hwy: z < 12 ? 1.6 : z < 14 ? 2.8 : z < 15 ? 3.8 : 6};
   map.getContainer().style.background = c.water;  // sea; land outside BC is masked in the overview
@@ -420,7 +437,7 @@ function restyleBase() {
     for (const l of Object.values(R.L)) { if (vis && !map.hasLayer(l)) l.addTo(map); if (!vis && map.hasLayer(l)) map.removeLayer(l); }
     R.L.sea.setStyle({fillColor: c.water}); R.L.land.setStyle({fillColor: c.land}); R.L.park.setStyle({fillColor: c.park}); R.L.water.setStyle({fillColor: c.water});
     for (const k of ["col", "art", "hwy"]) R.L[k].setStyle({color: c[k], weight: w[k]});
-    R.L.loc.eachLayer(l => l.setStyle({color: c.loc, weight: w.loc, opacity: z < 13.5 ? 0 : 1}));
+    const ls = locStyle(); R.L.loc.eachLayer(l => l.setStyle(ls));
   }
   const el = map.getContainer(); el.className = el.className.replace(/\bz\d+\b/g, "").trim() + " z" + Math.min(15, Math.max(11, Math.floor(z)));
 }
@@ -507,7 +524,7 @@ function showCats() { if (!catLayer) return; const on = map.getZoom() >= CAT_MIN
 const DCACHE = {}, DREADY = {}, K7 = {}, shown = new Map();  // shown: "level|file" -> promise of it being on the map
 function loadFile(code, sd) {
   const k = code + "/" + sd;
-  return DCACHE[k] || (DCACHE[k] = fetch(`d/${k}.json`).then(r => { if (!r.ok) throw r.status; return r.json(); }).then(d => (DREADY[k] = d.features)).catch(e => { delete DCACHE[k]; throw e; }));
+  return DCACHE[k] || (DCACHE[k] = fetch(`d/${k}.json`).then(r => { if (!r.ok) throw r.status; return r.json(); }).then(d => { for (const f of d.features) f.geometry = unpackGeom(f.geometry); return (DREADY[k] = d.features); }).catch(e => { delete DCACHE[k]; throw e; }));
 }
 function filesFor(sd, lv) {
   const d = IDX.districts[sd]; if (!d) return [];
@@ -544,7 +561,9 @@ const sdOf = sl => +((/^sd(\d+)-/.exec(sl) || [])[1] || 0);
 new MutationObserver(restyleAll).observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]});
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", restyleAll);
 
-const avail = k => { const fs = S.feats.filter(f => !f.properties.k7); return !fs.length ? (k !== "growth" || S.level === "elementary") && (k !== "fraser" || S.level === "elementary") : fs.some(f => METRICS[k].get(f.properties) != null); };
+let _avail = {key: "", m: {}};  // per level and feature count: the legend asks for every measure several times a render
+const avail = k => { const key = S.level + "|" + S.feats.length; if (_avail.key !== key) _avail = {key, m: {}}; return k in _avail.m ? _avail.m[k] : (_avail.m[k] = availNow(k)); };
+const availNow = k => { const fs = S.feats.filter(f => !f.properties.k7); return !fs.length ? (k !== "growth" || S.level === "elementary") && (k !== "fraser" || S.level === "elementary") : fs.some(f => METRICS[k].get(f.properties) != null); };
 function renderLegend() {
   const m = METRICS[S.colour], c = CUTS[S.colour], f = METRICS[S.colour].fmt;
   const rng = i => i === 0 ? "below " + f(c[0]) : i === c.length ? f(c[i - 1]) + " and up" : f(c[i - 1]) + "–" + f(c[i]);
@@ -593,7 +612,10 @@ function edgeDist(g, x, y) {
   return best;
 }
 const edgeThr = p => p.quality === "official" ? 120 : p.quality === "traced" ? 300 : null;
-const featAt = (x, y) => S.feats.filter(f => inside(f.geometry, x, y)).sort((a, b) => (a.properties.quality === "approximate") - (b.properties.quality === "approximate"))[0];
+const bboxOf = f => f._bb || (f._bb = (() => { let w = Infinity, s = Infinity, e = -Infinity, n = -Infinity;
+  for (const poly of rings(f.geometry)) for (const [px, py] of poly[0]) { if (px < w) w = px; if (px > e) e = px; if (py < s) s = py; if (py > n) n = py; }
+  return [w, s, e, n]; })());
+const featAt = (x, y) => S.feats.filter(f => { const b = bboxOf(f); return x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3] && inside(f.geometry, x, y); }).sort((a, b) => (a.properties.quality === "approximate") - (b.properties.quality === "approximate"))[0];
 
 /* selection + pin */
 function dropPin(ll) {
@@ -1171,6 +1193,7 @@ Promise.all([fetch("index.json").then(r => r.json()), fetch("overview.json").the
   $("#src").innerHTML = [...new Set(Object.values(sv.districts))].concat([sv.fraser, sv.students, sv.neighbourhoods, sv.fsa, "Basemap: Province of BC open data (OGL-BC)", "Listings: Zealty.ca via your own connector."]).filter(Boolean).map(esc).join(" · ");
   syncRegions(); syncCats(); drawBubbles(); fromHash();
 }).catch(e => { console.error(e); toast("Map data didn’t load. Reload the page."); });
+window.__catchments = {S, map, REGS, get IDX() { return IDX; }, get catLayer() { return catLayer; }};  // read-only hook for tests/ui.test.js
 if (!document.documentElement.hasAttribute("data-public") && window.claude && typeof window.claude.use === "function") {
   window.claude.use("mcp").then(m => {
     S.mcp = m; setStatus(m ? "on" : "off");

@@ -20,7 +20,49 @@ MIDDLE_SDS, PARTIAL_MIDDLE, METRO_FIXED = set(APP["middle_full"]), set(APP["midd
 FSA_MIN_SHARE = APP["fsa_min_share"]
 DEG = 1 / 80000  # ~1 m in degrees at this latitude, for buffers here (province.py uses 1/111000; each is kept as tuned)
 LV = {"elementary": "e", "middle": "m", "secondary": "s", "french": "f"}
+TILE_BUNDLE = 2  # detail tiles of the big regions go out in 2x2 bundles (the artifact holds at most 512 files)
 QUALITIES = ("official", "traced", "partial")  # anything else shows as "approximate"
+
+
+def pack_line(c):
+    """[[x, y], ...] on the 1e-5 degree grid -> [x0, y0, dx1, dy1, ...] in 1e-5 degrees (the page decodes it exactly:
+    each value is the integer / 1e5, the same double the decimal text gave)."""
+    out, px, py = [], 0, 0
+    for x, y in c:
+        X, Y = round(x * 1e5), round(y * 1e5)
+        if X / 1e5 != x or Y / 1e5 != y:
+            raise ValueError(f"coordinate off the 1e-5 grid: {x}, {y}")
+        out += [X - px, Y - py]
+        px, py = X, Y
+    return out
+
+
+def pack(v):
+    """Pack every line or ring in nested coordinate lists (anything else, e.g. a park's name, stays as it is)."""
+    if not isinstance(v, list):
+        return v
+    if v and isinstance(v[0], list) and v[0] and isinstance(v[0][0], (int, float)):
+        return pack_line(v)
+    return [pack(x) for x in v]
+
+
+def pack_geometry(g):
+    return {"t": {"Polygon": "P", "MultiPolygon": "M"}[g["type"]], "d": pack(g["coordinates"])}
+
+
+def pack_base(bm):
+    """A region's basemap with its land, water, park and road coordinates packed."""
+    out = dict(bm)
+    for k in ("land", "water", "parks"):
+        if k in out:
+            out[k] = pack(out[k])
+    if "roads" in out:
+        out["roads"] = {c: pack(ls) for c, ls in out["roads"].items()}
+    return out
+
+
+def pack_tile(t):
+    return {**t, "l": pack(t["l"])} if isinstance(t, dict) else pack(t)
 
 
 def delta_region(g):
@@ -360,8 +402,11 @@ def main():
 def write_layout(by_level, cuts_all, srcs, reg, sls):
     """Province-scale layout: a small index, one file per district per level, one basemap bundle per region.
     index.json            districts (bbox, region, middle model), regions, school search list, cuts, sources
-    d/<e|m|s>/<sd>.json   catchments for one district at one level
-    r/<region>/base.json  basemap bundle; r/<region>/t/<i_j>.json detail tiles; r/<region>/streets.json
+    d/<e|m|s|f>/<sd>.json catchments for one district at one level; geometry packed: {"t": "P"|"M", "d": rings as
+                          [x0, y0, dx, dy, ...] integers in 1e-5 degrees} (decoded in the page; exact)
+    r/<region>/base.json  basemap bundle (coordinates packed the same way); r/<region>/t/<I_J>.json 2x2 bundles of
+                          detail tiles {"<i_j>": tile} with I = i // 2, J = j // 2; r/<region>/streets.json
+    r/<town>.json         small regions: basemap and detail tiles in one file; r/packed_streets.json their streets
     overview.json         coarse BC land + district outlines for zoomed-out views"""
     for old in ("catchments.json", "catchments_middle.json", "catchments_secondary.json", "basemap.json", "streets.json"):
         (OUT / old).unlink(missing_ok=True)
@@ -376,7 +421,8 @@ def write_layout(by_level, cuts_all, srcs, reg, sls):
         for f in feats:
             per.setdefault(f["properties"]["sd"], []).append(f)
         for sd, fs in per.items():
-            dump_json({"type": "FeatureCollection", "features": fs}, OUT / "d" / LV[level] / f"{sd}.json")
+            dump_json({"type": "FeatureCollection", "features": [{**f, "geometry": pack_geometry(f["geometry"])} for f in fs]},
+                      OUT / "d" / LV[level] / f"{sd}.json")
             g = unary_union([shape(f["geometry"]).buffer(0) for f in fs])
             d = districts.setdefault(sd, {"name": reg[sd]["name"], "quality": reg[sd]["quality"], "levels": {}})
             d["levels"][LV[level]] = len(fs)
@@ -406,21 +452,26 @@ def write_layout(by_level, cuts_all, srcs, reg, sls):
             # small town regions are packed into ONE file (basemap + detail tiles), and their street search lists into one
             # shared file: an artifact holds at most 512 files, and ~70 towns x ~9 files each would not fit
             td = BUILD / f"basemap_{tag}_tiles"
-            tiles = {q.stem: json.load(open(q)) for q in sorted(td.glob("*.json"))} if td.exists() else {}
+            tiles = {q.stem: pack_tile(json.load(open(q))) for q in sorted(td.glob("*.json"))} if td.exists() else {}
             (OUT / "r").mkdir(parents=True, exist_ok=True)
-            dump_json({"base": bm, "t": tiles}, OUT / "r" / f"{tag}.json")
+            dump_json({"base": pack_base(bm), "t": tiles}, OUT / "r" / f"{tag}.json")
             if (BUILD / f"streets_{tag}.json").exists():
                 packed_streets[tag] = json.load(open(BUILD / f"streets_{tag}.json"))
             reg_out.append({"id": tag, "name": r["name"], "bbox": r["bbox"], "tile": bm.get("tile"), "tiles": list(tiles), "pack": 1})
             continue
         dst = OUT / "r" / tag
         dst.mkdir(parents=True, exist_ok=True)
-        dump_json(bm, dst / "base.json")
-        if (BUILD / f"basemap_{tag}_tiles").exists():
-            shutil.copytree(BUILD / f"basemap_{tag}_tiles", dst / "t")
+        dump_json(pack_base(bm), dst / "base.json")
+        bundles = {}
+        for q in sorted((BUILD / f"basemap_{tag}_tiles").glob("*.json")):
+            i, j = map(int, q.stem.split("_"))
+            bundles.setdefault(f"{i // TILE_BUNDLE}_{j // TILE_BUNDLE}", {})[q.stem] = pack_tile(json.load(open(q)))
+        for b, ts in bundles.items():
+            dump_json(ts, dst / "t" / f"{b}.json")
         if (BUILD / f"streets_{tag}.json").exists():
             shutil.copy(BUILD / f"streets_{tag}.json", dst / "streets.json")
-        reg_out.append({"id": tag, "name": r["name"], "bbox": r["bbox"], "tile": bm.get("tile"), "tiles": bm.get("tiles", [])})
+        reg_out.append({"id": tag, "name": r["name"], "bbox": r["bbox"], "tile": bm.get("tile"), "tiles": bm.get("tiles", []),
+                        "tb": TILE_BUNDLE})
     if packed_streets:
         dump_json(packed_streets, OUT / "r" / "packed_streets.json")
     # coarse overview: each district outline, simplified (~500 m), for zoomed-out views
