@@ -229,9 +229,9 @@
   # the whole family of schools), the town outlines Salmo, Kaslo, Slocan, Creston, Nelson and Columbia Shuswap Regional District
   # (no school). {elementary,middle,secondary}_2023.geojson: School = register name.
   source: "Kootenay Lake School District's catchment map (on its Catchments page, under Policy 410; 2023 boundaries). School catchment map data (c) 2017 Dana Diotte, MIT licence."
-  elementary: {kind: polygons, path: data/raw/8/elementary_2023.geojson, name_field: School, quality: traced, note: "From the map on Kootenay Lake School District's Catchments page (2023 boundaries; Policy 410), hand-drawn by a third party. Confirm with the district (a catchment gives priority, not a seat)."}
+  elementary: {kind: polygons+nearest, nearest_all: true, outside_note: "Outside the areas on the district's map the area shown is approximate (nearest school).", path: data/raw/8/elementary_2023.geojson, name_field: School, quality: traced, note: "From the map on Kootenay Lake School District's Catchments page (2023 boundaries; Policy 410), hand-drawn by a third party. Confirm with the district (a catchment gives priority, not a seat)."}
   middle: {kind: polygons, path: data/raw/8/middle_2023.geojson, name_field: School, quality: traced, note: "From the map on Kootenay Lake School District's Catchments page (2023 boundaries; Policy 410). Middle years only in Nelson (Trafalgar, Grades 6-8) and the Slocan Valley (Mount Sentinel Grades 7-9, W.E. Graham Grades 7-10). Confirm with the district (a catchment gives priority, not a seat)."}
-  secondary: {kind: polygons, path: data/raw/8/secondary_2023.geojson, name_field: School, quality: traced, note: "From the map on Kootenay Lake School District's Catchments page (2023 boundaries; Policy 410). Confirm with the district (a catchment gives priority, not a seat)."}
+  secondary: {kind: polygons+nearest, nearest_all: true, outside_note: "Outside the areas on the district's map the area shown is approximate (nearest school).", path: data/raw/8/secondary_2023.geojson, name_field: School, quality: traced, note: "From the map on Kootenay Lake School District's Catchments page (2023 boundaries; Policy 410). Confirm with the district (a catchment gives priority, not a seat)."}
 - sd: 74
   name: Gold Trail
   middle_schools: false
