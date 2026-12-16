@@ -80,6 +80,19 @@
 - school inside own polygon: 25/25 ✅
 - file: 44.geojson 176 KB
 
+## SD37 Delta — official
+
+- source: https://maps.delta.ca/arcgis/rest/services/DeltaMap/CommunityServices/MapServer/20
+- catchments: 24
+- raw overlaps: none
+- simplified overlaps: 11; max 338 m²
+- overlaps ≥ 600 m²: none ✅
+- enclosed gaps > 300 m²: 25,371,408 m² near 49.12207,-122.96812
+- matched Pebble Hill → Pebble Hill Traditional Elementary (by name)
+- matched Jarvis → Jarvis Traditional Elementary (by name)
+- school inside own polygon: 24/24 ✅
+- file: 37.geojson 105 KB
+
 ## SD38 Richmond — traced
 
 - source: Richmond School District 2026-27 School Catchment Boundaries map (PDF, user-supplied)

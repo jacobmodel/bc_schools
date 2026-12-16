@@ -1,5 +1,5 @@
 """Middle and secondary catchments for Metro Vancouver -> data/build/levels/{secondary,middle}.geojson
-secondary: VSB shapefile (39), City of Surrey layer (36), DNV elementary KML dissolved by its secondary feeder field (44),
+secondary: VSB shapefile (39), City of Surrey layer (36), City of Delta map layer (37), DNV elementary KML dissolved by its secondary feeder field (44),
            Richmond district map traced along its blue secondary lines (38), nearest-school areas elsewhere.
 middle:    nearest-school areas for the districts that run a full middle-school model (New Westminster 40, Coquitlam 43).
 Each feature: key, sd, quality (official|traced|approximate), school_id (BCGW id) where matched."""
@@ -106,6 +106,13 @@ def surrey_secondary():
     return [(k, polys(unary_union(v))) for k, v in groups.items()]
 
 
+def delta_secondary():
+    groups = {}
+    for f in json.load(open(RAW / "37" / "delta_secondary_catchments.geojson"))["features"]:
+        groups.setdefault(f["properties"]["CATCHMENT_NAME"].strip(), []).append(make_valid(shape(f["geometry"])))
+    return [(k, polys(unary_union(v))) for k, v in groups.items()]
+
+
 def dnv_secondary():
     groups = {}
     for f in json.load(open(BUILD / "catchments" / "44.geojson"))["features"]:
@@ -193,10 +200,11 @@ def main():
     sec = []
     sec += official(39, vsb_secondary(), "secondary")
     sec += official(36, surrey_secondary(), "secondary")
+    sec += official(37, delta_secondary(), "secondary")
     sec += official(44, dnv_secondary(), "secondary")
     sec += richmond_secondary()
     sec += wv_secondary()
-    for sd in (37, 40, 43):        # SD35, SD41, SD42: from the districts' own maps (registry/province.yaml)
+    for sd in (40, 43):            # SD35, SD41, SD42: from the districts' own maps (registry/province.yaml); SD37: City of Delta layer above
         sec += nearest(sd, "secondary")
     mid = []
     for sd in (40, 43):

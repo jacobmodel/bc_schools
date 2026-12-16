@@ -69,7 +69,15 @@
 - sd: 37
   locator: https://www.deltasd.bc.ca/schools/school-locator/  # verified in a browser 2026-12-09
   name: Delta
-  quality: none
+  quality: official
+  source: https://maps.delta.ca/arcgis/rest/services/DeltaMap/CommunityServices/MapServer/20  # secondary: layer 21 (scripts/build_levels.py)
+  source_page: https://maps.delta.ca/arcgis/rest/services/DeltaMap/CommunityServices/MapServer
+  format: geojson
+  raw: data/raw/37/delta_elementary_catchments.geojson  # query where=1=1, outSR=4326, f=geojson, 2026-12-16; also delta_secondary_catchments.geojson
+  licence: No licence stated (City of Delta public map service; the layers are not in the City's open data catalogue). Used with the user's approval, for information only.
+  attribution: "Catchments from the City of Delta's online map (DeltaMap, Community Services: Elementary and Secondary School Catchments, downloaded December 2026), shown for information only. Boundaries are set by Delta School District, which decides: confirm with the district's School Locator (a catchment gives priority, not a seat)."
+  key_field: CATCHMENT_NAME
+  key_map: {"Bussed to Holly Elementary": Holly}
 - sd: 38
   locator: https://sd38.bc.ca/schools/locations-catchments/  # verified in a browser 2026-12-09
   name: Richmond

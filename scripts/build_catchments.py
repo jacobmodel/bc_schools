@@ -50,12 +50,14 @@ def read_kml(path, key_field, feeder_field=None):
     return out
 
 
-def read_geojson(path, key_field):
-    """One item per key: several features with the same key (multi-part catchments) are dissolved."""
+def read_geojson(path, key_field, key_map=None):
+    """One item per key: several features with the same key (multi-part catchments) are dissolved.
+    key_map (registry) renames keys first, e.g. Delta's "Bussed to Holly Elementary" area joins Holly."""
     d = json.load(open(path, encoding="utf-8"))
     groups = {}
     for f in d["features"]:
         k = (f["properties"].get(key_field) or "").strip()
+        k = (key_map or {}).get(k, k)
         if k and f.get("geometry"):
             groups.setdefault(k, []).append(make_valid(shape(f["geometry"])))
     return [{"key": k, "geom": polys_only(unary_union(gs)), "feeder": None, "edited": None, "label": None}
@@ -97,7 +99,7 @@ def main():
     for e in sorted([e for e in reg if e["quality"] in ("official", "traced") and e.get("raw")], key=lambda e: e["quality"] != "official"):
         sd, q = e["sd"], e["quality"]
         src = ROOT / e["raw"]
-        items = read_kml(src, e["key_field"], e.get("feeder_field")) if e["format"] == "kml" else read_geojson(src, e["key_field"])
+        items = read_kml(src, e["key_field"], e.get("feeder_field")) if e["format"] == "kml" else read_geojson(src, e["key_field"], e.get("key_map"))
         lat0 = items[0]["geom"].centroid.y
         report += [f"## SD{sd} {e['name']} — {q}", "", f"- source: {e['source']}", f"- catchments: {len(items)}"]
 
