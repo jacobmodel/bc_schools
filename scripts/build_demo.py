@@ -63,6 +63,7 @@ BUFFER_M = {"vancouver-city": 700, "mapby": 800, "mapri": 900, "mapnv": 700, "ma
             "surrey-city": 1600, "coquitlam": 900, "langley": 2500, "maple-ridge": 1800,
             "mapfv-abbotsford": 2200, "mapfv-mission": 2200, "chilliwack": 1800, "sardis": 1800}
 MIDDLE_SDS = {40, 43, 33, 34, 75, 61, 62, 63, 23}
+PARTIAL_MIDDLE = {35, 8, 71}  # middle schools for some areas only (Langley; Nelson and Slocan Valley; Lake Trail and Cumberland): elsewhere K-7 areas show
 METRO_FIXED = {35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45}  # Metro plans stay exactly as tuned  # districts where every student attends a Grades 6-8 middle school
 FSA_MIN_SHARE = 0.15  # use FSA filters when the catchment covers at least this share of its FSAs
 DEG = 1 / 80000  # ~1 m in degrees at this latitude (good enough for buffers)
@@ -308,7 +309,7 @@ def write_layout(by_level, cuts_all, srcs, reg, sls):
                      None if st.get("growth_flag") else r0(st.get("growth")), r0((p.get("fraser") or {}).get("pct"))]
                 schools.append([p["school"], sd, LV[level], p.get("lat"), p.get("lon"), m])
     for sd, d in districts.items():
-        d["middle"] = "full" if sd in MIDDLE_SDS or (d["levels"].get("m") and sd != 35) else ("partial" if d["levels"].get("m") else None)  # Langley alone is partial
+        d["middle"] = "full" if sd in MIDDLE_SDS or (d["levels"].get("m") and sd not in PARTIAL_MIDDLE) else ("partial" if d["levels"].get("m") else None)
         c = shape(dgeo[sd]["geometry"]).buffer(0).representative_point() if sd in dgeo else None
         d["region"] = next((r["id"] for r in regions if c is not None and r["bbox"][0] <= c.x <= r["bbox"][2] and r["bbox"][1] <= c.y <= r["bbox"][3]), regions[0]["id"])
     reg_out, packed_streets = [], {}

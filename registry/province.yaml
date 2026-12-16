@@ -108,8 +108,14 @@
   source: "Approximate: nearest school, clipped to built-up land"
 - sd: 71
   name: Comox Valley
-  middle_schools: false
-  source: "Approximate: nearest school, clipped to built-up land (the district publishes maps of recent changes only)"
+  middle_schools: true    # Lake Trail (Grades 6-9) and Cumberland (to Grade 9) serve only parts of the district: their own areas
+  clip_land: true
+  # data/raw/71/comox_valley_catchments.kml: My Maps KML export (mid=1rb-ufiE2BRHRjeFEGHpZHdWHWqs-drM), downloaded 2026-12-16;
+  # official_{elementary,middle,secondary}.geojson: its three catchment folders, School = register name
+  source: "Comox Valley Schools' catchment map (Google My Maps, on the district's School Catchments Map page, updated September 2025): the district's own polygons. Ecole Robb Road (French immersion) has no catchment of its own on the map."
+  elementary: {kind: polygons, path: data/raw/71/official_elementary.geojson, name_field: School, quality: official, note: "From Comox Valley Schools' catchment map (School Catchments Map page, September 2025). Confirm with the district (a catchment gives priority, not a seat)."}
+  middle: {kind: polygons, path: data/raw/71/official_middle.geojson, name_field: School, quality: official, note: "From Comox Valley Schools' catchment map (September 2025). Only these two areas have a middle-years school (Lake Trail Grades 6-9; Cumberland Community School to Grade 9, Royston students from Grade 7); elsewhere students stay at their elementary to Grade 7 and then go to secondary. Confirm with the district (a catchment gives priority, not a seat)."}
+  secondary: {kind: polygons, path: data/raw/71/official_secondary.geojson, name_field: School, quality: official, note: "From Comox Valley Schools' catchment map (September 2025); in the Lake Trail and Cumberland areas Vanier takes Grades 10-12. Confirm with the district (a catchment gives priority, not a seat)."}
 - sd: 64
   name: Gulf Islands
   middle_schools: false
@@ -198,6 +204,31 @@
   clip_land: true
   source: "Quesnel School District's elementary catchment map (Google My Maps, linked from its Registration page, 2026): the district's own polygons. Secondary: nearest school."
   elementary: {kind: polygons, path: data/raw/28/official_elementary.geojson, name_field: School, quality: official, note: "From the district's catchment map; confirm with the district before registering."}
+- sd: 57
+  name: Prince George
+  middle_schools: false
+  clip_land: true
+  # data/raw/57/pg_*_layer1{2,3}.geojson: City of Prince George ArcGIS Online, OpenData_AdminBoundary FeatureServer
+  # (item 832eb152ba5446b9b45ea48d13ee05d6) layers 12 ElementaryCatchment and 13 SecondaryCatchment, query where=1=1,
+  # outSR=4326, f=geojson, downloaded 2026-12-16 (layers last edited 2026-07-16); official_*.geojson: School = register name,
+  # multi-part areas (Heather Park, Quinson) dissolved. Licence: the City's open data items cite the "Open Government
+  # License - City of Prince George" (PDF on pgmap.princegeorge.ca, not reachable from here); this item states none.
+  source: "City of Prince George: City of Prince George open data, School District 57 elementary and secondary catchment areas (ArcGIS, updated July 2026). Outside the city: nearest school."
+  elementary: {kind: polygons+nearest, nearest_all: true, path: data/raw/57/official_elementary.geojson, name_field: School, quality: official, note: "In the City of Prince George, from the City's open data (School District 57 catchment areas, updated July 2026). Confirm with the district (a catchment gives priority, not a seat).", outside_note: "Outside the city limits the area shown is approximate (nearest school)."}
+  secondary: {kind: polygons+nearest, nearest_all: true, path: data/raw/57/official_secondary.geojson, name_field: School, quality: official, note: "In the City of Prince George, from the City's open data (School District 57 catchment areas, updated July 2026). Confirm with the district (a catchment gives priority, not a seat).", outside_note: "Outside the city limits the area shown is approximate (nearest school)."}
+- sd: 8
+  name: Kootenay Lake
+  middle_schools: true    # Nelson (Trafalgar, Grades 6-8) and the Slocan Valley (Grades 7-9/10) only: their own areas
+  clip_land: true
+  # data/raw/8/catchment_sd8_2023.geojson: layer catchment_sd8 of data/catchment_sd8_2023.topojson in github.com/danagerous/school-catchment
+  # (commit 502c37f, 2026-03-23; MIT licence, (c) 2017 Dana Diotte), the data of the map on the district's Catchments page
+  # (www.sd8.bc.ca/catchments); converted 2026-12-16. Left out: Wildflower Creston / Wildflower Nelson (choice program, drawn as
+  # the whole family of schools), the town outlines Salmo, Kaslo, Slocan, Creston, Nelson and Columbia Shuswap Regional District
+  # (no school). {elementary,middle,secondary}_2023.geojson: School = register name.
+  source: "Kootenay Lake School District's catchment map (on its Catchments page, under Policy 410; 2023 boundaries). School catchment map data (c) 2017 Dana Diotte, MIT licence."
+  elementary: {kind: polygons, path: data/raw/8/elementary_2023.geojson, name_field: School, quality: traced, note: "From the map on Kootenay Lake School District's Catchments page (2023 boundaries; Policy 410), hand-drawn by a third party. Confirm with the district (a catchment gives priority, not a seat)."}
+  middle: {kind: polygons, path: data/raw/8/middle_2023.geojson, name_field: School, quality: traced, note: "From the map on Kootenay Lake School District's Catchments page (2023 boundaries; Policy 410). Middle years only in Nelson (Trafalgar, Grades 6-8) and the Slocan Valley (Mount Sentinel Grades 7-9, W.E. Graham Grades 7-10). Confirm with the district (a catchment gives priority, not a seat)."}
+  secondary: {kind: polygons, path: data/raw/8/secondary_2023.geojson, name_field: School, quality: traced, note: "From the map on Kootenay Lake School District's Catchments page (2023 boundaries; Policy 410). Confirm with the district (a catchment gives priority, not a seat)."}
 - sd: 74
   name: Gold Trail
   middle_schools: false

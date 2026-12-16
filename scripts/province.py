@@ -246,9 +246,20 @@ def build(sd, cfg, land):
             items = arcgis_polygons(sd, ROOT / src["path"], level, src["name_field"], src.get("quality", "traced"), src.get("note"))
             done = {it[0]["id"] for it in items}
             mapped = unary_union([it[1] for it in items if it[1] is not None])
-            rest = [x for x in schools(sd, level) if x["id"] not in done]
+            # nearest_all: the map covers one town only, so outside it every school of the level (mapped ones too)
+            # keeps its nearest-school area; a mapped school's outside part is joined to its polygon
+            rest = [x for x in schools(sd, level) if src.get("nearest_all") or x["id"] not in done]
             more = nearest(sd, level, land, cfg.get("pairs", []) if level == "elementary" else (), sch=rest)
-            items += [(x, polys(g.difference(mapped)), q, n) for x, g, q, n in more if g is not None]
+            byid = {it[0]["id"]: i for i, it in enumerate(items)}
+            for x, g, q, n in more:
+                g = polys(g.difference(mapped)) if g is not None else None
+                if g is None or g.is_empty:
+                    continue
+                if x["id"] in byid:
+                    s0, g0, q0, n0 = items[byid[x["id"]]]
+                    items[byid[x["id"]]] = (s0, polys(unary_union([g0, g])), q0, " ".join(v for v in (n0, src.get("outside_note")) if v) or None)
+                else:
+                    items.append((x, g, q, n))
             print(f"  SD{sd} {level}: {len(done)} traced + {len(more)} nearest-school areas")
         else:
             items = nearest(sd, level, land, cfg.get("pairs", []) if level == "elementary" else ())
