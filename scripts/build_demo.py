@@ -380,3 +380,6 @@ def write_layout(by_level, cuts_all, srcs, reg, sls):
 
 if __name__ == "__main__":
     main()
+    import check_dist  # invariants: file budget, quality labels, sources, no listing data, MLS text, schools inside
+    if not check_dist.invariants(OUT):
+        raise SystemExit("build_demo: dist checks failed (see above)")

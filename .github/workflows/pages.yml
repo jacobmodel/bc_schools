@@ -3,7 +3,7 @@ name: Publish website
 on:
   push:
     branches: [main]
-    paths: ["dist/zealty-demo/**", "scripts/build_public.py", ".github/workflows/pages.yml"]
+    paths: ["dist/zealty-demo/**", "scripts/build_public.py", "scripts/check_dist.py", "registry/school_outside_ok.csv", ".github/workflows/pages.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,6 +24,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: python3 scripts/build_public.py dist/zealty-demo _site
+      - run: python3 scripts/check_dist.py _site --public   # no listing data, MLS text, file budget, labels
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
