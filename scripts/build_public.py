@@ -1,11 +1,13 @@
 """Public website build (GitHub Pages): the built app without the real estate integration.
 
-Copies the built app (dist/zealty-demo) to an output folder and switches its page to public mode: the
-<html data-public> flag hides every listings, rentals and connector part (they only work inside Claude and never
-carry listing data here), and the page is renamed. Run by .github/workflows/pages.yml on every push to main.
+Copies the built app (dist/zealty-demo) to an output folder and makes it the public site: every listings, rentals
+and connector part of the page is removed (the regions marked /*re*/ ... /*/re*/ and <!--re--> ... <!--/re--> in
+demo/index.html; a /*pub ... pub*/ comment supplies the no-op stand-ins the rest of the page calls), the Zealty
+search hints are dropped from the data (index.json "zregions", each catchment's "search"), and the page is renamed.
+The Claude artifact keeps the full page; only this public copy is stripped. Run by .github/workflows/pages.yml on every push to main.
 
 Usage: python3 scripts/build_public.py [src=dist/zealty-demo] [out=_site]"""
-import shutil, sys
+import json, re, shutil, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,7 +22,9 @@ if out.exists():
 shutil.copytree(src, out)
 page = out / "index.html"
 html = page.read_text(encoding="utf-8")
-import re
+html = re.sub(r"/\*re\*/.*?/\*/re\*/\n?", "", html, flags=re.S)
+html = re.sub(r"<!--re-->.*?<!--/re-->\n?", "", html, flags=re.S)
+html = re.sub(r"/\*pub (.*?) pub\*/", r"\1", html, flags=re.S)
 swaps = [
     ('<html lang="en">', '<html lang="en" data-public="1">'),
     ("<title>Catchments × Zealty live</title>", f"<title>{NAME}</title>"),
@@ -32,6 +36,19 @@ for old, new in swaps:
     html = html.replace(old, new, 1)
 html = re.sub(r'<meta name="claude:search"[^>]*>', f'<meta name="description" content="{DESC}">', html, count=1)
 page.write_text(html, encoding="utf-8")
+# data: no Zealty search hints
+idx = json.loads((out / "index.json").read_text(encoding="utf-8"))
+idx.pop("zregions", None)
+(out / "index.json").write_text(json.dumps(idx, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+for f in (out / "d").rglob("*.json"):
+    t = json.loads(f.read_text(encoding="utf-8"))
+    if isinstance(t, dict) and "features" in t:
+        for ft in t["features"]:
+            ft.get("properties", {}).pop("search", None)
+        f.write_text(json.dumps(t, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+left = re.findall(r"(?i)zealty|zillow|mls|connector|listing", html.replace("zdemo:", ""))
+if left:
+    sys.exit(f"build_public: listing code left in the public page: {sorted(set(left))}")
 (out / ".nojekyll").write_text("")
 n = sum(1 for p in out.rglob("*") if p.is_file())
 print(f"public site: {n} files in {out}")
