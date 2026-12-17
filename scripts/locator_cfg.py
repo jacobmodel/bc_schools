@@ -30,7 +30,8 @@ DISTRICTS = {
                   "time, so lines follow streets; block edges also follow the district's 2023 catchment map. Confirm with the "
                   "district's School Locator."),
     37: dict(city="Delta", district="the Delta School District"),
-    43: dict(city="Coquitlam", district="Coquitlam School District", multi_city=True),   # also Port Coquitlam, Port Moody, Anmore, Belcarra
+    43: dict(city="Coquitlam", district="Coquitlam School District", multi_city=True,
+             aliases={"Central Community Elementary": "Central Elementary"}),   # also Port Coquitlam, Port Moody, Anmore, Belcarra
     45: dict(city="West Vancouver", district="West Vancouver Schools", muni="West Vancouver",
              aliases={"Gleneagles Ch`axay Elementary": "Gleneagles Elementary"},   # renamed; the register still has the old name
              drop={"Ecole Cedardale", "Ecole Pauline Johnson Elementary", "Bowen Island Community School", "Lions Bay School"},
