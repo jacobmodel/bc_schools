@@ -30,7 +30,10 @@ DISTRICTS = {
                   "time, so lines follow streets; block edges also follow the district's 2023 catchment map. Confirm with the "
                   "district's School Locator."),
     37: dict(city="Delta", district="the Delta School District"),
-    43: dict(city="Coquitlam", district="Coquitlam School District", multi_city=True,
+    # split_answers: Burke Mountain, Westwood Plateau and Anmore are cul-de-sac country, so the streets leave one
+    # 625 km2 "block" holding 121 answers for 11 schools; splitting units between answered addresses fixes it
+    # (held-out 54% -> 65%, in-sample 84% -> 100%; locator_cv.py, December 2026)
+    43: dict(city="Coquitlam", district="Coquitlam School District", multi_city=True, split_answers=True,
              aliases={"Central Community Elementary": "Central Elementary"}),   # also Port Coquitlam, Port Moody, Anmore, Belcarra
     45: dict(city="West Vancouver", district="West Vancouver Schools", muni="West Vancouver",
              aliases={"Gleneagles Ch`axay Elementary": "Gleneagles Elementary"},   # renamed; the register still has the old name
