@@ -119,6 +119,18 @@
   school_notes:
     "Denman Island Community School": "The district's map gives Georges P. Vanier Secondary as the secondary school for Denman Island (its secondary areas leave the islands out)."
     "Hornby Island Elementary": "The district's map gives Georges P. Vanier Secondary as the secondary school for Hornby Island (its secondary areas leave the islands out)."
+- sd: 48
+  name: Sea to Sky
+  middle_schools: true    # Don Ross Middle (Grades 7-9) serves Squamish only: Whistler and Pemberton elementaries run to Grade 7
+  clip_land: true
+  # data/raw/48/squamish_catchments.kml: the district's Google My Maps "Squamish Catchment Boundaries" (KML export of
+  # mid=1r0ITy_wa24VYh1d4eNcDg9KnVky-6Lc, sent by the district 2026-12-16, re-downloaded 2026-12-17, unchanged);
+  # data/raw/48/policy501.txt: Policy 501 (Student Registration, Enrolment and Placement), Appendix 1 = written catchments.
+  # {elementary,middle,secondary,traced_french}.geojson: scripts/districts/sd48_seatosky.py (School = register name, Quality per area).
+  source: "Squamish: Sea to Sky School District's catchment map (Google My Maps, sent by the district, December 2026), the district's own polygons. Whistler and Pemberton: drawn from the board's written catchment descriptions (Policy 501, Appendix 1) with BC's Digital Road Atlas and Freshwater Atlas; in Pemberton the Signal Hill / Blackwater Creek line is approximate (nearest school). St'a7mes School (Cultural Journeys and Learning Expeditions) has an open catchment."
+  elementary: {kind: polygons, path: data/raw/48/elementary.geojson, name_field: School, quality: official}
+  middle: {kind: polygons, path: data/raw/48/middle.geojson, name_field: School, quality: traced}
+  secondary: {kind: polygons, path: data/raw/48/secondary.geojson, name_field: School, quality: traced}
 - sd: 64
   name: Gulf Islands
   middle_schools: false

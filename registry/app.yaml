@@ -5,8 +5,8 @@
 districts: [35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 33, 34, 75, 61, 62, 63, 23, 22, 73, 68, 69, 71, 57, 48, 46, 79, 67, 72, 83, 5, 8, 20, 27, 28, 59, 60, 82, 91, 6, 70, 51, 58, 52, 53, 64, 74, 78, 85, 47, 54, 10, 81, 84, 19, 49, 50, 87, 92]
 # districts where every student attends a Grades 6-8 middle school
 middle_full: [23, 33, 34, 40, 43, 61, 62, 63, 75]
-# middle schools for some areas only (Langley; Nelson and Slocan Valley; Lake Trail and Cumberland): elsewhere K-7 areas show
-middle_partial: [8, 35, 71]
+# middle schools for some areas only (Langley; Nelson and Slocan Valley; Squamish; Lake Trail and Cumberland): elsewhere K-7 areas show
+middle_partial: [8, 35, 48, 71]
 # Metro plans stay exactly as tuned: a municipality without a Zealty region code is not searched by its own name
 metro_fixed: [35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]
 # use postal FSA filters when the catchment covers at least this share of its FSAs

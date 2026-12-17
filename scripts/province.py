@@ -124,7 +124,8 @@ def arcgis_polygons(sd, path, level, name_field, quality="official", note=None):
                 break
         pick = pick or (inside if len(inside) == 1 else None)
         if pick:
-            out.append((pick[0], g, quality, " ".join(x for x in (note, f["properties"].get("Note")) if x) or None))
+            # a per-feature Quality (a map that is the district's own in one town, drawn from written rules in another)
+            out.append((pick[0], g, f["properties"].get("Quality") or quality, " ".join(x for x in (note, f["properties"].get("Note")) if x) or None))
         else:
             print(f"  SD{sd} {level}: unmatched polygon '{nm}'")
     return out
