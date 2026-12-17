@@ -59,7 +59,7 @@ prior = lb.prior_labels(ctx)
 def map_lookup(path):
     path = ROOT / path
     name = {v: k for k, v in C.get("keys", {}).items()}
-    polys = [(name.get(f["properties"]["key"], f["properties"]["key"]), transform(lb.F, shape(f["geometry"]).buffer(0)))
+    polys = [(name.get(f["properties"].get("key") or f["properties"]["school"], f["properties"].get("key") or f["properties"]["school"]), transform(lb.F, shape(f["geometry"]).buffer(0)))
              for f in json.load(open(path))["features"]]
     t = STRtree([g for _, g in polys])
     out = []
