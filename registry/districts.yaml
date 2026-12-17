@@ -125,7 +125,7 @@
   name: Maple-Ridge Pitt-Meadows
   quality: none
 - sd: 43
-  locator: https://www.sd43.bc.ca/district-map-of-schools  # verified in a browser 2026-12-09
+  locator: https://mybaragar.com/index.cfm?event=page.SchoolLocatorPublic&DistrictCode=bc43  # linked from sd43.bc.ca, 2026-12-17
   name: Coquitlam
   quality: none
 - sd: 44
