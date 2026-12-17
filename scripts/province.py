@@ -139,12 +139,15 @@ def nearest(sd, level, land, pairs=(), sch=None, only_note="The only school of t
     sch_all = sch
     sch = [s for s in sch if s["name"] not in twins]
     dg = district_geom(sd)
+    dist = dg
     if land is not None:
-        # built-up land where a basemap region covers the district; beyond the regions keep the whole district
+        # built-up land only where the basemap regions cover the whole district: clipping inside a town's box but not
+        # around it left box-shaped holes with road-shaped strips in rural approximate areas (Dease Lake, Salmo, ...)
         boxes = unary_union([box(*r["bbox"]) for r in load_yaml(ROOT / "registry" / "regions.yaml")])
-        dist = unary_union([dg.intersection(land), dg.difference(boxes)])
-    else:
-        dist = dg
+        if dg.difference(boxes).area < 0.01 * dg.area:
+            dist = dg.intersection(land)
+        else:
+            dist = polys(dg.intersection(land_mask())) or dg  # but never over the sea (Howe Sound, inlets)
     if len(sch) == 1:
         return [(sch[0], dist, "approximate", only_note)]
     if not sch:

@@ -108,6 +108,44 @@ def load_hoods():
     return hoods
 
 
+def _ascii_key(name):
+    """school name -> comparable key: accents off, other non-ASCII letters dropped, generic words dropped."""
+    t = unicodedata.normalize("NFD", name).encode("ascii", "ignore").decode().lower()
+    t = re.sub(r"\b(school|elementary|community|ecole)\b", " ", t)
+    return re.sub(r"[^a-z0-9]+", "", t)
+
+
+def _wild(name):
+    """The results file lost letters outside its code page as "?", one per character (e.g. "šx?w?q?????t Crosstown"
+    for "šxʷwəq̓ʷəθət Crosstown"): a pattern where each "?" is any one character, matched against the register's name."""
+    t = re.sub(r"\s+school$", "", unicodedata.normalize("NFC", name).strip().lower())
+    return re.compile(re.escape(t).replace(r"\?", "."))
+
+
+def fill_bcgw_ids(rows):
+    """Rows of research/student_percentiles.csv whose mincode had no BCGW id (newer and renamed schools) get one by
+    name within the district, if exactly one public school there matches."""
+    reg = defaultdict(list)
+    for f in json.load(open(RAW / "bcgw" / "schools_raw.json"))["features"]:
+        q = f["properties"]
+        if q.get("SCHOOL_CATEGORY") == "Public School" and q.get("DISTRICT_NUMBER"):
+            reg[int(q["DISTRICT_NUMBER"])].append((q["SOURCE_DATA_ID"], q["OCCUPANT_NAME"] or ""))
+    n = 0
+    for r in rows:
+        if r["bcgw_id"] or not r.get("district", "").strip().isdigit():
+            continue
+        cands = reg.get(int(r["district"]), [])
+        if "?" in r["school_name"]:
+            w = _wild(r["school_name"])
+            hit = {i for i, nm in cands if w.fullmatch(re.sub(r"\s+school$", "", unicodedata.normalize("NFC", nm).strip().lower()))}
+        else:
+            k = _ascii_key(r["school_name"])
+            hit = {i for i, nm in cands if _ascii_key(nm) == k}
+        if len(hit) == 1:
+            r["bcgw_id"] = hit.pop(); n += 1
+    return n
+
+
 class Inputs:
     """Everything the per-catchment properties are built from."""
 
@@ -120,11 +158,15 @@ class Inputs:
         self.fsas = [(f["properties"]["fsa"], valid(shape(f["geometry"])))  # StatCan 2021 FSA boundaries, all of BC
                      for f in json.load(open(RAW / "fsa" / "fsa_bc.geojson"))["features"]]
         res = ROOT / "research"
-        self.sp = {r["bcgw_id"]: r for r in csv.DictReader(open(res / "student_percentiles.csv")) if r["bcgw_id"]}
+        sp_rows = list(csv.DictReader(open(res / "student_percentiles.csv", encoding="utf-8")))
+        fill_bcgw_ids(sp_rows)
+        self.sp = {}
+        for r in sorted((r for r in sp_rows if r["bcgw_id"]), key=lambda r: float(r["writer_tests"] or 0)):
+            self.sp[r["bcgw_id"]] = r  # two mincodes for one school (e.g. Mill Bay Nature School): the one with more writers wins
         self.sec = {r["bcgw_id"]: r for r in csv.DictReader(open(res / "secondary_scores.csv")) if r["bcgw_id"]}
         # value-added proxy (research/value_added.py), keyed by mincode -> bcgw_id via school_scores
         m2b = {r["mincode"].split(".")[0].zfill(8): r["bcgw_id"] for r in csv.DictReader(open(res / "school_scores.csv")) if r["bcgw_id"]}
-        for r in csv.DictReader(open(res / "student_percentiles.csv")):
+        for r in sp_rows:
             if r["bcgw_id"]:
                 m2b.setdefault(r["mincode"].split(".")[0].zfill(8), r["bcgw_id"])
         self.flags = {m2b[r["mincode"].zfill(8)]: r for r in csv.DictReader(open(res / "school_growth.csv")) if r["mincode"].zfill(8) in m2b}
@@ -393,10 +435,35 @@ def main():
         srcs = {str(sd): reg[sd].get("attribution") or inp.prov_src.get(sd) or ("Approximate: nearest-school areas from BC school locations"
                                                          if reg[sd]["quality"] == "none" else reg[sd].get("source"))
                 for sd in SDS}
+        mark_shared(feats)
         cuts = level_cuts(level, inp)
         by_level[level] = feats; cuts_all[level] = cuts; srcs_all.update(srcs)
         print(level, len(feats), "catchments", stats, "cuts", cuts)
     write_layout(by_level, cuts_all, srcs_all, reg, inp.sls)
+
+
+def mark_shared(feats):
+    """Catchments a district draws as one shared area for several schools (Central Okanagan gives six Rutland
+    elementaries one polygon; Glenrosa and Helen Gorman share another): each gets "shared" = the other schools, so the
+    card can say the district places students among them. Drawn (non-approximate) areas only; most of the smaller
+    area must overlap, so ordinary edge slivers don't count."""
+    by_sd = defaultdict(list)
+    for f in feats:
+        if f["properties"]["quality"] != "approximate":
+            by_sd[f["properties"]["sd"]].append((f, valid(shape(f["geometry"]))))
+    for items in by_sd.values():
+        tree = shapely.STRtree([g for _, g in items])
+        for i, (f, g) in enumerate(items):
+            for j in tree.query(g):
+                if j == i:
+                    continue
+                f2, g2 = items[j]
+                if f2["properties"]["school"] != f["properties"]["school"] and \
+                        g.intersection(g2).area > 0.5 * min(g.area, g2.area):
+                    f["properties"].setdefault("shared", []).append(f2["properties"]["school"])
+        for f, _ in items:
+            if "shared" in f["properties"]:
+                f["properties"]["shared"] = sorted(set(f["properties"]["shared"]))
 
 
 def write_layout(by_level, cuts_all, srcs, reg, sls):

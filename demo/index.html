@@ -125,9 +125,11 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:6px;borde
 .linkish{background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit}
 html[data-public] .re{display:none!important}
 .beta{font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;background:var(--chip);color:var(--mute);border-radius:4px;padding:1px 4px;margin-left:4px;vertical-align:1px}
-#firstrun{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:2000;max-width:min(560px,calc(100vw - 24px));background:#fffdf7;border-left:4px solid #c98a00;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.18);padding:12px 14px;font-size:13px;line-height:1.4}
-#firstrun .row{display:flex;gap:10px;justify-content:flex-end;margin-top:8px}
-#firstrun button.ok{background:#111;color:#fff;border:0;border-radius:8px;padding:6px 14px;font:inherit;cursor:pointer}
+#firstrun{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:2000;width:min(560px,calc(100vw - 24px));box-sizing:border-box;background:light-dark(#fffdf7,#1d252c);color:var(--ink);border-left:4px solid #c98a00;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.18);padding:12px 14px;font-size:13px;line-height:1.4}
+#firstrun .row{display:flex;gap:10px;justify-content:flex-end;align-items:center;margin-top:8px}
+#firstrun button.ok{background:var(--ink);color:var(--bg);border:0;border-radius:8px;padding:6px 14px;font:inherit;cursor:pointer}
+@media (hover:none){.leaflet-tooltip{display:none!important}}
+@media (max-width:760px){#firstrun{left:12px;right:12px;width:auto;transform:none;bottom:12px;z-index:3000}}
 </style>
 </head>
 <body>
@@ -479,7 +481,8 @@ function catStyle(f) {
   const ok = passes(p), col = ok ? colourOf(metric(p)) : null;
   if (!ok && !sel) return {color: "#1b1b1b", opacity: 0.25, weight: 0.8, dashArray: null, fillColor: dark() ? "#2a3138" : "#d9d5cc", fillOpacity: 0.55};
   if (col == null && !sel) { const n = NODATA(); return {color: n.line, opacity: 0.9, weight: 1, dashArray: "3 3", fillColor: n.fill, fillOpacity: dark() ? 0.5 : 0.6}; }
-  return {color: sel ? (dark() ? "#fff" : "#15202b") : "#1b1b1b", opacity: sel ? 1 : 0.45, weight: sel ? 3 : p.quality === "approximate" ? 1 : 1.2,
+  return {color: sel ? (dark() ? "#fff" : "#15202b") : dark() ? "#c9d1d8" : "#1b1b1b", opacity: sel ? 1 : dark() ? 0.4 : 0.45,
+          weight: sel ? 3 : p.quality === "approximate" ? (dark() ? 1.3 : 1) : 1.2,
           dashArray: p.quality === "traced" ? "5 4" : p.quality === "approximate" || p.quality === "partial" ? "1 4" : null, fillColor: col || (dark() ? "#3a434b" : "#c9c4ba"),
           fillOpacity: sel ? 0.25 : (col ? (p.quality === "approximate" ? 0.5 : 0.62) : 0.3)};
 }
@@ -577,7 +580,7 @@ function renderLegend() {
   $("#legend").innerHTML = `<div class="seg lv" role="group" aria-label="School level">${[["elementary", "Elementary"], ["middle", "Middle"], ["secondary", "Secondary"], ["french", "French imm."]].map(([k, l]) => `<button type="button" data-lv="${k}" aria-pressed="${S.level === k}"${k === "french" ? ' title="French immersion"' : ""}>${l}</button>`).join("")}</div>
     <div class="seg" role="group" aria-label="Shade by">${Object.entries(METRICS).filter(([k]) => avail(k)).map(([k, v]) => `<button type="button" data-c="${k}" aria-pressed="${S.colour === k}" data-tip="${tip(mtip(k))}">${esc(mlabel(k))}${k === "growth" ? '<span class="beta">beta</span>' : ""}</button>`).join("")}</div>
     <div class="ramp">${RAMP.map((col, i) => `<i style="background:${col}${i === 0 ? ";width:30px" : ""}" data-tip="${tip(rng(i))}"></i>`).join("")}<i class="nd" style="background:${NODATA().fill};border:1px dashed ${NODATA().line};margin-left:8px" data-tip="${tip(NODATA_TIP[S.colour] || "No figure published for this school")}"></i></div>
-    <div class="ticks">${c.map((v, i) => `<span style="left:${31 + i * 24}px">${esc(f(v).replace(/(st|nd|rd|th)$/, ""))}</span>`).join("")}</div>
+    <div class="ticks">${c.map((v, i) => `<span style="left:${31 + i * 24}px">${esc(f(v).replace(/(st|nd|rd|th)$/, ""))}</span>`).join("")}<span style="left:${31 + c.length * 24 + 18}px;white-space:nowrap">no data</span></div>
     <label class="sw"><input type="checkbox" id="stn" ${S.streetNames ? "checked" : ""}> Street names</label>
     <button type="button" id="fbtn" class="fbtn" aria-expanded="${S.fOpen}">Filter schools${nAct ? ` · ${nAct} on` : ""} ${S.fOpen ? "▴" : "▾"}</button>
     <div id="fpanel" ${S.fOpen ? "" : "hidden"}>${Object.entries(METRICS).filter(([k]) => avail(k)).map(([k, v]) => `<label class="rng"><span>${esc(mlabel(k))} at least <b id="fv-${k}">${S.filt[k] ? v.fmt(S.filt[k]) : "any"}</b></span>
@@ -661,6 +664,7 @@ function renderCard() {
   let h = `<button class="ib x" type="button" id="cx" aria-label="Close">✕</button><h2>${esc(p.school)}</h2>
     <div class="meta">${esc(p.district)}</div>
     <span class="chip${p.quality === "official" ? "" : " warn"}" tabindex="0" data-tip="${tip(qtip + (p.note ? " " + p.note : ""))}">${{official: "Official boundary", traced: "Traced boundary", approximate: "Approximate area", partial: "Some neighbourhoods only"}[p.quality]}</span>`;
+  if (p.shared && p.shared.length) h += ` <span class="chip warn" tabindex="0" data-tip="${tip("The district draws one shared area for this school and " + p.shared.join(", ") + ". It decides which of these schools a family in the area attends; ask the district.")}">Shared catchment · ${p.shared.length + 1} schools</span>`;
   if (p.k7) h += ` <span class="chip" tabindex="0" data-tip="This district has no middle schools: students stay at their K–7 elementary through Grade 7, then go to secondary.">K–7 · no middle school</span>`;
   if (S.pin && inside(f.geometry, S.pin.lng, S.pin.lat) && edgeThr(p)) {
     const d = Math.round(edgeDist(f.geometry, S.pin.lng, S.pin.lat));

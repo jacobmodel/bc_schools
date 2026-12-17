@@ -7,6 +7,7 @@ import json, re, sys
 from shapely.geometry import shape, mapping, MultiPoint, Point
 from shapely.ops import voronoi_diagram, unary_union
 from common import RAW, BUILD, ROOT, load_yaml, dump_json
+import province
 
 
 METRO_SDS = {35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45}  # districts covered by the built-up-land layer
@@ -29,9 +30,9 @@ def main():
     for sd, e in reg.items():
         if e["quality"] != "none" or sd not in dgeom:
             continue
-        pts = [s for s in schools if s["sd"] == sd and s["category"] == "Public School"
-               and s["facility"] == "Standard School" and "Elementary" in (s["level"] or "") and not s["francophone"]
-               and not re.search(r"Secondary|Middle|Junior High", s["name"])]
+        # the same choice of schools as province.py: names, plus registry/school_levels.csv (e.g. Coquitlam's Inquiry
+        # Hub is a Grade 9-12 choice school though the register files it as elementary)
+        pts = [s for s in province.schools(sd, "elementary") if s.get("lat") is not None and s.get("lon") is not None]
         if len(pts) < 2:
             continue
         district = unary_union(dgeom[sd])

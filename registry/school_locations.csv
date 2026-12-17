@@ -4,3 +4,4 @@ sd,school,lat,lon,source
 64,Fulford Community Elementary,48.776468,-123.445910,end of the school's access road in BC's Digital Road Atlas; the register places it near Nanaimo
 28,Nazko Valley Elementary,52.93029,-123.562966,school marker on Quesnel School District's catchment map (Google My Maps); the register places it at its postal address in Quesnel
 58,Nicola Canford Elementary,50.1519845,-120.8825902,BC Address Geocoder on its street address (2311 Postell St, Lower Nicola); the register places it in central Merritt, and the district's catchment map shows it at Lower Nicola
+43,Coast Salish Elementary,49.29727,-122.73860,"BC Address Geocoder on the register's address (3538 Sheffield Avenue, Coquitlam); the register has no coordinates for this new school"
