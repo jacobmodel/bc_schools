@@ -11,9 +11,9 @@
 <style>
 /* VOICE: quiet tool; the map speaks, words only when asked (ⓘ, hover).
    IDEA: a paper street map with school boundaries inked over it, and one card for the place you tapped.
-   PICTURE: the full-bleed map; catchments in five blues; listings as magenta dots.
+/*re*/   PICTURE: the full-bleed map; catchments in five blues; listings as magenta dots.
    COLOUR and TYPE: paper / night slate, catchment blues, magenta listings, orange "near the line"; Libre Franklin.
-   LAYOUT: map fills the screen; search bar top-left, legend top-right, one card (right on desktop, bottom sheet on phones). */
+/*/re*/   LAYOUT: map fills the screen; search bar top-left, legend top-right, one card (right on desktop, bottom sheet on phones). */
 :root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#11161b);--card:light-dark(#ffffffee,#182027ee);--ink:light-dark(#15202b,#e9eef2);--mute:light-dark(#5b6670,#9aa6b0);--line:light-dark(#e3e0d8,#2a343d);--chip:light-dark(#f1efe9,#212b33);--acc:light-dark(#c2185b,#ff6fa8);--edge:light-dark(#d45f00,#ffa24d);--ok:light-dark(#1f7a4d,#5fd39a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -90,8 +90,8 @@ table.ls th button:focus-visible{outline:2px solid var(--acc)}table.ls th[aria-s
 table.ls td{padding:8px 6px;vertical-align:top;cursor:pointer}table.ls td small{display:block;color:var(--mute);font-size:11px}
 table.ls tr.hi td{background:light-dark(#fdf0f5,#2b1c24)}table.ls .p{font-weight:700}table.ls .e{color:var(--edge);font-size:11px;white-space:nowrap}
 .msg{border-radius:10px;padding:9px 11px;font-size:13px;margin-top:10px;background:light-dark(#fff4e8,#33261a)}
-.mls{font-size:11px;color:var(--mute);margin-top:12px;line-height:1.4}
-#tip{position:fixed;z-index:3000;max-width:260px;background:var(--ink);color:var(--bg);font:12px/1.4 "Libre Franklin",system-ui,sans-serif;padding:7px 9px;border-radius:8px;box-shadow:0 4px 14px #0004;pointer-events:none;opacity:0;transition:opacity .12s;white-space:normal}
+/*re*/.mls{font-size:11px;color:var(--mute);margin-top:12px;line-height:1.4}
+/*/re*/#tip{position:fixed;z-index:3000;max-width:260px;background:var(--ink);color:var(--bg);font:12px/1.4 "Libre Franklin",system-ui,sans-serif;padding:7px 9px;border-radius:8px;box-shadow:0 4px 14px #0004;pointer-events:none;opacity:0;transition:opacity .12s;white-space:normal}
 #tip.on{opacity:1}
 [data-tip]{cursor:help}button[data-tip]{cursor:pointer}
 .leaflet-tooltip{background:var(--ink);color:var(--bg);border:0;border-radius:8px;box-shadow:0 4px 14px #0004;font:12px/1.35 "Libre Franklin",system-ui,sans-serif;padding:5px 9px}
@@ -125,16 +125,18 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:6px;borde
 .linkish{background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit}
 html[data-public] .re{display:none!important}
 .beta{font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;background:var(--chip);color:var(--mute);border-radius:4px;padding:1px 4px;margin-left:4px;vertical-align:1px}
-#firstrun{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:2000;max-width:min(560px,calc(100vw - 24px));background:#fffdf7;border-left:4px solid #c98a00;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.18);padding:12px 14px;font-size:13px;line-height:1.4}
-#firstrun .row{display:flex;gap:10px;justify-content:flex-end;margin-top:8px}
-#firstrun button.ok{background:#111;color:#fff;border:0;border-radius:8px;padding:6px 14px;font:inherit;cursor:pointer}
+#firstrun{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:2000;width:min(560px,calc(100vw - 24px));box-sizing:border-box;background:light-dark(#fffdf7,#1d252c);color:var(--ink);border-left:4px solid #c98a00;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.18);padding:12px 14px;font-size:13px;line-height:1.4}
+#firstrun .row{display:flex;gap:10px;justify-content:flex-end;align-items:center;margin-top:8px}
+#firstrun button.ok{background:var(--ink);color:var(--bg);border:0;border-radius:8px;padding:6px 14px;font:inherit;cursor:pointer}
+@media (hover:none){.leaflet-tooltip{display:none!important}}
+@media (max-width:760px){#firstrun{left:12px;right:12px;width:auto;transform:none;bottom:12px;z-index:3000}}
 </style>
 </head>
 <body>
 <div id="map" role="application" aria-label="Map of school catchments"></div>
 <div id="bar" class="float">
   <input id="q" type="search" placeholder="School or street" autocomplete="off" aria-label="Search a school or street" role="combobox" aria-expanded="false" aria-controls="sug">
-  <button class="ib re" id="st" type="button" aria-label="Zealty connection"><span class="dot"></span></button>
+  <!--re--><button class="ib re" id="st" type="button" aria-label="Zealty connection"><span class="dot"></span></button><!--/re-->
   <button class="ib" id="info" type="button" aria-label="About this map" data-tip="About">ⓘ</button>
   <ul id="sug" role="listbox"></ul>
 </div>
@@ -144,7 +146,7 @@ html[data-public] .re{display:none!important}
 <dialog id="about">
   <button class="ib x" type="button" data-close aria-label="Close">✕</button>
   <h3>School catchments × Zealty live</h3>
-  <p>Search a school or street, then tap your home. The card shows the catchment school and where its students sit among all BC students. <span class="re"><b>Find homes</b> pulls live Zealty listings inside that boundary.</span></p>
+  <p>Search a school or street, then tap your home. The card shows the catchment school and where its students sit among all BC students.<!--re--> <span class="re"><b>Find homes</b> pulls live Zealty listings inside that boundary.</span><!--/re--></p>
   <div class="disc"><h4>Always check with the school district</h4>
   <ul><li>This map is a best-effort guide, not an official source. It is built from boundary files, maps, policies and school lists that districts publish and change, sometimes every year; some here are several years old, traced from a picture, or only an estimate.</li>
   <li>Catchment boundaries, school programs, French immersion and other choice programs, and how seats are given out are all decided by each school district, at its discretion. Its own school locator, registration staff and policies have the final say.</li>
@@ -155,8 +157,9 @@ html[data-public] .re{display:none!important}
   <ul><li>This is a free personal project shared between parents, provided “as is”, with no warranty of any kind that it is accurate, complete or current.</li>
   <li>It is general information only, not legal, real estate, financial or education advice. Don’t rely on it alone to decide where to buy, rent or enrol.</li>
   <li>To the fullest extent the law allows, the people who made and shared it are not liable for any loss or decision based on it, including a home bought or rented on the strength of a catchment shown here.</li>
-  <li>School results and rankings come from the Ministry of Education and the Fraser Institute. They are one narrow view of a school and belong to their publishers. <span class="re">Listings belong to their brokerages and boards.</span></li>
+  <li>School results and rankings come from the Ministry of Education and the Fraser Institute. They are one narrow view of a school and belong to their publishers.<!--re--> <span class="re">Listings belong to their brokerages and boards.</span><!--/re--></li>
   <li>By using the map you accept these terms.</li></ul></div>
+<!--re-->
   <div class="re"><h4>How the Zealty part works</h4>
   <ul><li>Runs through <i>your</i> Zealty connector in Claude; no keys or servers in this page.</li>
   <li>Searches the Zealty neighbourhoods (and, where they fit tightly, postal areas) around the catchment, then keeps only homes inside the line.</li>
@@ -164,6 +167,7 @@ html[data-public] .re{display:none!important}
   <h4>Rentals</h4>
   <ul><li>Switch the card to <b>Rent</b> to search Zillow’s rental listings inside the catchment boundary itself, through your own Zillow connector.</li>
   <li>Buildings with several units show as one row with a rent range.</li></ul></div>
+<!--/re-->
   <h4>Boundaries</h4>
   <ul><li><b>Solid</b>: official boundary data from the district or city.</li>
   <li><b>Dashed</b>: traced from a district’s own map, policy or boundary viewer, typically within about 10–50 m of the drawn line (wider for small or old maps). The card says which source and its date.</li>
@@ -172,8 +176,10 @@ html[data-public] .re{display:none!important}
   <h4>Middle and secondary</h4>
   <ul><li>Switch level at the top of the legend.</li><li><b>Secondary</b>: official, traced or approximate as for elementary, district by district. Shaded by Grade 10–12 graduation-assessment results (BC open data), as a percentile among BC secondary schools.</li>
   <li><b>Middle</b>: only Coquitlam and New Westminster run middle schools for everyone (nearest-school areas). Shaded by Grade 7 FSA results.</li></ul>
+<!--re-->
   <div class="re"><h4>Your searches</h4><div id="cmp" class="meta">None yet.</div>
   <h4>Connector calls</h4><div class="log" id="log"><div class="meta">None yet.</div></div></div>
+<!--/re-->
   <h4>Sources</h4><p class="meta" id="src"></p>
 </dialog>
 <dialog id="numbers">
@@ -221,6 +227,7 @@ html[data-public] .re{display:none!important}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 {
+/*re*/
 const SERVER = "Zealty MCP", CAP = 200, PAGE = 50, PSTEP = 50000, PMAX = 6000000;  // the slider's top stop means "any price"
 const PFLOOR = 0;  // left end of the min slider means "no minimum"
 const ZSERVER = "Zillow", RSTEP = 100, RMAX = 8000;  // rent slider: $0 to $8,000/mo; the top stop means "any rent"
@@ -230,7 +237,8 @@ const resKey = p => slug(p) + (S.mode === "rent" ? ":rent" : "");
 const $k = v => v >= 1e6 ? "$" + (v / 1e6).toFixed(2).replace(/0$/, "").replace(/\.0$/, "") + "M" : "$" + Math.round(v / 1e3) + "K";
 const priceLabel = (lo, hi) => lo <= PFLOOR && hi >= PMAX ? "Any" : lo <= PFLOOR ? "up to " + $k(hi) : hi >= PMAX ? $k(lo) + " and up" : $k(lo) + " – " + $k(hi);
 const MLS_FALLBACK = "NOTE: This representation is based in whole or in part on data generated by Greater Vancouver REALTORS®, Fraser Valley Real Estate Board, Chilliwack and District Real Estate Board, or The Canadian Real Estate Association which assume no responsibility for its accuracy. This information is deemed reliable but is not guaranteed accurate by these organizations or by the agent or brokerage hosting this website. Data presented here is under the license agreement of Holywell Properties, a British Columbia Brokerage.";
-const S = {feats: [], byKey: {}, sel: null, pin: null, colour: "median", filt: {median: 0, exceeding: 0, meeting: 0, fraser: 0}, fOpen: false, streetNames: true, mcp: null, mcpState: "waiting", mode: "buy", has: {zealty: false, zillow: false}, res: {}, stats: {}, busy: false, log: [], regions: {}, streets: null};
+/*/re*/
+const S = {feats: [], byKey: {}, sel: null, pin: null, colour: "median", filt: {median: 0, exceeding: 0, meeting: 0, fraser: 0}, fOpen: false, streetNames: true,/*re*/ mcp: null, mcpState: "waiting", mode: "buy", has: {zealty: false, zillow: false}, res: {}, stats: {}, busy: false, log: [],/*/re*/ regions: {}, streets: null};
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const money = n => n == null ? "–" : "$" + Math.round(n).toLocaleString("en-CA");
@@ -473,7 +481,8 @@ function catStyle(f) {
   const ok = passes(p), col = ok ? colourOf(metric(p)) : null;
   if (!ok && !sel) return {color: "#1b1b1b", opacity: 0.25, weight: 0.8, dashArray: null, fillColor: dark() ? "#2a3138" : "#d9d5cc", fillOpacity: 0.55};
   if (col == null && !sel) { const n = NODATA(); return {color: n.line, opacity: 0.9, weight: 1, dashArray: "3 3", fillColor: n.fill, fillOpacity: dark() ? 0.5 : 0.6}; }
-  return {color: sel ? (dark() ? "#fff" : "#15202b") : "#1b1b1b", opacity: sel ? 1 : 0.45, weight: sel ? 3 : p.quality === "approximate" ? 1 : 1.2,
+  return {color: sel ? (dark() ? "#fff" : "#15202b") : dark() ? "#c9d1d8" : "#1b1b1b", opacity: sel ? 1 : dark() ? 0.4 : 0.45,
+          weight: sel ? 3 : p.quality === "approximate" ? (dark() ? 1.3 : 1) : 1.2,
           dashArray: p.quality === "traced" ? "5 4" : p.quality === "approximate" || p.quality === "partial" ? "1 4" : null, fillColor: col || (dark() ? "#3a434b" : "#c9c4ba"),
           fillOpacity: sel ? 0.25 : (col ? (p.quality === "approximate" ? 0.5 : 0.62) : 0.3)};
 }
@@ -556,7 +565,7 @@ function syncCats() {
   const bd = map.getBounds().pad(0.25);
   for (const [sd, d] of Object.entries(IDX.districts)) if (bbHit(bd, d.bbox)) ensureDistrict(+sd);
 }
-function restyleAll() { catLayer && catLayer.setStyle(catStyle); restyleBase(); renderLegend(); drawListings(); labelLayer.schedule(); bubblesSoon(); }
+function restyleAll() { catLayer && catLayer.setStyle(catStyle); restyleBase(); renderLegend(); /*re*/drawListings(); /*/re*/labelLayer.schedule(); bubblesSoon(); }
 const sdOf = sl => +((/^sd(\d+)-/.exec(sl) || [])[1] || 0);
 new MutationObserver(restyleAll).observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]});
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", restyleAll);
@@ -571,7 +580,7 @@ function renderLegend() {
   $("#legend").innerHTML = `<div class="seg lv" role="group" aria-label="School level">${[["elementary", "Elementary"], ["middle", "Middle"], ["secondary", "Secondary"], ["french", "French imm."]].map(([k, l]) => `<button type="button" data-lv="${k}" aria-pressed="${S.level === k}"${k === "french" ? ' title="French immersion"' : ""}>${l}</button>`).join("")}</div>
     <div class="seg" role="group" aria-label="Shade by">${Object.entries(METRICS).filter(([k]) => avail(k)).map(([k, v]) => `<button type="button" data-c="${k}" aria-pressed="${S.colour === k}" data-tip="${tip(mtip(k))}">${esc(mlabel(k))}${k === "growth" ? '<span class="beta">beta</span>' : ""}</button>`).join("")}</div>
     <div class="ramp">${RAMP.map((col, i) => `<i style="background:${col}${i === 0 ? ";width:30px" : ""}" data-tip="${tip(rng(i))}"></i>`).join("")}<i class="nd" style="background:${NODATA().fill};border:1px dashed ${NODATA().line};margin-left:8px" data-tip="${tip(NODATA_TIP[S.colour] || "No figure published for this school")}"></i></div>
-    <div class="ticks">${c.map((v, i) => `<span style="left:${31 + i * 24}px">${esc(f(v).replace(/(st|nd|rd|th)$/, ""))}</span>`).join("")}</div>
+    <div class="ticks">${c.map((v, i) => `<span style="left:${31 + i * 24}px">${esc(f(v).replace(/(st|nd|rd|th)$/, ""))}</span>`).join("")}<span style="left:${31 + c.length * 24 + 18}px;white-space:nowrap">no data</span></div>
     <label class="sw"><input type="checkbox" id="stn" ${S.streetNames ? "checked" : ""}> Street names</label>
     <button type="button" id="fbtn" class="fbtn" aria-expanded="${S.fOpen}">Filter schools${nAct ? ` · ${nAct} on` : ""} ${S.fOpen ? "▴" : "▾"}</button>
     <div id="fpanel" ${S.fOpen ? "" : "hidden"}>${Object.entries(METRICS).filter(([k]) => avail(k)).map(([k, v]) => `<label class="rng"><span>${esc(mlabel(k))} at least <b id="fv-${k}">${S.filt[k] ? v.fmt(S.filt[k]) : "any"}</b></span>
@@ -633,7 +642,7 @@ function select(f, fly) {
   }
   else if (S.pin) keepVisible(S.pin);
   try { history.replaceState(null, "", "#" + slug(f.properties)); } catch (e) {}
-  renderCard(); drawListings(); drawEdges();
+  renderCard(); /*re*/drawListings(); /*/re*/drawEdges();
 }
 const mobile = () => innerWidth <= 760;
 const pad = () => mobile() ? {paddingTopLeft: [16, 70], paddingBottomRight: [16, Math.round(innerHeight * 0.56) + 16]} : {paddingTopLeft: [24, 80], paddingBottomRight: [410, 24]};
@@ -655,6 +664,7 @@ function renderCard() {
   let h = `<button class="ib x" type="button" id="cx" aria-label="Close">✕</button><h2>${esc(p.school)}</h2>
     <div class="meta">${esc(p.district)}</div>
     <span class="chip${p.quality === "official" ? "" : " warn"}" tabindex="0" data-tip="${tip(qtip + (p.note ? " " + p.note : ""))}">${{official: "Official boundary", traced: "Traced boundary", approximate: "Approximate area", partial: "Some neighbourhoods only"}[p.quality]}</span>`;
+  if (p.shared && p.shared.length) h += ` <span class="chip warn" tabindex="0" data-tip="${tip("The district draws one shared area for this school and " + p.shared.join(", ") + ". It decides which of these schools a family in the area attends; ask the district.")}">Shared catchment · ${p.shared.length + 1} schools</span>`;
   if (p.k7) h += ` <span class="chip" tabindex="0" data-tip="This district has no middle schools: students stay at their K–7 elementary through Grade 7, then go to secondary.">K–7 · no middle school</span>`;
   if (S.pin && inside(f.geometry, S.pin.lng, S.pin.lat) && edgeThr(p)) {
     const d = Math.round(edgeDist(f.geometry, S.pin.lng, S.pin.lat));
@@ -682,6 +692,7 @@ function renderCard() {
   } else h += `<p class="meta" style="margin-top:14px">No published test results (new, primary-only or very small school).</p>`;
   h += surveyLine(p);
   if (S.level === "elementary" && p.feeds) h += nextSchools(p);
+/*re*/
   const rent = S.mode === "rent", STEP = rent ? RSTEP : PSTEP, MAX = rent ? RMAX : PMAX, lab = rent ? rentLabel : priceLabel;
   const q = JSON.parse(store.get(rent ? "qr" : "q") || "null") || (rent ? {t: "any", b: "2", p: ""} : {t: "HSE", b: "3", p: ""});
   const pv = +q.p > 0 ? Math.min(+q.p, MAX) : MAX, pl = +q.pmin > 0 ? Math.min(+q.pmin, pv - STEP) : PFLOOR;
@@ -699,6 +710,7 @@ function renderCard() {
     ${S.mcpState === "waiting" ? `<button class="go" type="button" disabled>Checking connectors…</button>`
       : S.mcp && ok && !(S.mcpState === "reauth" && !rent) ? `<button class="go" id="go" type="submit" ${S.busy ? "disabled" : ""}>${S.busy ? (rent ? "Searching Zillow…" : "Searching Zealty…") : (rent ? "Find rentals" : "Find homes")}</button>`
       : `<button class="go" id="conn" type="button">${S.mcpState === "reauth" && !rent ? "Reconnect Zealty" : "Connect " + (rent ? "Zillow" : "Zealty")}</button>`}</form>${connectHint()}<div id="res"></div></div>`;
+/*/re*/
   h += `<p class="disc-line">Best-effort map: boundaries and programs change, and the school district has the final say. ${p.locator && /^https:\/\//.test(p.locator) ? `<a href="${esc(p.locator)}" target="_blank" rel="noopener">Confirm with the district ↗</a>` : "Confirm with the district."} <button type="button" class="linkish" id="discmore">More</button></p>`;
   if (el._for !== f) { el.scrollTop = 0; el._for = f; }  // a new school starts at the top of the card
   el.innerHTML = h; el.classList.add("show");
@@ -707,9 +719,12 @@ function renderCard() {
   el.querySelectorAll(".vw").forEach(b => b.onclick = () => viewSchool(b.dataset.lv, b.dataset.slug));
   $("#nb") && ($("#nb").onclick = () => $("#numbers").showModal());
   $("#discmore") && ($("#discmore").onclick = () => $("#about").showModal());
+/*re*/
   $("#qf").onsubmit = e => { e.preventDefault(); if ($("#go")) search(f); };
   $("#conn") && ($("#conn").onclick = () => openConnect(rent ? "zillow" : "zealty"));
+/*/re*/
   el.querySelectorAll(".gt").forEach(t => t.addEventListener("click", () => $("#growthm").showModal()));
+/*re*/
   const syncPrice = moved => {  // keep min below max, label and fill the band between the two thumbs
     const lo = $("#qpmin"), hi = $("#qp");
     if (+lo.value > +hi.value - STEP) { if (moved === lo) lo.value = +hi.value - STEP; else hi.value = +lo.value + STEP; }
@@ -719,6 +734,7 @@ function renderCard() {
   el.querySelectorAll(".seg.mode button").forEach(b => b.onclick = () => { S.mode = b.dataset.m; store.set("mode", S.mode); renderCard(); drawListings(); });
   $("#qpmin").oninput = e => syncPrice(e.target); $("#qp").oninput = e => syncPrice(e.target); syncPrice();
   renderResults();
+/*/re*/
 }
 const PROG_TIP = {"IB Diploma": "Offers the International Baccalaureate Diploma (Grades 11–12), per the district or school website. Entry is usually by application.",
   "IB Middle Years": "Offers the IB Middle Years Programme, per the district website.",
@@ -736,6 +752,7 @@ function surveyLine(p) {
   const bc = SLS["0"] && SLS["0"][band] || {}, cmp = (a, b) => b == null ? "" : ` (BC ${b}%)`;
   return `<div class="meta sls" tabindex="0" data-tip="${tip(`District-wide Student Learning Survey, ${S.level === "secondary" ? "Grades 10–12" : "Grades 4 and 7"}, ${SLS.years.join(" and ")}. % answering positively (‘care’: two or more adults). Safe ${v.safe}%${cmp(0, bc.safe)}, belong ${v.belong}%${cmp(0, bc.belong)}, adults care ${v.care}%${cmp(0, bc.care)}. The ministry publishes this by district, not by school.`)}">District survey: ${v.safe}% feel safe · ${v.belong}% belong · ${v.care}% adults care</div>`;
 }
+/*re*/
 const CONNECT = {zealty: {name: "Zealty", what: "homes for sale", server: SERVER}, zillow: {name: "Zillow", what: "rentals", server: ZSERVER}};
 const ZEALTY_URL = "https://www.zealty.ca/api/mcp";  // set to Zealty's connector address if they publish one; shown with a copy button
 const CONNECTORS_URL = "https://claude.ai/customize/connectors";
@@ -771,6 +788,7 @@ function connectHint() {
   if (S.mode !== "rent" && !S.has.zealty) return `<p class="meta cn">Homes for sale come from Zealty, through your own connector.</p>`;
   return "";
 }
+/*/re*/
 
 /* the middle / secondary schools this elementary catchment feeds, with their headline numbers */
 function nextSchools(p) {
@@ -803,6 +821,7 @@ async function viewSchool(lv, sl) {  // keeps the pin: the family's home stays p
   const f = S.byKey[sl]; if (f && f._layer && catLayer.hasLayer(f._layer)) select(f, true);
 }
 
+/*re*/
 /* Zealty */
 function logCall(tool, input, ms, outcome, isErr) {
   S.log.unshift({t: new Date().toLocaleTimeString(), tool, input, ms, outcome, isErr});
@@ -1024,6 +1043,7 @@ function renderCompare() {
     return `<tr><td>${esc(r.school)} <span class="meta">${{HSE: "houses", TWN: "towns", APT: "condos", ALL: "all"}[r.type]}</span></td><td class="n">${r.students ? ord(r.students.p50) : "–"}</td><td class="n">${r.rows.length}</td><td class="n">${moneyS(median(r.rows.map(l => l.listingPrice)))}</td><td class="n">${ppsf ? money(ppsf) : "–"}</td></tr>`;
   }).join("") + `</table></div>`;
 }
+/*/re*/
 
 /* search box */
 let sugItems = [], sugIdx = -1;
@@ -1093,6 +1113,7 @@ map.on("click", e => {
 $("#info").onclick = () => $("#about").showModal();
 document.querySelectorAll("dialog").forEach(d => { d.addEventListener("click", e => { if (e.target === d || e.target.closest("[data-close]")) d.close(); }); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !document.querySelector("dialog[open]") && document.activeElement !== $("#q")) closeCard(); });
+/*re*/
 async function checkConnectors() {  // which of the declared connectors this viewer has: Zealty (homes for sale), Zillow (rentals)
   if (!S.mcp) return;
   try {
@@ -1112,10 +1133,11 @@ function setStatus(state) {
   if (S.sel) renderCard();
 }
 $("#st").onclick = () => { const miss = S.mcpState !== "on" ? (S.mode === "rent" ? "zillow" : "zealty") : !S.has.zealty ? "zealty" : !S.has.zillow ? "zillow" : null; miss ? openConnect(miss) : $("#about").showModal(); };
+/*/re*/
 // desktop: the card starts below the legend, whatever the legend's height (filter panel open or closed)
 const placeCard = () => { $("#card").style.top = mobile() ? "" : Math.round($("#legend").getBoundingClientRect().bottom + 12) + "px"; };
 const legendRO = new ResizeObserver(placeCard); legendRO.observe($("#legend")); addEventListener("resize", placeCard);
-setStatus("waiting");
+/*re*/setStatus("waiting");/*/re*/
 
 /* Tooltips: one floating element for every [data-tip], positioned in the viewport (never clipped by the card),
    shown on hover, keyboard focus, or tap (touch), and flipped above the anchor when there is no room below. */
@@ -1179,27 +1201,29 @@ async function fromHash() {
 }
 window.addEventListener("hashchange", fromHash);
 Promise.all([fetch("index.json").then(r => r.json()), fetch("overview.json").then(r => r.json())]).then(([idx, ov]) => {
-  IDX = idx; S.regions = idx.zregions || {}; SLS = idx.sls;
+  IDX = idx;/*re*/ S.regions = idx.zregions || {};/*/re*/ SLS = idx.sls;
   const lv0 = store.get("level"); if (lv0 && LV[lv0]) S.level = lv0;
   CUTS = idx.cuts[S.level] || CUTS;
   const sc = store.get("colour"); if (sc && METRICS[sc]) S.colour = sc;
-  if (store.get("mode") === "rent") S.mode = "rent";
-  if (store.get("streets") === "0") S.streetNames = false;
+/*re*/  if (store.get("mode") === "rent") S.mode = "rent";
+/*/re*/  if (store.get("streets") === "0") S.streetNames = false;
   applyStreetNames();
   try { const sf = JSON.parse(store.get("filt") || "null"); if (sf) for (const k in S.filt) S.filt[k] = +sf[k] || 0; } catch (e) {}
   drawOverview(ov); labelLayer.addTo(map); makeCatLayer(); restyleBase(); renderLegend();
   map.attributionControl.setPrefix(false).addAttribution("© Province of BC and district/city open data");
   const sv = idx.sources;
-  $("#src").innerHTML = [...new Set(Object.values(sv.districts))].concat([sv.fraser, sv.students, sv.neighbourhoods, sv.fsa, "Basemap: Province of BC open data (OGL-BC)", "Listings: Zealty.ca via your own connector."]).filter(Boolean).map(esc).join(" · ");
+  $("#src").innerHTML = [...new Set(Object.values(sv.districts))].concat([sv.fraser, sv.students, sv.neighbourhoods, sv.fsa, "Basemap: Province of BC open data (OGL-BC)"/*re*/, "Listings: Zealty.ca via your own connector."/*/re*/]).filter(Boolean).map(esc).join(" · ");
   syncRegions(); syncCats(); drawBubbles(); fromHash();
 }).catch(e => { console.error(e); toast("Map data didn’t load. Reload the page."); });
 window.__catchments = {S, map, REGS, get IDX() { return IDX; }, get catLayer() { return catLayer; }};  // read-only hook for tests/ui.test.js
+/*re*/
 if (!document.documentElement.hasAttribute("data-public") && window.claude && typeof window.claude.use === "function") {
   window.claude.use("mcp").then(m => {
     S.mcp = m; setStatus(m ? "on" : "off");
     if (m) { setStatus("waiting"); checkConnectors(); }
   }).catch(() => setStatus("off"));
 } else setTimeout(() => setStatus("off"), 0);
+/*/re*/
 }
 (() => { let seen = false; try { seen = localStorage.getItem("disc-ok") === "1"; } catch (e) {}
   if (seen) return;

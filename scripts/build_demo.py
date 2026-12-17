@@ -445,8 +445,8 @@ def main():
 def mark_shared(feats):
     """Catchments a district draws as one shared area for several schools (Central Okanagan gives six Rutland
     elementaries one polygon; Glenrosa and Helen Gorman share another): each gets "shared" = the other schools, so the
-    card can say the district places students among them. Drawn (non-approximate) areas only; most of the smaller
-    area must overlap, so ordinary edge slivers don't count."""
+    card can say the district places students among them. Drawn (non-approximate) areas only, and only areas that
+    are (nearly) the same shape: a big area that merely overlaps smaller ones (Burnaby's French immersion) is not one.""" 
     by_sd = defaultdict(list)
     for f in feats:
         if f["properties"]["quality"] != "approximate":
@@ -459,7 +459,7 @@ def mark_shared(feats):
                     continue
                 f2, g2 = items[j]
                 if f2["properties"]["school"] != f["properties"]["school"] and \
-                        g.intersection(g2).area > 0.5 * min(g.area, g2.area):
+                        g.intersection(g2).area > 0.9 * max(g.area, g2.area):
                     f["properties"].setdefault("shared", []).append(f2["properties"]["school"])
         for f, _ in items:
             if "shared" in f["properties"]:

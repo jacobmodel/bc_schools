@@ -93,11 +93,18 @@ def invariants(d, public=False):
                 if m in t:
                     errs.append(f"listing-like data ({m}) in {p.relative_to(d)}")
     html = (d / "index.html").read_text(encoding="utf-8")
-    m = re.search(r'const MLS_FALLBACK = ("(?:[^"\\]|\\.)*");', html)
-    if not m or hashlib.sha256(json.loads(m.group(1)).encode()).hexdigest() != MLS_SHA256:
-        errs.append("MLS disclaimer (MLS_FALLBACK in index.html) missing or changed")
-    if public and "data-public" not in html.split(">", 2)[1]:
-        errs.append("public build: <html> lacks data-public")
+    if public:  # the public site carries no listing code at all (scripts/build_public.py strips it)
+        if "data-public" not in html.split(">", 2)[1]:
+            errs.append("public build: <html> lacks data-public")
+        left = sorted(set(re.findall(r"(?i)zealty|zillow|mls|connector|listing", html)))
+        if left:
+            errs.append(f"public build: listing code left in index.html: {left}")
+        if "zregions" in (d / "index.json").read_text(encoding="utf-8"):
+            errs.append("public build: Zealty search regions left in index.json")
+    else:  # the artifact shows listings, so it must carry the MLS® disclaimer exactly
+        m = re.search(r'const MLS_FALLBACK = ("(?:[^"\\]|\\.)*");', html)
+        if not m or hashlib.sha256(json.loads(m.group(1)).encode()).hexdigest() != MLS_SHA256:
+            errs.append("MLS disclaimer (MLS_FALLBACK in index.html) missing or changed")
     idx = json.load(open(d / "index.json", encoding="utf-8"))
     srcs = idx["sources"]["districts"]
     for sd in idx["districts"]:
