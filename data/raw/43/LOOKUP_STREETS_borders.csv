@@ -1,0 +1,25 @@
+order,street,city,new_borders,how,borders (school / school)
+1,Como Lake Ave,Coquitlam,8,crosses,Central / Westwood; Central / Riverview Park; Westwood / Meadowbrook; Harbour View / Miller Park; Harbour View / Ranch Park; Meadowbrook / Riverview Park; Mountain View / Parkland; Mountain View / Roy Stibbs
+2,St Johns St,Port Moody,7,crosses,Baker Drive / Harbour View; Baker Drive / Ranch Park; Eagle Ridge / Pleasantside; Eagle Ridge / Ranch Park; Harbour View / Moody; Harbour View / Pleasantside; Moody / Seaview
+3,Forest Park Way,Port Moody,4,crosses,Aspenwood / Heritage Mountain; Aspenwood / Mountain Meadows; Heritage Mountain / Mountain Meadows; Heritage Mountain / Pleasantside
+4,Guildford Way,Coquitlam/Port Moody,4,crosses,Eagle Ridge / Glen; Eagle Ridge / Moody; Nestor / Walton; Moody / Mountain Meadows
+5,Gatensbury St,Coquitlam,3,crosses,Porter Street / Rochester; Rochester / Parkland; Harbour View / Parkland
+6,Noons Creek Dr,Coquitlam,3,crosses,Aspenwood / Bramblewood; Bramblewood / Walton; Mountain Meadows / Walton
+7,Dewdney Trunk Rd,Coquitlam/Port Moody,3,crosses,Baker Drive / Pleasantside; Westwood / Ranch Park; Meadowbrook / Ranch Park
+8,Plateau Blvd,Coquitlam,3,crosses,Nestor / Hampton Park; Panorama Heights / Hampton Park; Panorama Heights / Pinetree Way
+9,Prairie Ave,Port Coquitlam,3,crosses,Birchland / Cedar Drive; Birchland / Irvine; Birchland / James Park
+10,Kyle St,Port Moody,2,crosses,Harbour View / Seaview; Pleasantside / Seaview
+11,Tahsis Ave,Coquitlam,2,crosses,Nestor / Westwood; Westwood / Glen
+12,Paradise Ave,Coquitlam,2,crosses,Cape Horn / Rochester; Rochester / R. C. MacDonald
+13,Thomson Rd,Anmore,2,crosses,Anmore / Aspenwood; Aspenwood / Pleasantside
+14,Glenbrook St,Coquitlam,2,crosses,Coquitlam River / Smiling Creek; Irvine / Smiling Creek
+15,Thermal Dr,Coquitlam,2,crosses,Harbour View / Mundy Road; Mundy Road / Ranch Park
+16,United Blvd,Coquitlam,2,crosses,Alderson / Cape Horn; Cape Horn / Central
+17,Capital Crt,Port Coquitlam,1,crosses,Cape Horn / Hazel Trembath
+18,Hobbis Way,Coquitlam,1,crosses,Glenayre / Roy Stibbs
+19,Martin St,Coquitlam,1,crosses,Nestor / Smiling Creek
+20,Lougheed Meridian Conn,Port Coquitlam,1,crosses,Blakeburn / James Park
+21,Thyme Dr,Coquitlam,1,crosses,Central / R. C. MacDonald
+22,Seguin Dr,Coquitlam,1,crosses,Alderson / Rochester
+23,Meadowvista Pl,Coquitlam,1,crosses,Bramblewood / Panorama Heights
+24,Seaforth Way,Port Moody,1,runs along,Miller Park / Seaview
