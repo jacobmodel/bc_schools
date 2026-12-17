@@ -43,9 +43,10 @@ for r in csv.DictReader(open(D / "locator_answers.csv")):
     if not r["elementary"]:
         continue
     sch = school_of(r["elementary"])
-    street = r["street"].title()
+    street, _, city = r["street"].partition("|")   # "STREET|CITY" in districts that span several cities
+    street, city = street.title(), (city.title() or CITY)
     for n in sorted({int(r["from"]), int(r["to"])}):
-        g = geocode(f"{n} {street}, {CITY}, BC")
+        g = geocode(f"{n} {street}, {city}, BC")
         if g["status"] == "ok":
             pts.append((g["lon"], g["lat"], sch, f"{n} {street}"))
         else:
@@ -58,9 +59,13 @@ if _ws.exists():
     from locator_cfg import region as _region
     _rd = json.load(open(ROOT / f"data/raw/basemap/{_region(SD)}/roads.json"))["features"]
     _dist = province.district_geom(SD)
+    _mp = ROOT / f"data/raw/basemap/{_region(SD)}/municipalities.json"
+    _munis = {f["properties"].get("ADMIN_AREA_ABBREVIATION", "").lower(): shape(f["geometry"])
+              for f in (json.load(open(_mp))["features"] if _mp.exists() else [])}
     for r in csv.DictReader(open(_ws)):
+        area = _munis.get((r.get("city") or "").lower(), _dist)   # optional city column: that municipality only
         g = _uu([shape(f["geometry"]) for f in _rd if f["properties"].get("ROAD_NAME_FULL") == r["street"]
-                 and shape(f["geometry"]).intersects(_dist)])
+                 and shape(f["geometry"]).intersects(_dist) and shape(f["geometry"]).intersects(area)])
         if g.is_empty:
             print(f"  not placed (no such street in the district): {r['street']}"); continue
         m = g.interpolate(0.5, normalized=True) if g.geom_type == "LineString" else g.centroid

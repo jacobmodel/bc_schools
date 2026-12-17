@@ -7,6 +7,9 @@ import csv, html, json, re, sys, time, urllib.request
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SD = int(sys.argv[1])
+sys.path.insert(0, str(ROOT / "scripts"))
+from locator_cfg import cfg
+MULTI = bool(cfg(SD).get("multi_city"))   # rows store "STREET|CITY"
 OUT = ROOT / f"data/raw/{SD}/locator_answers.csv"
 picks = json.load(open(sys.argv[2]))
 have = set()
@@ -19,6 +22,9 @@ if not new:
 for page, ranges in picks.items():
     s = open(ROOT / page, errors="replace").read()
     street = re.search(r"address ranges associated with <strong>([^<]+)</strong>", s).group(1)
+    cm = re.search(r"associated with <strong>[^<]+</strong> in <strong>([^<]+)</strong>", s)
+    if MULTI and cm:   # one street name can exist in several cities (David Ave: Coquitlam and Port Moody)
+        street = f"{street}|{cm.group(1)}"
     for side, a, b in ranges:
         if (street, side, str(a), str(b)) in have:
             continue
