@@ -46,7 +46,7 @@ def load(path):
     out = []
     for f in json.load(open(path))["features"]:
         p = f["properties"]
-        name = p.get("school") or p.get("key")
+        name = p.get("school") or p.get("School") or p.get("key")
         if name:
             out.append((transform(F, _geom(f["geometry"]).buffer(0)), norm(name)))
     return out
