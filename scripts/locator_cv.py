@@ -32,8 +32,9 @@ by_norm.update({norm(s["name"]): s for s in ctx["schools"]})
 
 
 def school_of(label):
-    first = label.replace("\xa0", " ").split(";")[0]
-    return by_norm[norm(re.sub(r"^[K\d]+\s*-\s*\d+\s+", "", first).strip())]["name"]
+    first = re.sub(r"^[K\d]+\s*-\s*\d+\s+", "", label.replace("\xa0", " ").split(";")[0]).strip()
+    first = C.get("aliases", {}).get(first, first)   # the locator's name for a school, where it differs (locator_cfg)
+    return by_norm[norm(first)]["name"]
 
 
 pts = []   # (lon, lat, school, street), as locator_map.py places them
@@ -41,7 +42,8 @@ for r in csv.DictReader(open(ROOT / f"data/raw/{SD}/locator_answers.csv")):
     if not r["elementary"]:
         continue
     for n in sorted({int(r["from"]), int(r["to"])}):
-        g = geocode(f"{n} {r['street'].title()}, {C['city']}, BC")
+        street, _, city = r["street"].partition("|")   # multi_city districts store "STREET|CITY"
+        g = geocode(f"{n} {street.title()}, {city.title() or C['city']}, BC")
         if g["status"] == "ok":
             pts.append((g["lon"], g["lat"], school_of(r["elementary"]), r["street"]))
 at = defaultdict(set)
