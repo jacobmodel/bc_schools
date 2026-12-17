@@ -1,0 +1,103 @@
+order,street,city,new_uncertain_points,uncertain_m,settled_after_pct
+1,Cedar Dr,Coquitlam/Port Coquitlam,25,2647,24
+2,Thermal Plant Rd,Port Moody,19,2657,26
+3,Harper Rd,Coquitlam,18,1688,28
+4,Oxford St,Coquitlam/Port Coquitlam,17,1654,29
+5,Rocklin St,Coquitlam,12,788,31
+6,Mitchell St,Coquitlam,12,1736,32
+7,Dewdney Trunk Rd,Coquitlam,12,1801,33
+8,Blue Mountain St,Coquitlam,12,1522,35
+9,Belcarra Bay Rd,Belcarra,11,986,36
+10,Riverside Dr,Port Coquitlam,11,1168,37
+11,Gordon Ave,Coquitlam/Port Coquitlam,10,658,38
+12,Oliver Rd,Coquitlam,10,1092,39
+13,Upper Harper Rd,Coquitlam,9,1048,40
+14,Victoria Dr,Coquitlam/Port Coquitlam,9,1303,41
+15,Crouch Ave,Coquitlam,8,383,42
+16,Main Ave,Belcarra,8,766,43
+17,Shaw Ave,Coquitlam,8,1002,43
+18,Clarke St,Port Moody,8,1093,44
+19,Dominion Ave,Port Coquitlam,8,754,45
+20,Lincoln Ave,Coquitlam/Port Coquitlam,8,1150,46
+21,United Blvd,Coquitlam,8,2071,47
+22,Coy Ave,Coquitlam,7,445,48
+23,Sorrento Dr,Coquitlam,7,940,48
+24,Minnekhada Park,Coquitlam,7,848,49
+25,Henry St,Port Moody,7,601,50
+26,Marine Ave,Belcarra,7,853,51
+27,Robson Dr,Coquitlam,7,1005,51
+28,Eastern Dr,Port Coquitlam,7,1020,52
+29,Westlake Dr,Coquitlam,6,577,53
+30,Vincent St,Port Coquitlam,6,849,53
+31,Heritage Mountain Blvd,Port Moody,6,902,54
+32,Westwood St,Coquitlam/Port Coquitlam,6,1127,55
+33,Cayer St,Coquitlam,5,299,55
+34,Klahanie Dr,Port Moody,5,537,56
+35,Thames Cres,Port Coquitlam,5,413,56
+36,Lofting St,Coquitlam,5,590,57
+37,St Thomas St,Port Coquitlam,5,407,57
+38,Yarmouth St,Port Coquitlam,5,668,58
+39,Fern Terr,Coquitlam,5,646,58
+40,Seaforth Cres,Coquitlam,5,727,59
+41,Hockaday St,Coquitlam,5,702,59
+42,Conifer Dr,Coquitlam,5,738,60
+43,Starlight Way,Coquitlam,5,496,60
+44,Edwards St,Coquitlam,5,731,61
+45,Hastings St,Port Coquitlam,5,625,62
+46,Delestre Ave,Coquitlam,5,441,62
+47,Burns Rd,Port Coquitlam,5,838,63
+48,Kebet Way,Port Coquitlam,5,881,63
+49,Burke Village Prom,Coquitlam,5,753,64
+50,Highland Dr,Coquitlam,5,539,64
+51,Plateau Blvd,Coquitlam,5,949,65
+52,Portview Pl,Port Moody,4,156,65
+53,Jasmine Crt,Coquitlam,4,225,66
+54,Shelter Cres,Coquitlam,4,251,66
+55,Tyndall St,Coquitlam,4,310,66
+56,Tanager Crt,Coquitlam,4,311,67
+57,Lumber Alley,Coquitlam,4,344,67
+58,Firdale St,Coquitlam,4,285,68
+59,Bow Dr,Coquitlam,4,394,68
+60,Diamond Cres,Coquitlam,4,289,69
+61,Barberry Dr,Port Coquitlam,4,316,69
+62,Oxford Conn,Port Coquitlam,4,609,69
+63,Timbercrest Dr,Port Moody,4,501,70
+64,Taylor St,Port Coquitlam,4,464,70
+65,Marmont St,Coquitlam,4,324,71
+66,Gabriola Dr,Coquitlam,4,480,71
+67,Harbour Dr,Coquitlam,4,386,72
+68,Wellington St,Coquitlam/Port Coquitlam,4,686,72
+69,St Johns St,Port Moody,4,517,72
+70,Foster Ave,Coquitlam,4,801,73
+71,Bloomfield Pl,Port Coquitlam,3,91,73
+72,Canim Ave,Coquitlam,3,106,73
+73,Santiago St,Coquitlam,3,129,74
+74,Carmelo Ave,Coquitlam,3,132,74
+75,Stonecrop Crt,Coquitlam,3,153,74
+76,Riverbend Dr,Coquitlam,3,158,75
+77,Guest St,Port Coquitlam,3,197,75
+78,Hibbard Ave,Coquitlam,3,200,75
+79,Vanessa Crt,Coquitlam,3,138,76
+80,Clayton St,Coquitlam/Port Coquitlam,3,234,76
+81,Benneck Way,Port Coquitlam,3,331,76
+82,North Bend St,Coquitlam,3,382,77
+83,The High St,Coquitlam,3,343,77
+84,Paradise Ave,Coquitlam,3,397,77
+85,Surf Cres,Coquitlam,3,285,78
+86,Carlsen Pl,Port Moody,3,236,78
+87,Kensington Cres,Port Coquitlam,3,236,78
+88,Trillium Pl,Coquitlam,3,513,79
+89,Fourth Ave,Port Moody,3,431,79
+90,Orchid Dr,Coquitlam,3,237,79
+91,Myrnam St,Coquitlam,3,285,79
+92,Dayanee Springs Blvd,Coquitlam,3,329,80
+93,Hazel Ave,Coquitlam,3,518,80
+94,Cliffrose Cres,Coquitlam,3,558,80
+95,Irvine St,Coquitlam,3,528,81
+96,El Camino Dr,Coquitlam,3,366,81
+97,Trevor Wingrove Way,Coquitlam,3,681,81
+98,Durant Dr,Coquitlam,3,541,82
+99,Gislason Ave,Coquitlam,3,420,82
+100,Nicola Ave,Coquitlam,3,307,82
+101,Dansey Ave,Coquitlam,3,446,83
+102,Murray St,Port Moody,3,958,83
