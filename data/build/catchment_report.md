@@ -1,4 +1,4 @@
-# Catchment validation (2026-12-16)
+# Catchment validation (2026-12-18)
 
 ## SD36 Surrey — official
 
@@ -10,6 +10,19 @@
 - enclosed gaps > 300 m²: 321 m² near 49.18380,-122.68665; 450 m² near 49.19167,-122.85617; 558 m² near 49.17713,-122.86213; 528 m² near 49.13374,-122.85808; 366 m² near 49.11904,-122.85068; 308 m² near 49.20252,-122.82952; 636 m² near 49.12739,-122.75654; 300 m² near 49.09525,-122.78277; 2,220 m² near 49.11332,-122.70169; 1,359 m² near 49.12166,-122.69918; 430 m² near 49.12358,-122.69317; 618 m² near 49.07615,-122.69169; 7,567 m² near 49.09585,-122.70176; 804 m² near 49.11024,-122.69468
 - school inside own polygon: 98/100 ❌ ['KATZIE', 'COUGAR CREEK']
 - file: 36.geojson 122 KB
+
+## SD37 Delta — official
+
+- source: https://maps.delta.ca/arcgis/rest/services/DeltaMap/CommunityServices/MapServer/20
+- catchments: 24
+- raw overlaps: none
+- simplified overlaps: 11; max 338 m²
+- overlaps ≥ 600 m²: none ✅
+- enclosed gaps > 300 m²: 25,371,408 m² near 49.12207,-122.96812
+- matched Pebble Hill → Pebble Hill Traditional Elementary (by name)
+- matched Jarvis → Jarvis Traditional Elementary (by name)
+- school inside own polygon: 24/24 ✅
+- file: 37.geojson 105 KB
 
 ## SD39 Vancouver — official
 
@@ -80,19 +93,6 @@
 - school inside own polygon: 25/25 ✅
 - file: 44.geojson 176 KB
 
-## SD37 Delta — official
-
-- source: https://maps.delta.ca/arcgis/rest/services/DeltaMap/CommunityServices/MapServer/20
-- catchments: 24
-- raw overlaps: none
-- simplified overlaps: 11; max 338 m²
-- overlaps ≥ 600 m²: none ✅
-- enclosed gaps > 300 m²: 25,371,408 m² near 49.12207,-122.96812
-- matched Pebble Hill → Pebble Hill Traditional Elementary (by name)
-- matched Jarvis → Jarvis Traditional Elementary (by name)
-- school inside own polygon: 24/24 ✅
-- file: 37.geojson 105 KB
-
 ## SD38 Richmond — traced
 
 - source: Richmond School District 2026-27 School Catchment Boundaries map (PDF, user-supplied)
@@ -115,6 +115,17 @@
 - enclosed gaps > 300 m²: none ✅
 - school inside own polygon: 8/8 ✅
 - file: 40.geojson 41 KB
+
+## SD43 Coquitlam — located
+
+- source: data/raw/43/blocks_elementary.geojson
+- catchments: 47
+- raw overlaps: none
+- simplified overlaps: 96; max 199 m²
+- overlaps ≥ 600 m²: none ✅
+- enclosed gaps > 300 m²: 309 m² near 49.26353,-122.86270; 10,284 m² near 49.36595,-122.85868; 7,761 m² near 49.37855,-122.63975; 299,445 m² near 49.45282,-122.54889; 6,842 m² near 49.39285,-122.63622; 35,829 m² near 49.38677,-122.63805; 2,047 m² near 49.39766,-122.63640; 1,414 m² near 49.38205,-122.63774; 1,625 m² near 49.38110,-122.63795; 3,248 m² near 49.39923,-122.63762; 6,881 m² near 49.42888,-122.64187; 2,828 m² near 49.43100,-122.64158; 2,233 m² near 49.43354,-122.64204; 8,946 m² near 49.42164,-122.64408; 6,690 m² near 49.41811,-122.64463; 2,495 m² near 49.43173,-122.65209; 3,452 m² near 49.42022,-122.69633; 1,222 m² near 49.36318,-122.73734; 1,492 m² near 49.31528,-122.76770; 6,900 m² near 49.33533,-122.76714; 5,490 m² near 49.34468,-122.76685; 4,159 m² near 49.33256,-122.76851; 3,162 m² near 49.31276,-122.77071; 6,896 m² near 49.32040,-122.77051; 1,609 m² near 49.31026,-122.77178; 4,675 m² near 49.34100,-122.77084; 3,987 m² near 49.33869,-122.77129; 2,474 m² near 49.38070,-122.77255; 26,847 m² near 49.37970,-122.78047; 8,466 m² near 49.38876,-122.78225
+- school inside own polygon: 47/47 ✅
+- file: 43.geojson 229 KB
 
 ## SD45 West Vancouver — traced
 
