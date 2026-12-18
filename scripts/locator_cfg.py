@@ -34,7 +34,8 @@ DISTRICTS = {
     # 625 km2 "block" holding 121 answers for 11 schools; splitting units between answered addresses fixes it
     # (held-out 54% -> 65%, in-sample 84% -> 100%; locator_cv.py, December 2026)
     43: dict(city="Coquitlam", district="Coquitlam School District", multi_city=True, split_answers=True,
-         smooth=0.5,   # street-frontage majority filter: fewer one-block notches; leave-one-street-out 77.6% -> 79.0%
+         smooth=0.5, clip_settled=60,   # areas clipped to settled land (+60 m): no straight lines across the mountains
+   # street-frontage majority filter: fewer one-block notches; leave-one-street-out 77.6% -> 79.0%
              aliases={"Central Community Elementary": "Central Elementary",
                   # new school, not in BC's register yet: its families go on to Terry Fox for Grades 11-12
                   "Burke Mountain Secondary": "Terry Fox Secondary"}),   # also Port Coquitlam, Port Moody, Anmore, Belcarra

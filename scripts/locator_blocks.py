@@ -331,7 +331,13 @@ def main(sd):
     feats, report = [], {}
     S = {s["name"]: Point(*F(s["lon"], s["lat"])) for s in ctx["schools"]}
     keys = c.get("keys", {})
+    keep = None
+    if c.get("clip_settled"):   # only where people live: mountain and forest blocks have no streets to follow
+        keep = transform(F, province.settled().intersection(province.district_geom(sd))).buffer(c["clip_settled"])
     for s, g in areas_of(ctx, label).items():
+        if keep is not None:
+            g = g.intersection(keep)
+            g = unary_union([q for q in getattr(g, "geoms", [g]) if q.geom_type == "Polygon" and q.area > 500])
         parts = len(getattr(g, "geoms", [g]))
         report[s] = (round(g.area / 1e6, 2), parts, g.buffer(1).contains(S[s]))
         props = {"School": s, "Note": note}
