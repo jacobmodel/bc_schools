@@ -199,7 +199,7 @@ def sources(level, reg):
         for sd in SDS:
             q = reg[sd]["quality"]
             path = BUILD / "catchments" / (f"{sd}.prov.geojson" if (BUILD / "catchments" / f"{sd}.prov.geojson").exists()
-                                           else f"{sd}.geojson" if q in ("official", "traced") else f"{sd}.voronoi.geojson")
+                                           else f"{sd}.geojson" if q in ("official", "traced", "located") else f"{sd}.voronoi.geojson")
             for f in json.load(open(path))["features"]:
                 yield sd, f
     else:
@@ -368,6 +368,7 @@ def catchment(sd, f, level, inp, upper, edges=None):
         return None
     reg = inp.reg[sd]
     quality = p["quality"] if p["quality"] in QUALITIES else "approximate"
+    basis = {"basis": "locator"} if p["quality"] == "located" else {}   # drawn from School Locator answers: approximate, but not nearest-school
     # snap to a 1e-5° grid (~1 m): valid by construction, unlike plain rounding
     geom = json.loads(json.dumps(mapping(set_precision(shape(f["geometry"]).buffer(0), 1e-5))))
     progs = inp.programs(sd, p["school"]) if level == "secondary" else []
@@ -376,7 +377,7 @@ def catchment(sd, f, level, inp, upper, edges=None):
         "school": p["school"], "lat": p.get("lat"), "lon": p.get("lon"),
         "fraser": {"rank": p.get("rank"), "pct": p.get("pct"), "rating": p.get("rating")},
         "students": student_stats(p, level, inp), "note": p.get("note"), "locator": reg.get("locator"),
-        **({"programs": progs} if progs else {}),
+        **({"programs": progs} if progs else {}), **basis,
         "search": search_plan(g, p, sd, inp), "edges": edges if edges is not None else edges_for(g, inp.roads),
         **({"k7": True} if p.get("k7") else {}),
         **({"feeds": feeds(g, upper)} if level == "elementary" else {})}}

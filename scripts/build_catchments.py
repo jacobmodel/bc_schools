@@ -96,7 +96,7 @@ def main():
     built = {}
     # official first so traced districts can be clipped against them
     # (districts with no "raw" file are built by province.py from registry/province.yaml)
-    for e in sorted([e for e in reg if e["quality"] in ("official", "traced") and e.get("raw")], key=lambda e: e["quality"] != "official"):
+    for e in sorted([e for e in reg if e["quality"] in ("official", "traced", "located") and e.get("raw")], key=lambda e: e["quality"] != "official"):
         sd, q = e["sd"], e["quality"]
         src = ROOT / e["raw"]
         items = read_kml(src, e["key_field"], e.get("feeder_field")) if e["format"] == "kml" else read_geojson(src, e["key_field"], e.get("key_map"))
