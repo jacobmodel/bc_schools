@@ -59,7 +59,11 @@ prior = lb.prior_labels(ctx)
 def map_lookup(path):
     path = ROOT / path
     name = {v: k for k, v in C.get("keys", {}).items()}
-    polys = [(name.get(f["properties"].get("key") or f["properties"]["school"], f["properties"].get("key") or f["properties"]["school"]), transform(lb.F, shape(f["geometry"]).buffer(0)))
+    def label(pr):   # locator_cfg key, else school name (published maps carry a numeric school id in "key")
+        k = pr.get("key")
+        k = pr["school"] if not k or str(k).isdigit() else k
+        return name.get(k, k)
+    polys = [(label(f["properties"]), transform(lb.F, shape(f["geometry"]).buffer(0)))
              for f in json.load(open(path))["features"]]
     t = STRtree([g for _, g in polys])
     out = []
