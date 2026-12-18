@@ -323,7 +323,14 @@ def french(sds):
         if not sch:
             p.unlink(missing_ok=True); continue
         traced = ROOT / "data" / "raw" / str(sd) / "traced_french.geojson"
-        if traced.exists():  # the district publishes immersion areas (traced from its map)
+        located = ROOT / "data" / "raw" / str(sd) / "blocks_french.geojson"   # from School Locator answers (locator_blocks.py LEVEL=french)
+        if located.exists():
+            items = arcgis_polygons(sd, located, "french", "School", "located",
+                                    "Drawn from the district's School Locator answers (its immersion school for each address), one city block "
+                                    "at a time. Entry is usually by application or lottery. "
+                                    "Test results are for the whole school, not the immersion program alone.")
+            fs = [feature(sd, *it) for it in items if it[1] is not None]
+        elif traced.exists():  # the district publishes immersion areas (traced from its map)
             own_note = any(f["properties"].get("Note") for f in json.load(open(traced))["features"])  # says where it came from
             items = arcgis_polygons(sd, traced, "french", "School", "traced",
                                     ("" if own_note else "French immersion area from the district's map. ") +

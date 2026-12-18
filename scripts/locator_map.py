@@ -7,7 +7,7 @@ for different schools, so they are only as good as the answers near them: locato
 ranks the streets that would test the lines still far from any answer.
 
 Usage: python3 scripts/locator_map.py 40   ->  data/raw/40/locator_points.json, data/raw/40/located_elementary.geojson
-LEVEL=secondary|middle: the same from the answers' Secondary / Middle school (detail column)
+LEVEL=secondary|middle|french: the same from the answers' Secondary / Middle / French immersion (K-5) school (detail column)
   -> locator_points_<level>.json, located_<level>.geojson"""
 from common import proj, ROOT
 import csv, json, os, re, sys, unicodedata
@@ -51,6 +51,8 @@ def label_of(r):
         d = json.loads(r.get("detail") or "{}")
     except ValueError:
         return ""
+    if LEVEL == "french":   # the locator lists the immersion schools after the English secondary: the K-5 one
+        return next((x for x in (d.get("Secondary") or [])[1:] if x.replace("\xa0", " ").startswith("K")), "")
     return (d.get(LEVEL.title()) or [""])[0]
 
 
@@ -82,7 +84,11 @@ if _ws.exists():
             m_ = re.search(r"Secondary: (.+?)(?:\. Early|\.?$)", r.get("note", ""))
             nm_ = re.split(r" \(|,| then ", m_.group(1))[0].strip() if m_ else ""
             r = {**r, "secondary_label": (nm_ if nm_.endswith("Secondary") else nm_ + " Secondary") if nm_ else ""}
-        lab = r["elementary"] if LEVEL == "elementary" else r.get("middle", "") if LEVEL == "middle" else r.get("secondary_label", "")
+        if LEVEL == "french":   # "Early French immersion: Panorama Heights (elem), ..."
+            m_ = re.search(r"French immersion: ([^(,]+?) \(elem\)", r.get("note", ""))
+            r = {**r, "french_label": m_.group(1).strip() if m_ else ""}
+        lab = {"elementary": r["elementary"], "middle": r.get("middle", ""), "secondary": r.get("secondary_label", ""),
+               "french": r.get("french_label", "")}[LEVEL]
         if not lab:
             continue
         area = _munis.get((r.get("city") or "").lower(), _dist)   # optional city column: that municipality only
