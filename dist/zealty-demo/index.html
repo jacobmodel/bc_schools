@@ -14,7 +14,7 @@
 /*re*/   PICTURE: the full-bleed map; catchments in five blues; listings as magenta dots.
    COLOUR and TYPE: paper / night slate, catchment blues, magenta listings, orange "near the line"; Libre Franklin.
 /*/re*/   LAYOUT: map fills the screen; search bar top-left, legend top-right, one card (right on desktop, bottom sheet on phones). */
-:root{color-scheme:light;--bg:light-dark(#fbfaf7,#11161b);--card:light-dark(#ffffffee,#182027ee);--ink:light-dark(#15202b,#e9eef2);--mute:light-dark(#5b6670,#9aa6b0);--line:light-dark(#e3e0d8,#2a343d);--chip:light-dark(#f1efe9,#212b33);--acc:light-dark(#c2185b,#ff6fa8);--edge:light-dark(#d45f00,#ffa24d);--ok:light-dark(#1f7a4d,#5fd39a)}
+:root{color-scheme:light;--bg:light-dark(#fbfaf7,#11161b);--card:light-dark(#ffffff,#182027);--ink:light-dark(#15202b,#e9eef2);--mute:light-dark(#5b6670,#9aa6b0);--line:light-dark(#e3e0d8,#2a343d);--chip:light-dark(#f1efe9,#212b33);--acc:light-dark(#c2185b,#ff6fa8);--edge:light-dark(#d45f00,#ffa24d);--ok:light-dark(#1f7a4d,#5fd39a)}
 :root,:root[data-theme]{color-scheme:light}   /* light only for now: dark mode needs more QA */
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -22,7 +22,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Libre Frankl
 a{color:inherit}
 #map{position:fixed;inset:0;background:light-dark(#b9d7e3,#0d1a24)}
 .leaflet-container{font-family:inherit}
-.float{position:fixed;z-index:1000;background:var(--card);backdrop-filter:blur(8px);border-radius:14px;box-shadow:0 2px 14px #0002}
+.float{position:fixed;z-index:1000;background:var(--card);border-radius:14px;box-shadow:0 2px 14px #0002}
 #bar{top:12px;left:12px;display:flex;align-items:center;gap:6px;padding:6px;width:min(440px,calc(100vw - 24px))}
 #q{flex:1;border:0;background:transparent;font:inherit;font-size:16px;color:var(--ink);padding:8px 10px;min-height:40px;outline:none}
 .ib{flex:none;width:40px;height:40px;border-radius:10px;border:0;background:transparent;color:var(--ink);font:600 17px/1 inherit;cursor:pointer;display:grid;place-items:center}
