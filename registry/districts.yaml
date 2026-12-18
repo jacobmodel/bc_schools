@@ -127,7 +127,13 @@
 - sd: 43
   locator: https://mybaragar.com/index.cfm?event=page.SchoolLocatorPublic&DistrictCode=bc43  # linked from sd43.bc.ca, 2026-12-17
   name: Coquitlam
-  quality: none
+  quality: located  # drawn from School Locator answers; shown as approximate. Leave-one-street-out check 74.3% (Dec 2026)
+  source: data/raw/43/blocks_elementary.geojson  # scripts/locator_map.py 43 && scripts/locator_blocks.py 43
+  format: geojson
+  raw: data/raw/43/blocks_elementary.geojson
+  licence: Derived (approximate) from Coquitlam School District's School Locator answers
+  attribution: "Approximate catchments drawn from Coquitlam School District's School Locator answers (about 2,560 addresses on 90 streets, December 2026), one city block at a time, so lines follow streets. In a test that hid each street's answers, about 3 in 4 addresses landed in the right school. Not official, so confirm with the School Locator."
+  key_field: School
 - sd: 44
   locator: https://www.sd44.ca/schools/school-locator/  # verified in a browser 2026-12-09
   name: North Vancouver
