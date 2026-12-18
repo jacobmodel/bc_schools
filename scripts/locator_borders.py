@@ -82,6 +82,9 @@ def main(sd):
     ws = D / "locator_whole_streets.csv"
     if ws.exists():
         done |= {r["street"].lower() for r in csv.DictReader(open(ws))}
+    nf = D / "locator_not_found.txt"   # street names the user searched for and the locator doesn't list
+    if nf.exists():
+        done |= {l.strip().lower() for l in open(nf) if l.strip() and not l.startswith("#")}
     keys = list(unseen); lines = [unseen[k] for k in keys]; bt = STRtree(lines)
     cand = {}
     for nm, gs in streets.items():
