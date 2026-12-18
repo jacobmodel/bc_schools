@@ -1,21 +1,23 @@
 order,street,city,new_borders,how,borders (school / school)
-1,Aspenwood Dr,Port Moody,3,crosses,Anmore / Aspenwood; Anmore / Heritage Mountain; Aspenwood / Heritage Mountain
-2,Barnet Service Rd,Port Moody,2,crosses,Baker Drive / Moody; Eagle Ridge / Moody
+1,Barnet Service Rd,Port Moody,2,crosses,Baker Drive / Moody; Eagle Ridge / Moody
+2,O'Flaherty Gate,Port Coquitlam,2,runs along,Cape Horn / Castle Park; Cape Horn / Hazel Trembath
 3,Deerwood Pl,Port Moody,2,crosses,Aspenwood / Mountain Meadows; Heritage Mountain / Mountain Meadows
-4,Gabriola Dr,Coquitlam,2,crosses,Nestor / Westwood; Nestor / Walton
-5,Argue St,Port Coquitlam,2,crosses,Cape Horn / Castle Park; Cape Horn / Hazel Trembath
-6,Keystone Pl,Coquitlam,1,crosses,Nestor / Hampton Park
-7,Parkside Crt,Port Moody,1,crosses,Heritage Mountain / Pleasantside
-8,Talbot Crt,Coquitlam,1,runs along,Bramblewood / Walton
-9,Wallace Crt,Coquitlam,1,runs along,Eagle Ridge / Meadowbrook
-10,Baldwin St,Coquitlam,1,crosses,Eagle Ridge / Glen
-11,Mica Pl,Coquitlam,1,crosses,Aspenwood / Bramblewood
-12,Huntington Pl,Port Coquitlam,1,crosses,Central / Westwood
-13,Hull Crt,Coquitlam,1,crosses,Eagle Ridge / Ranch Park
-14,Martin St,Coquitlam,1,crosses,Nestor / Smiling Creek
-15,Thyme Dr,Coquitlam,1,crosses,Central / R. C. MacDonald
-16,Bayswater Ave,Coquitlam,1,runs along,Coquitlam River / Smiling Creek
-17,Hollybrook St,Coquitlam,1,crosses,Irvine / Smiling Creek
-18,Greene St,Coquitlam,1,crosses,Glen / Meadowbrook
-19,Wilmot St,Coquitlam,1,crosses,Baker Drive / Mundy Road
-20,Burbidge St,Coquitlam,1,runs along,Cape Horn / Central
+4,Keystone Pl,Coquitlam,1,crosses,Nestor / Hampton Park
+5,Talbot Crt,Coquitlam,1,runs along,Bramblewood / Walton
+6,Wallace Crt,Coquitlam,1,runs along,Eagle Ridge / Meadowbrook
+7,Mica Pl,Coquitlam,1,crosses,Aspenwood / Bramblewood
+8,Kingswood Crt,Port Moody,1,crosses,Anmore / Aspenwood
+9,Huntington Pl,Port Coquitlam,1,crosses,Central / Westwood
+10,Hull Crt,Coquitlam,1,crosses,Eagle Ridge / Ranch Park
+11,Martin St,Coquitlam,1,crosses,Nestor / Smiling Creek
+12,Thyme Dr,Coquitlam,1,crosses,Central / R. C. MacDonald
+13,Bayswater Ave,Coquitlam,1,runs along,Coquitlam River / Smiling Creek
+14,Prince St,Port Coquitlam/Port Moody,1,runs along,Castle Park / Kilmer
+15,Foresthill Pl,Port Moody,1,crosses,Heritage Mountain / Pleasantside
+16,Sechelt Dr,Coquitlam,1,runs along,Nestor / Westwood
+17,Redonda Dr,Coquitlam,1,crosses,Nestor / Walton
+18,Hollybrook St,Coquitlam,1,crosses,Irvine / Smiling Creek
+19,Greene St,Coquitlam,1,crosses,Glen / Meadowbrook
+20,Turner Creek Dr,Port Moody,1,crosses,Aspenwood / Heritage Mountain
+21,Wilmot St,Coquitlam,1,crosses,Baker Drive / Mundy Road
+22,Burbidge St,Coquitlam,1,runs along,Cape Horn / Central
