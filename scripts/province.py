@@ -309,7 +309,8 @@ def french_schools(sd):
     # entry is at Kindergarten (early) or Grade 6 (late): a nearest-school split mixing K-5 and middle schools would send
     # a Kindergarten family to a middle school, so middle schools only count where the district has no other
     elem = [s for s in out if not re.search(r"\bMiddle\b", s["name"])]
-    return elem or out
+    keep_middle = next((e.get("french_keep_middle") for e in load_yaml(ROOT / "registry" / "province.yaml") if e["sd"] == sd), False)
+    return out if keep_middle else (elem or out)   # keep_middle: late immersion starts at a middle school in part of the district
 
 
 def french(sds):

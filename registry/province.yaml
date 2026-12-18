@@ -233,6 +233,8 @@
   secondary: {kind: polygons+nearest, nearest_all: true, path: data/raw/57/official_secondary.geojson, name_field: School, quality: official, note: "In the City of Prince George, from the City's open data (School District 57 catchment areas, updated July 2026). Confirm with the district (a catchment gives priority, not a seat).", outside_note: "Outside the city limits the area shown is approximate (nearest school)."}
 - sd: 8
   name: Kootenay Lake
+  french_keep_middle: true   # late immersion: Creston enters at Canyon-Lister (Grade 5), Nelson at Trafalgar Middle (Grade 6)
+  french_note: "Kootenay Lake has late French immersion only, with no immersion catchments: any district resident can apply by expression of interest (AP 3101). Creston: Canyon-Lister Elementary, Grade 5 entry (Grades 5-7). Nelson: Trafalgar Middle, Grade 6 entry (Grades 6-9), then L.V. Rogers Secondary (Grades 10-12). The area shown is only where this is the nearer of the two entry schools (Kootenay Lake School District's French Immersion page, December 2026)."
   middle_schools: true    # Nelson (Trafalgar, Grades 6-8) and the Slocan Valley (Grades 7-9/10) only: their own areas
   # no clip_land: the land mask around Nelson (basemap sd8) leaves out most of the city
   # data/raw/8/catchment_sd8_2023.geojson: layer catchment_sd8 of data/catchment_sd8_2023.topojson in github.com/danagerous/school-catchment
