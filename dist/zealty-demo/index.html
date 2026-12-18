@@ -14,8 +14,8 @@
 /*re*/   PICTURE: the full-bleed map; catchments in five blues; listings as magenta dots.
    COLOUR and TYPE: paper / night slate, catchment blues, magenta listings, orange "near the line"; Libre Franklin.
 /*/re*/   LAYOUT: map fills the screen; search bar top-left, legend top-right, one card (right on desktop, bottom sheet on phones). */
-:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#11161b);--card:light-dark(#ffffffee,#182027ee);--ink:light-dark(#15202b,#e9eef2);--mute:light-dark(#5b6670,#9aa6b0);--line:light-dark(#e3e0d8,#2a343d);--chip:light-dark(#f1efe9,#212b33);--acc:light-dark(#c2185b,#ff6fa8);--edge:light-dark(#d45f00,#ffa24d);--ok:light-dark(#1f7a4d,#5fd39a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:light-dark(#fbfaf7,#11161b);--card:light-dark(#ffffffee,#182027ee);--ink:light-dark(#15202b,#e9eef2);--mute:light-dark(#5b6670,#9aa6b0);--line:light-dark(#e3e0d8,#2a343d);--chip:light-dark(#f1efe9,#212b33);--acc:light-dark(#c2185b,#ff6fa8);--edge:light-dark(#d45f00,#ffa24d);--ok:light-dark(#1f7a4d,#5fd39a)}
+:root,:root[data-theme]{color-scheme:light}   /* light only for now: dark mode needs more QA */
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Libre Franklin",system-ui,sans-serif;overflow:hidden}
@@ -66,7 +66,7 @@ dialog code{font-size:12px;background:var(--chip);padding:2px 6px;border-radius:
 .bub{border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 12px/1 "Libre Franklin",system-ui,sans-serif;
   box-shadow:0 0 0 4px rgba(255,255,255,.55),0 1px 4px #0006;cursor:pointer;transform:translate(0,0);transition:transform .12s}
 .bub:hover{transform:scale(1.08)}
-:root[data-theme=dark] .bub,.dk .bub{box-shadow:0 0 0 4px rgba(20,25,29,.6),0 1px 4px #000a}
+.dk .bub{box-shadow:0 0 0 4px rgba(20,25,29,.6),0 1px 4px #000a}
 .three b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
 .three span{font-size:12px;color:var(--mute)}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
@@ -246,7 +246,7 @@ const moneyS = n => n == null ? "–" : n >= 1e6 ? "$" + (n / 1e6).toFixed(n >= 
 const ord = n => { n = Math.floor(n); const s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
 const median = a => { if (!a.length) return null; const b = [...a].sort((x, y) => x - y), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
 const slug = p => "sd" + p.sd + "-" + String(p.school || p.key).toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-const dark = () => { const t = document.documentElement.dataset.theme; return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
+const dark = () => false;   // light only for now (dark styles kept below for later); ignores the host theme and the OS setting
 const store = {get: k => { try { return localStorage.getItem("zdemo:" + k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem("zdemo:" + k, v); } catch (e) {} }};
 
 /* colour */
