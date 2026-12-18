@@ -27,13 +27,15 @@ html = re.sub(r"<!--re-->.*?<!--/re-->\n?", "", html, flags=re.S)
 html = re.sub(r"/\*pub (.*?) pub\*/", r"\1", html, flags=re.S)
 swaps = [
     ('<html lang="en">', '<html lang="en" data-public="1">'),
-    ("<title>Catchments × Zealty live</title>", f"<title>{NAME}</title>"),
     ("<h3>School catchments × Zealty live</h3>", f"<h3>{NAME}</h3>"),
 ]
 for old, new in swaps:
     if old not in html:
         sys.exit(f"build_public: expected text not found in index.html: {old!r}")
     html = html.replace(old, new, 1)
+html, n = re.subn(r"<title>[^<]*</title>", f"<title>{NAME}</title>", html, count=1)   # the artifact's title is set in Claude
+if not n:
+    sys.exit("build_public: no <title> in index.html")
 html = re.sub(r'<meta name="claude:search"[^>]*>', f'<meta name="description" content="{DESC}">', html, count=1)
 page.write_text(html, encoding="utf-8")
 # data: no Zealty search hints
