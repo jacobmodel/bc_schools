@@ -187,6 +187,21 @@ def richmond_secondary():
     return out
 
 
+def located(sd, level):
+    """Areas drawn from the district's School Locator answers (scripts/locator_map.py + locator_blocks.py with LEVEL=level):
+    lines follow streets; approximate, shown as such with its own explanation."""
+    src = RAW / str(sd) / f"blocks_{level}.geojson"
+    cands = level_schools(sd, level)
+    extra = {"Terry Fox Secondary": " Burke Mountain addresses go to Burke Mountain Secondary for Grades 8-10, then Terry Fox for 11-12 "
+                                    "(Burke Mountain is new and not yet in BC's school register)."} if sd == 43 and level == "secondary" else {}
+    out = []
+    for f in json.load(open(src))["features"]:
+        name, g = f["properties"]["School"], shape(f["geometry"]).buffer(0)
+        s = next((c for c in cands if c["name"] == name), None) or join(sd, name, g, cands)
+        out.append((sd, name, polys(g), "located", s, (f["properties"].get("Note") or "") + extra.get(name, "")))
+    return out
+
+
 def main():
     sec = []
     sec += official(39, vsb_secondary(), "secondary")
@@ -195,11 +210,11 @@ def main():
     sec += official(44, dnv_secondary(), "secondary")
     sec += richmond_secondary()
     sec += wv_secondary()
-    for sd in (40, 43):            # SD35, SD41, SD42: from the districts' own maps (registry/province.yaml); SD37: City of Delta layer above
-        sec += nearest(sd, "secondary")
-    mid = []
-    for sd in (40, 43):
-        mid += nearest(sd, "middle")
+    # SD35, SD41, SD42: from the districts' own maps (registry/province.yaml); SD37: City of Delta layer above
+    sec += nearest(40, "secondary")
+    sec += located(43, "secondary")   # Coquitlam: from School Locator answers (lines follow streets)
+    mid = nearest(40, "middle")
+    mid += located(43, "middle")
     # Langley: middle schools serve only some neighbourhoods (the rest stay K-7); approximate, within ~2.5 km of each
     mid += [(sd, k, g, "partial", s) for sd, k, g, q, s in nearest(35, "middle", reach_m=2500)]
     for level, feats in (("secondary", sec), ("middle", mid)):

@@ -6,9 +6,11 @@ split between the points (Voronoi), and cells are merged by school. Lines run ha
 for different schools, so they are only as good as the answers near them: locator_streets.py MAP=<this output> then
 ranks the streets that would test the lines still far from any answer.
 
-Usage: python3 scripts/locator_map.py 40   ->  data/raw/40/locator_points.json, data/raw/40/located_elementary.geojson"""
+Usage: python3 scripts/locator_map.py 40   ->  data/raw/40/locator_points.json, data/raw/40/located_elementary.geojson
+LEVEL=secondary|middle: the same from the answers' Secondary / Middle school (detail column)
+  -> locator_points_<level>.json, located_<level>.geojson"""
 from common import proj, ROOT
-import csv, json, re, sys, unicodedata
+import csv, json, os, re, sys, unicodedata
 from pathlib import Path
 from shapely.geometry import shape, mapping, Point, MultiPoint
 from shapely.ops import transform, unary_union, voronoi_diagram
@@ -22,8 +24,10 @@ F = proj(4326, 3005)
 B = proj(3005, 4326)
 CITY = cfg(SD)["city"]
 norm = lambda s: re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
-                        .replace("ecole", "").replace("elementary", ""))
-schools = catchment_schools(SD)
+                        .replace("ecole", "").replace("elementary", "").removesuffix("school"))
+LEVEL = os.environ.get("LEVEL", "elementary")
+SUF = "" if LEVEL == "elementary" else "_" + LEVEL
+schools = catchment_schools(SD, LEVEL)
 by_norm = {norm(s["name"]): s for s in all_public(SD)}
 by_norm.update({norm(s["name"]): s for s in schools})
 
@@ -39,10 +43,21 @@ def school_of(label):
 
 
 pts = []   # (lon, lat, school, source)
+def label_of(r):
+    """The answer's school at this level: the elementary column, or the first school the locator lists under Middle / Secondary."""
+    if LEVEL == "elementary":
+        return r["elementary"]
+    try:
+        d = json.loads(r.get("detail") or "{}")
+    except ValueError:
+        return ""
+    return (d.get(LEVEL.title()) or [""])[0]
+
+
 for r in csv.DictReader(open(D / "locator_answers.csv")):
-    if not r["elementary"]:
+    if not label_of(r):
         continue
-    sch = school_of(r["elementary"])
+    sch = school_of(label_of(r))
     street, _, city = r["street"].partition("|")   # "STREET|CITY" in districts that span several cities
     street, city = street.title(), (city.title() or CITY)
     for n in sorted({int(r["from"]), int(r["to"])}):
@@ -63,13 +78,20 @@ if _ws.exists():
     _munis = {f["properties"].get("ADMIN_AREA_ABBREVIATION", "").lower(): shape(f["geometry"])
               for f in (json.load(open(_mp))["features"] if _mp.exists() else [])}
     for r in csv.DictReader(open(_ws)):
+        if LEVEL == "secondary":   # whole-street rows record the secondary only in the note
+            m_ = re.search(r"Secondary: (.+?)(?:\. Early|\.?$)", r.get("note", ""))
+            nm_ = re.split(r" \(|,| then ", m_.group(1))[0].strip() if m_ else ""
+            r = {**r, "secondary_label": (nm_ if nm_.endswith("Secondary") else nm_ + " Secondary") if nm_ else ""}
+        lab = r["elementary"] if LEVEL == "elementary" else r.get("middle", "") if LEVEL == "middle" else r.get("secondary_label", "")
+        if not lab:
+            continue
         area = _munis.get((r.get("city") or "").lower(), _dist)   # optional city column: that municipality only
         g = _uu([shape(f["geometry"]) for f in _rd if f["properties"].get("ROAD_NAME_FULL") == r["street"]
                  and shape(f["geometry"]).intersects(_dist) and shape(f["geometry"]).intersects(area)])
         if g.is_empty:
             print(f"  not placed (no such street in the district): {r['street']}"); continue
         m = g.interpolate(0.5, normalized=True) if g.geom_type == "LineString" else g.centroid
-        pts.append((m.x, m.y, school_of(r["elementary"]), r["street"] + " (whole street)"))
+        pts.append((m.x, m.y, school_of(lab), r["street"] + " (whole street)"))
 # one geocoded position for answers of two schools (a large parcel with several addresses): it cannot say which side it is on
 from collections import defaultdict
 at = defaultdict(set)
@@ -81,7 +103,7 @@ for lon, lat, sch, src in pts:
         print(f"  dropped (shared position, schools disagree): {src} -> {sch}")
 pts = [x for x in pts if (round(x[0], 6), round(x[1], 6)) not in clash]
 pts += [(s["lon"], s["lat"], s["name"], "school site") for s in schools]
-json.dump([[lon, lat, sch] for lon, lat, sch, _ in pts], open(D / "locator_points.json", "w"))
+json.dump([[lon, lat, sch] for lon, lat, sch, _ in pts], open(D / f"locator_points{SUF}.json", "w"))
 
 land = transform(F, land_ll(SD)).buffer(0)
 P = [Point(*F(lon, lat)) for lon, lat, _, _ in pts]
@@ -101,7 +123,7 @@ feats = []
 for sch, cs in sorted(areas.items()):
     g = unary_union(cs).intersection(land)
     feats.append({"type": "Feature", "properties": {"school": sch}, "geometry": mapping(transform(B, g))})
-json.dump({"type": "FeatureCollection", "features": feats}, open(D / "located_elementary.geojson", "w"))
+json.dump({"type": "FeatureCollection", "features": feats}, open(D / f"located_{LEVEL}.geojson", "w"))
 n_ans = len(pts) - len(schools)
 print(f"SD{SD}: {n_ans} answered addresses placed, {len(feats)} schools; areas km2:",
       {f["properties"]["school"]: round(transform(F, shape(f["geometry"])).area / 1e6, 2) for f in feats})

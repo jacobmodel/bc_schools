@@ -14,7 +14,7 @@ any answer (mountainside, parks) the earlier map stands, while near answers the 
 
 Usage: python3 scripts/locator_blocks.py 40
   -> data/raw/<sd>/blocks_elementary.geojson (School, Note), data/raw/<sd>/blocks_uncertain.geojson, LOOKUP_STREETS_BLOCKS.csv"""
-import csv, heapq, json, sys
+import csv, heapq, json, os, sys
 from collections import Counter, defaultdict
 from pathlib import Path
 from shapely import STRtree
@@ -23,6 +23,9 @@ from shapely.ops import transform, unary_union, polygonize, linemerge
 import province
 from common import road_features, proj, ROOT
 from locator_cfg import cfg, catchment_schools, region, land_ll
+
+LEVEL = os.environ.get("LEVEL", "elementary")   # secondary|middle: from locator_points_<level>.json (locator_map.py LEVEL=...)
+SUF = "" if LEVEL == "elementary" else "_" + LEVEL
 
 F = proj(4326, 3005)
 B = proj(3005, 4326)
@@ -110,6 +113,7 @@ def prepare(sd):
     rtree = STRtree([g for g, _, _ in roads])
     cent = [u.representative_point() for u in units]
     adj = defaultdict(list)
+    elen = {}   # (i, j) -> length of the street the two units share (smoothing weights)
     loose = bool(c_.get("split_answers") or c_.get("prior_cut"))
     for i, u in enumerate(units):
         for j in tree.query(u.buffer(1)):
@@ -127,7 +131,8 @@ def prepare(sd):
             c = max((cost[roads[k][1]] for k in near), default=1)
             w = c + cent[i].distance(cent[j]) * STEP
             adj[i].append((j, w)); adj[j].append((i, w))
-    return dict(sd=sd, land=land, roads=roads, units=units, tree=tree, rtree=rtree, adj=adj, schools=catchment_schools(sd))
+            elen[(i, j)] = elen[(j, i)] = edge.length
+    return dict(sd=sd, land=land, roads=roads, units=units, tree=tree, rtree=rtree, adj=adj, elen=elen, schools=catchment_schools(sd, LEVEL))
 
 
 def unit_of(ctx, p):
@@ -238,7 +243,34 @@ def decide(ctx, seed, best, prior=None, weight=0.0):
         margin[i] = (c[1][0] - c[0][0]) if len(c) > 1 else 99.0
     if weight:
         stray(ctx, label, seed)
+    sm = cfg(ctx["sd"]).get("smooth")
+    if sm:
+        smooth(ctx, label, seed, sm)
     return label, margin
+
+
+def smooth(ctx, label, seed, share, rounds=6):
+    """Majority filter along shared streets: a unit with no answer whose street frontage is mostly (more than `share`)
+    shared with one other school's units joins that school. Removes one-block notches and spurs where no answer pins
+    the line, so lines run along fewer, longer streets. Answered units never change."""
+    adj, elen = ctx["adj"], ctx["elen"]
+    for _ in range(rounds):
+        changed = 0
+        for i in list(label):
+            if i in seed:
+                continue
+            by = Counter()
+            for j, _ in adj[i]:
+                if j in label:
+                    by[label[j]] += elen.get((i, j), 0)
+            tot = sum(by.values())
+            if not tot:
+                continue
+            s, l = by.most_common(1)[0]
+            if s != label[i] and l > share * tot:
+                label[i] = s; changed += 1
+        if not changed:
+            break
 
 
 def stray(ctx, label, seed):
@@ -285,11 +317,11 @@ def main(sd):
     c = cfg(sd)
     ctx = prepare(sd)
     units, roads, rtree = ctx["units"], ctx["roads"], ctx["rtree"]
-    pts = json.load(open(D / "locator_points.json"))
+    pts = json.load(open(D / f"locator_points{SUF}.json"))
     seed, mixed = seeds(ctx, pts)
     print(f"  {len(seed)} units answered; {len(mixed)} with answers for two schools (majority kept)")
     best = search(ctx, seed)
-    weight = c.get("prior_weight", 0)
+    weight = c.get("prior_weight", 0) if LEVEL == "elementary" else 0   # earlier maps are elementary maps
     label, margin = decide(ctx, seed, best, prior_labels(ctx) if weight else None, weight)
 
     n_ans = len(pts) - len(ctx["schools"])   # locator_points.json ends with one point per school site
@@ -306,12 +338,14 @@ def main(sd):
         if s in keys:
             props = {"key": keys[s], **props}
         feats.append({"type": "Feature", "properties": props, "geometry": mapping(transform(B, g))})
-    if c.get("keep"):   # areas mapped some other way (one-school municipalities): copied unchanged
+    if c.get("keep") and LEVEL == "elementary":   # areas mapped some other way (one-school municipalities): copied unchanged
         feats += [f for f in json.load(open(ROOT / c["out_extra"]))["features"] if f["properties"]["key"] in c["keep"]]
-    json.dump({"type": "FeatureCollection", "features": feats}, open(D / "blocks_elementary.geojson", "w"))
+    json.dump({"type": "FeatureCollection", "features": feats}, open(D / f"blocks_{LEVEL}.geojson", "w"))
     for s, (a, n, ok) in report.items():
         print(f"  {s:32s} {a:5.2f} km2  pieces {n}  school inside {ok}")
 
+    if LEVEL != "elementary":   # street suggestions come from the elementary map
+        return
     # unsettled units and the streets along them
     uns = [i for i, m in margin.items() if m < UNSURE]
     json.dump({"type": "FeatureCollection", "features": [

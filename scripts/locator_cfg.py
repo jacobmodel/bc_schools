@@ -34,7 +34,10 @@ DISTRICTS = {
     # 625 km2 "block" holding 121 answers for 11 schools; splitting units between answered addresses fixes it
     # (held-out 54% -> 65%, in-sample 84% -> 100%; locator_cv.py, December 2026)
     43: dict(city="Coquitlam", district="Coquitlam School District", multi_city=True, split_answers=True,
-             aliases={"Central Community Elementary": "Central Elementary"}),   # also Port Coquitlam, Port Moody, Anmore, Belcarra
+         smooth=0.5,   # street-frontage majority filter: fewer one-block notches; leave-one-street-out 77.6% -> 79.0%
+             aliases={"Central Community Elementary": "Central Elementary",
+                  # new school, not in BC's register yet: its families go on to Terry Fox for Grades 11-12
+                  "Burke Mountain Secondary": "Terry Fox Secondary"}),   # also Port Coquitlam, Port Moody, Anmore, Belcarra
     45: dict(city="West Vancouver", district="West Vancouver Schools", muni="West Vancouver",
              aliases={"Gleneagles Ch`axay Elementary": "Gleneagles Elementary"},   # renamed; the register still has the old name
              drop={"Ecole Cedardale", "Ecole Pauline Johnson Elementary", "Bowen Island Community School", "Lions Bay School"},
@@ -57,9 +60,11 @@ def cfg(sd):
     return DISTRICTS.get(sd, {})
 
 
-def catchment_schools(sd):
+def catchment_schools(sd, level="elementary"):
     import province
     c = cfg(sd)
+    if level != "elementary":   # drop/add lists are for the elementary map
+        return province.schools(sd, level)
     out = [s for s in province.schools(sd, "elementary") if s["name"] not in c.get("drop", ())]
     have = {s["name"] for s in out}
     out += [s for s in province.SCHOOLS if s["sd"] == sd and s["name"] in c.get("add", ()) and s["name"] not in have]
