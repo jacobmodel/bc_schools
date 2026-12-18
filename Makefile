@@ -10,7 +10,7 @@ PROVINCE_SDS = 5 6 8 10 19 20 22 23 27 28 33 34 35 41 42 46 47 48 49 50 51 52 53
                69 70 71 72 73 74 75 78 79 81 82 83 84 85 87 91 92
 REGIONS = $(shell $(PY) -c "import yaml; print(' '.join(r['id'] for r in yaml.safe_load(open('registry/regions.yaml'))))")
 
-all: schools fraser match basemaps streets settled catchments voronoi levels province french app check
+all: schools fraser match basemaps streets settled catchments voronoi levels province french snap app check
 schools:    ; cd scripts && $(PY) fetch_schools.py && $(PY) locate_missing_schools.py
 fraser:     ; cd scripts && $(PY) parse_fraser.py $(if $(wildcard $(FRASER_PDF)),../$(FRASER_PDF),)
 match:      ; cd scripts && $(PY) match_schools.py
@@ -22,9 +22,10 @@ voronoi:    ; cd scripts && $(PY) build_voronoi.py
 levels:     ; cd scripts && $(PY) build_levels.py
 province:   ; cd scripts && $(PY) province.py $(PROVINCE_SDS)
 french:     ; cd scripts && $(PY) province.py --french $$($(PY) -c "import yaml; print(*yaml.safe_load(open('../registry/app.yaml'))['districts'])")
+snap:       ; cd scripts && $(PY) snap_approx.py   # approximate areas follow streets / elementary lines
 app:        ; cd scripts && $(PY) build_demo.py
 check:      ; $(PY) scripts/check_dist.py && $(PY) scripts/check_dist.py --manifest
 public:     ; $(PY) scripts/build_public.py dist/zealty-demo _site && $(PY) scripts/check_dist.py _site --public
 private:    ; cd scripts && $(PY) assemble.py --private
 test:       ; node tests/ui.test.js
-.PHONY: all schools fraser match basemaps streets settled catchments voronoi levels province french app check public private test
+.PHONY: all schools fraser match basemaps streets settled catchments voronoi levels province french snap app check public private test
