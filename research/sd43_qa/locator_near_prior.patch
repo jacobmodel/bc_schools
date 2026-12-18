@@ -1,0 +1,55 @@
+diff -ru a/scripts/locator_blocks.py scripts/locator_blocks.py
+--- a/scripts/locator_blocks.py	2026-12-18 06:50:59.087413794 +0000
++++ b/scripts/locator_blocks.py	2026-12-18 06:51:13.456344449 +0000
+@@ -139,6 +139,7 @@
+ def seeds(ctx, pts):
+     """Answered units: each takes the majority school of the answers in it; a school's own site counts heavily."""
+     votes = defaultdict(Counter)
++    ctx["answer_xy"] = [F(lon, lat) for lon, lat, _ in pts]   # for `far_m` in decide()
+     for lon, lat, sch in pts:
+         votes[unit_of(ctx, Point(*F(lon, lat)))][sch] += 1
+     for s in ctx["schools"]:
+@@ -208,6 +209,9 @@
+ def prior_labels(ctx):
+     """The earlier map's school for each unit (most overlap), or {} if the district has none."""
+     c = cfg(ctx["sd"])
++    if c.get("prior_nearest") and not c.get("prior"):   # no earlier map: the nearest school site is the weak vote
++        sites = [(Point(*F(s["lon"], s["lat"])), s["name"]) for s in ctx["schools"]]
++        return {i: min(sites, key=lambda t: t[0].distance(u.representative_point()))[1] for i, u in enumerate(ctx["units"])}
+     if not c.get("prior"):
+         return {}
+     polys = prior_polys(ctx["sd"], ctx["land"])
+@@ -238,6 +242,18 @@
+         margin[i] = (c[1][0] - c[0][0]) if len(c) > 1 else 99.0
+     if weight:
+         stray(ctx, label, seed)
++    far = cfg(ctx["sd"]).get("far_m")
++    if far and ctx.get("answer_xy"):   # beyond `far_m` of every answer, the block search only guesses: the nearest school
++        from shapely.geometry import MultiPoint
++        ans = MultiPoint([Point(*q) for q in ctx["answer_xy"]])
++        sites = [(Point(*F(s["lon"], s["lat"])), s["name"]) for s in ctx["schools"]]
++        for i in label:
++            if i in seed:
++                continue
++            q = ctx["units"][i].representative_point()
++            if q.distance(ans) > far:
++                label[i] = min(sites, key=lambda t: t[0].distance(q))[1]
++                margin[i] = 0.0
+     return label, margin
+ 
+ 
+diff -ru a/scripts/locator_cfg.py scripts/locator_cfg.py
+--- a/scripts/locator_cfg.py	2026-12-18 06:50:59.087427984 +0000
++++ b/scripts/locator_cfg.py	2026-12-18 06:51:13.456483258 +0000
+@@ -33,7 +33,11 @@
+     # split_answers: Burke Mountain, Westwood Plateau and Anmore are cul-de-sac country, so the streets leave one
+     # 625 km2 "block" holding 121 answers for 11 schools; splitting units between answered addresses fixes it
+     # (held-out 54% -> 65%, in-sample 84% -> 100%; locator_cv.py, December 2026)
++    # prior_nearest/prior_weight/far_m: where the answers are sparse (Westwood Plateau, Heritage Mountain, Mary Hill),
++    # the nearest school site is a weak vote (2), and beyond 400 m of every answer it decides
++    # (held-out 74.3% -> ~79%; qa43, December 2026)
+     43: dict(city="Coquitlam", district="Coquitlam School District", multi_city=True, split_answers=True,
++             prior_nearest=True, prior_weight=2, far_m=400,
+              aliases={"Central Community Elementary": "Central Elementary"}),   # also Port Coquitlam, Port Moody, Anmore, Belcarra
+     45: dict(city="West Vancouver", district="West Vancouver Schools", muni="West Vancouver",
+              aliases={"Gleneagles Ch`axay Elementary": "Gleneagles Elementary"},   # renamed; the register still has the old name
